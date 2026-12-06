@@ -137,7 +137,10 @@ needed.
     the thumb can press it. Standard and snagless boots stay outside.
   - J1 is a latch-down jack (from the STEP: the LED windows are at the top).
     So the latch is on the PCB side, 8.2 mm above the mounting face.
-- **Antenna bay.** 11 mm deep behind the board (R-5: ≥ 10 mm from the PCB
+- **Antenna bay (redesign pending).** The antenna is now Kyocera AVX
+  9000352F0 (31 × 30.5 mm, me-bom note A). It does not fit the ribs below.
+  The redesign puts it inside the lid roof, 5 mm past the PCB back edge.
+  Current design: 11 mm deep behind the board (R-5: ≥ 10 mm from the PCB
   ground). The FPC antenna sticks to the inside of the lid back wall, between
   two locating ribs. The rib gap (`ANT_L` = 41 mm) and height (`ANT_W` =
   9 mm) suit a 40 × 8 mm FPC (Kyocera AVX 1003893FT class). They also take a
@@ -322,6 +325,6 @@ Renders in `docs/review/mech/`:
 - H1 is 10.4 mm from the antenna zone: just above the 10 mm limit (R-6).
 - The RJ45 latch side is from the STEP shape (latch down). Check it on the
   real jack.
-- The antenna ribs suit a 40 × 8 mm FPC. Change `ANT_L` / `ANT_W` for the
-  antenna you buy.
+- The antenna ribs suit a 40 × 8 mm FPC. They do not fit the chosen
+  9000352F0 (31 × 30.5 mm). Redesign pending.
 - No labels are moulded in.

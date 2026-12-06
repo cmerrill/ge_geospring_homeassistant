@@ -150,4 +150,5 @@ For all holes:
 
 - The bay is 11 mm deep behind the back edge (R-5: ≥ 10 mm).
 - The FPC antenna sticks to the inside of the lid back wall.
+- **Pending:** the antenna is now 9000352F0 (31 × 30.5 mm). It moves to the lid roof, over the board, 5 mm past the back edge. The bay may change.
 - Nearest metal: the H1 screw. `enclosure.py --check` reports its distance to the antenna zone (≥ 10 mm).

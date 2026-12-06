@@ -5,8 +5,7 @@ Status: **draft** (rev A, 4-layer board). Three M3 screws: two hold the board, o
 
 | # | Item | Part (proposed) | Qty/unit | Source | Notes |
 |---|---|---|---|---|---|
-| 1 | 2.4 GHz FPC antenna, adhesive, **W.FL / MHF III plug** (option (a), no adapter) | **Preferred:** Espressif certified 3rd-gen antenna TFPD08H10060011 (≤ 2.33 dBi, native MHF III plug) | 1 | Espressif sales / Espressif store | See note A. Confirm its size fits the ribs (≤ 41 × 9 mm) before you order |
-| 1a | Default for item 1 (published drawing) | Kyocera AVX **1003893FT**, 40.0 × 8.0 × 0.2 mm, 2.4–2.485 GHz, 3.3 dBi peak, 87 % efficiency, 1.13 mm cable, 3M 468 adhesive. Order the **MHF III / W.FL** connector variant, 50–100 mm cable | 1 | Kyocera AVX (antenna.info@kyocera-avx.com), via DigiKey / Mouser | Stock parts (-AA10L0050/-L0100) have a U.FL plug and do **not** mate. The MHF III variant is a catalogue option on request |
+| 1 | 2.4 GHz FPC antenna, adhesive, **W.FL / MHF III plug** (option (a), no adapter) | **Kyocera AVX 9000352F0-AE20L0100**: FPC 31 × 30.5 × 0.16 mm (1.6 mm at the cable joint), MHF III plug, Ø0.81 mm cable 100 ± 3 mm, 3M 467 adhesive. 2.4–2.48 / 5.15–7.125 GHz; at 2.4 GHz 3.2 dBi peak, 55 % efficiency | 1 | DigiKey (≈ $4.58, in stock 2026-12-06) | See note A. Datasheet: `datasheets/KyoceraAVX_9000352F0_antenna.pdf` (git-ignored) |
 | 2 | Enclosure, 2 parts | 3D printed (PETG or ASA) | 1 set | Self-printed | CadQuery source in `mech/` |
 | 3 | Adhesive mount | 3M Command strip, small (≈ 16 mm wide) | 1 | Retail | Lies on the flat base face, between two V-grooves (17 mm between the inner edges). Pull tab points sideways |
 | 4 | Patch cable to heater | Cat5e/Cat6 straight, 0.3–1 m | 1 | Retail | T568A or T568B, not crossover |
@@ -16,20 +15,22 @@ Status: **draft** (rev A, 4-layer board). Three M3 screws: two hold the board, o
 | 8b | Option for item 8 | M3 × 10 pan-head machine screw (ISO 7045) + M3 × 5.7 heat-set insert (Ruthex RX-M3x5.7 class) | 1 + 1 | Retail | Only with `enclosure.py --insert`. Use if the lid is opened often |
 | 6 | Light pipes (optional) | Ø1.75 mm clear PETG filament, 2 × 2 mm stubs | 0–2 | Spare filament | Press into the LED holes in the lid |
 
-**Note A (closed 2026-12-06).** Decision: antenna option (a), an adhesive
-FPC with a W.FL / MHF III plug that mates the module directly. No adapter.
+**Note A (decided 2026-12-06).** Antenna option (a): an adhesive FPC with a
+W.FL / MHF III plug that mates the module directly. No adapter.
 - The ESP32-C6-MINI-1U has a third-generation connector (Hirose W.FL,
   I-PEX MHF III, Amphenol AMMC). It is not U.FL/MHF1.
-- Espressif certified the module with TFPD08H10060011 (datasheet v1.5,
-  section 10.2: max 2.33 dBi). No public drawing was found; buy it from
-  Espressif if you can.
-- Off-the-shelf MHF III FPCs with a drawing are rare. Kyocera AVX
-  9000352F0-AE20L0100 (DigiKey, MHF III, 3.2 dBi) is 31 × 30.5 mm. It does not
-  fit the back wall (18 mm high) and the roof has the switch tubes and light
-  guide. So it is not used.
-- The enclosure ribs take a 40 × 8 mm FPC (`ANT_L` = 41, `ANT_W` = 9 in
-  `mech/enclosure.py`). For another antenna, set these two numbers.
-- Gain above 2.33 dBi (e.g. 1003893FT, 3.3 dBi) is outside the module
+- Part: Kyocera AVX 9000352F0-AE20L0100 (user decision, 2026-12-06). A
+  distributor search found no other adhesive 2.4 GHz FPC with an MHF III plug
+  and a datasheet. Kyocera 1003893FT (40 × 8 mm) is U.FL only; other
+  connectors are a special inquiry. Espressif's TFPD08H10060011 has no public
+  drawing.
+- Placement (datasheet): the antenna is made to sit over metal, with only
+  5 mm of the FPC past the metal edge. Plan: stick it inside the lid roof over
+  the board, feed edge 5 mm past the PCB back edge. This replaces the
+  ≥ 10 mm ground clearance in R-5.
+- **Enclosure redesign pending.** The current ribs take a 40 × 8 mm FPC and
+  do not fit this antenna. The redesign may make the enclosure larger.
+- Gain above 2.33 dBi (Espressif's certified antenna) is outside the module
   certification. The device is for personal use (requirements section 2), so
   this is accepted. Check A-5 (RSSI) at bring-up.
 - The Molex 146153 (MHF1) is no longer used.
