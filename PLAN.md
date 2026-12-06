@@ -1,0 +1,228 @@
+# GE GeoSpring → Home Assistant Adapter — Plan
+
+A small board that connects to the RJ45 service port on a GE GeoSpring heat
+pump water heater. It reads the appliance bus and publishes data to Home
+Assistant. Fab and assembly at JLCPCB. Enclosure is 3D printed.
+
+Status legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[R]` needs user review.
+
+---
+
+## 1. Decisions so far
+
+| Topic | Decision | Notes |
+|---|---|---|
+| MCU / radio | ESP32-C6 module with on-module PCB antenna | WiFi now, Zigbee/Thread later on same hardware |
+| Firmware (v1) | ESPHome + [esphome-gea](https://github.com/mguaylam/esphome-gea) over WiFi | Zigbee firmware is a later phase |
+| Appliance link | RJ45 jack on PCB + short straight patch cable | No strain on the heater's jack |
+| Power | USB-C **and** appliance power (RJ45 pins 1/3, 4.3–15 V) | USB-C also gives programming and logs (C6 native USB) |
+| Bus support | GEA3 (full duplex, 230400 baud) **and** GEA2 (single wire, 19200 baud) | GEA2 adds a few small parts |
+| Antenna | Internal (module PCB antenna), no external antenna | Keep-out zone and enclosure material matter |
+| Fab | JLCPCB, economic PCBA, top-side SMT only, prefer Basic parts | Minimise Extended parts (each adds a setup fee) |
+| VCS | git, commit at the end of each phase | |
+
+## 2. Open questions (answer before or during the phase listed)
+
+1. ~~Water heater model number~~ **Answered: PH40S10BPY** (GE Profile
+   GeoSpring, 40 gal). Same family as the PH65S10BPY in esphome-gea, so the
+   heater uses GEA3 at address 0xC0. Confirm tank size ERD 0x4041 reads 40.
+   GEA2 stays on the board for other GE appliances.
+2. **Jack location and clearance** (phase 8). Where is the RJ45 jack on the
+   heater? Where will the box mount (on the heater, on a wall, cable-tied)?
+3. **USB-C use** (phase 4). Power only from a USB charger, or also data to a
+   PC for flashing? Plan: support both (C6 native USB D+/D-).
+4. **User interface** (phase 4). Proposed: 1 status LED, 1 bus-activity LED,
+   BOOT button, RESET button (both reachable through enclosure pinholes).
+5. **Quantity and budget** (phase 10). JLC minimum is 5 PCBs; assemble 2 or 5?
+6. **Power priority** (phase 4). When both sources are present, USB wins.
+   Confirm this is acceptable.
+7. **Board layers** (phase 7). Proposed: 2-layer, 1.6 mm, for cost and speed.
+   4-layer is cheap at JLC if routing or RF needs it.
+
+## 3. Reference design findings (FirstBuild Home Assistant Adapter v1.0)
+
+Source: `geappliances/home-assistant-adapter` repo, `doc/schematic-v1.0.pdf`
+(BSD-3-Clause). The product is sold out. A copy of the schematic goes in
+`docs/reference/` during phase 3.
+
+RJ45 (J102, TE 5555164-1) pinout as drawn:
+
+| Pin | Net | Direction (adapter view) |
+|---|---|---|
+| 1 | J_PIN1 — appliance power (4.3–15 V) | in |
+| 2 | NC | — |
+| 3 | J_PIN3 — appliance power (4.3–15 V), alternate | in |
+| 4 | J_GEA3_RX | in |
+| 5 | J_GEA3_TX | out |
+| 6 | NC | — |
+| 7 | GEA2 (single wire, bidirectional) | in/out |
+| 8 | GND | — |
+
+Circuit notes:
+- **Power input:** each of pins 1 and 3 has a PMOS (DMP3030SN) for reverse
+  protection, an SMF16A TVS, and a TPS22810 load switch with UVLO. Schottky
+  diodes (MBR0540) OR them into V_INPUT. An AP2204K-5.0 LDO makes 5 V. The
+  XIAO module makes its own 3.3 V.
+- **GEA3:** 5 V logic, not inverted. TX: MCU 3.3 V → 74VHC1GT125 (5 V
+  supply, TTL inputs) → 100 Ω → jack. RX: jack → 100 Ω → 10 k pull-up to
+  5 V, BAV99 clamps → 74VHC1GT125 (3.3 V supply) → MCU.
+- **GEA2:** single wire, open-collector style. TX via 74VHC1G07 → DTA143XU,
+  RX via 74VHC1G135 Schmitt buffer, 120 Ω series, BAV99 clamps.
+- **Power concern:** an LDO from up to 15 V at WiFi peak current is hot. We
+  will use a small buck converter instead (phase 3/4).
+
+Water heater data points (from esphome-gea `devices/water-heater/PH65S10BPY.yaml`,
+community reverse-engineered): mode 0x4020, user setpoint 0x4024 (°F × 10),
+tank temp 0x4060, lower tank temp 0x405F, relay status 0x4068
+(compressor/elements/fan), current 0x4065, voltage 0x4066. GEA3 destination
+address 0xC0.
+
+## 4. Repository layout
+
+```
+PLAN.md
+docs/            requirements, block diagram, review notes, reference/
+datasheets/      downloaded PDFs (one per selected part)
+hw/kicad/        KiCad 9 project (schematic, PCB, project libraries)
+hw/lib/          symbols/footprints/3D models from jlc-cli
+mech/            CadQuery scripts + STEP/STL outputs
+fab/             Gerbers, drill, BOM, CPL, renders (per revision)
+firmware/        ESPHome YAML (later: Zigbee firmware)
+tools/           helper scripts (checks, exports)
+```
+
+## 5. Phases
+
+Each phase ends with a git commit. Phases marked `[R]` stop for user review.
+Going back to an earlier phase is expected. Record each loop-back in the
+change log (section 7).
+
+### Phase 1 — Tools check `[~]`
+
+| Tool | Status | Action |
+|---|---|---|
+| KiCad 9.0.7 + `kicad-cli` + `pcbnew` Python | installed | none |
+| Python 3.12, uv, Node 26, git | installed | none |
+| jlc-cli (`@jlcpcb/cli`, optional `@jlcpcb/mcp`) | missing | `npx @jlcpcb/cli --help`; check search, stock, Basic/Extended, KiCad export |
+| KiCadRoutingTools | missing | clone to `tools/ext/`, `py -3 -m pip install -r requirements.txt`, `py -3 build_router.py` (prebuilt Windows binary) |
+| CadQuery | missing | `uv` venv in `mech/` with `cadquery` (+ `ocp_vscode` optional for viewing) |
+| PyMuPDF | via `uv run --with pymupdf` | render datasheets and plots to PNG for review |
+| kicad-cli ERC/DRC/export | installed | confirm on a blank project |
+| openEMS | not planned | only if antenna placement needs simulation (module vendor keep-out should be enough) |
+
+Done when: each tool runs one smoke-test command and results are logged here.
+
+### Phase 2 — Requirements `[R]`
+
+- Write `docs/requirements.md` from section 1 and the answers to section 2.
+- Include: functional, electrical (rails, current budget, ESD), mechanical
+  (max size target, mounting), RF (antenna keep-out), manufacturing (JLC
+  rules) and out-of-scope items.
+- Size target: smaller than ~45 × 30 mm PCB (to confirm after parts are picked).
+
+### Phase 3 — Research, part selection, datasheets
+
+- Confirm the GeoSpring bus (model number) and GEA3 electrical levels.
+- Select parts with jlc-cli. Prefer JLC Basic parts. Check stock (> 500) and
+  footprint availability. Candidates:
+  - ESP32-C6-MINI-1 (or -1U variant check) — module with PCB antenna.
+  - USB-C receptacle (16-pin, SMT, power + USB2), 5.1 k CC resistors.
+  - RJ45 jack: SMT or THT? Economic PCBA is SMT-focused. Check JLC options for
+    THT/hand-solder; otherwise use a low-profile SMT jack.
+  - Buck regulator (≥ 17 V input, 5 V out, ~500 mA) for appliance power.
+  - 3.3 V LDO (≥ 500 mA, low dropout from 5 V).
+  - Power OR-ing: ideal diode or Schottky between USB 5 V and buck 5 V.
+  - Input protection: TVS (SMF16A class), reverse-polarity PMOS.
+  - Level shifters: 74xx1G125/1GT125, 1G07, 1G135 (or a 2-channel equivalent
+    to cut part count), BAV99 clamps.
+  - LEDs, buttons, passives in 0402/0603 Basic.
+- Download each datasheet to `datasheets/` and note key specs in
+  `docs/parts.md` (JLC number, Basic/Extended, stock, price, footprint).
+
+### Phase 4 — EE block diagram `[R]`
+
+- `docs/block-diagram.md` with a Mermaid or SVG diagram: power sources,
+  OR-ing, rails, ESP32-C6, GEA3 and GEA2 interfaces, USB, LEDs/buttons, RJ45.
+- Power budget table (peak WiFi TX ~350 mA at 3.3 V).
+- GPIO map for the ESP32-C6 (avoid strapping pins for bus signals).
+
+### Phase 5 — Schematic + ERC `[R]`
+
+- KiCad 9 schematic in `hw/kicad/`, hierarchical sheets: power, MCU, bus,
+  USB/UI.
+- Symbols/footprints from jlc-cli into project libraries (not global).
+- Every part gets the `LCSC` field for BOM export.
+- Run `kicad-cli sch erc`, fix or waive every item with a reason.
+- Export a PDF and PNG of each sheet for review.
+
+### Phase 6 — PCB planning `[R]`
+
+- Board outline and size, from the enclosure concept.
+- Connector placement: USB-C and RJ45 on board edges, cable exits on one or
+  two sides.
+- ESP32-C6 module at a board edge, antenna overhanging or with full keep-out
+  (no copper on any layer per Espressif guidelines).
+- Critical placement: decoupling next to module and regulators, buck loop
+  small, protection parts next to the RJ45.
+- Stackup: 2-layer 1.6 mm (or 4-layer if needed), solid GND on bottom.
+- Net classes: power 0.4–0.5 mm, signal 0.2 mm, JLC clearances.
+- Write the plan to `docs/pcb-plan.md`.
+
+### Phase 7 — PCB layout, routing, DRC `[R]`
+
+- Place parts by script (pcbnew Python) from the plan, then tune.
+- Route with KiCadRoutingTools (`route_planes.py` for GND, `route.py` for
+  the rest), then hand-fix with pcbnew scripts where needed.
+- JLC design rules in the board setup. Run `kicad-cli pcb drc` with zero
+  errors and zero unconnected items.
+- Export a 3D STEP of the board for the enclosure.
+- Render top/bottom PNGs for review.
+
+### Phase 8 — Housing design `[R]`
+
+- CadQuery script in `mech/`, parameters from the board STEP.
+- Two-part snap or screw shell, 3D-printable without supports where possible.
+- Openings: USB-C, RJ45, LED light pipes or windows, BOOT/RESET pinholes.
+- No metal near the antenna; plastic wall ≥ 1 mm from it.
+- Mounting: per answer to question 2 (screw tabs, zip-tie slots, or
+  adhesive pad).
+- Check fit against the board STEP (interference check in CadQuery).
+- Loop back to phase 6/7 if the board shape should change.
+
+### Phase 9 — Fab outputs and verification `[R]`
+
+- Export with `kicad-cli`: Gerbers, drill, JLC BOM (Comment, Designator,
+  Footprint, LCSC), CPL (position file, JLC column names).
+- Verify:
+  - Re-render Gerbers to PNG; compare with the PCB renders.
+  - Every BOM line has a valid LCSC number in stock.
+  - CPL rotation for each part against the JLC preview (known offsets for
+    SOT-23, USB-C, modules).
+  - Footprint pads match the datasheet land patterns (spot-check every
+    unique footprint).
+  - Board size, layer count, thickness, and finish match the order.
+- Zip to `fab/rev-A/`. Tag the commit `rev-A`.
+
+### Phase 10 — Order and bring-up (after this plan)
+
+- User places the JLC order (Claude does not place orders).
+- Bring-up checklist: rails, USB enumerate, flash ESPHome, GEA3 traffic.
+- Firmware: `firmware/geospring.yaml` from the PH65S10BPY config.
+- Later: Zigbee firmware on the ESP32-C6.
+
+## 6. Risks
+
+| Risk | Mitigation |
+|---|---|
+| Wrong bus for this heater model | Support GEA2 + GEA3; confirm model in phase 3 |
+| Appliance power too weak for WiFi peaks | USB-C as primary; bulk capacitance; measure at bring-up |
+| Part out of stock at order time | Check stock in phase 9; keep alternates in `docs/parts.md` |
+| Antenna detuned by enclosure or ground | Follow module keep-out; plastic only near antenna |
+| CPL rotation errors at JLC | Check every part in the JLC 3D preview |
+| Reverse-engineered ERDs incomplete | Firmware can log raw ERDs for discovery |
+
+## 7. Change log
+
+- 2026-12-05 — Plan created. Decisions: ESP32-C6 WiFi-first, RJ45 jack +
+  patch cable, USB-C + appliance power, GEA2 + GEA3. Heater model is
+  PH40S10BPY (GEA3).
