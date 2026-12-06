@@ -16,7 +16,8 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[R]` needs user revie
 | Firmware (v1) | ESPHome + [esphome-gea](https://github.com/mguaylam/esphome-gea) over WiFi | Zigbee firmware is a later phase |
 | Appliance link | RJ45 jack on PCB + short straight patch cable | No strain on the heater's jack |
 | Power | USB-C **and** appliance power (RJ45 pins 1/3, 4.3–15 V) | USB-C also gives programming and logs (C6 native USB) |
-| Bus support | GEA3 (full duplex, 230400 baud) **and** GEA2 (single wire, 19200 baud) | GEA2 adds a few small parts |
+| Bus support | GEA3 (full duplex, 230400 baud) fitted. GEA2 (single wire, 19200 baud) in schematic + PCB but **DNP** at fab | Mark GEA2-only parts with KiCad "DNP" attribute; exclude from JLC BOM/CPL in phase 9 |
+| Review format | Each `[R]` review is a section of one HTML artifact page (diagrams, tables, renders) | Source `docs/review/index.html`, published at https://claude.ai/artifact/YVfGCzCuV55P8ZZ89HfacT (slug ff0bb434-a410-48c4-9594-c00f32d5235c, private) |
 | Antenna | Separate 2.4 GHz antenna inside the enclosure, on the ME BOM, via U.FL | Adhesive FPC antenna or pigtail to small antenna board; decide in phase 3/8 |
 | Fab | JLCPCB **Economic PCBA**, top-side only, prefer Basic parts | Every PCB part must be Economic-eligible |
 | ECAD | KiCad 10.0 at `C:\Program Files\KiCad\10.0` | Not on PATH; scripts call it by full path |
@@ -266,3 +267,5 @@ Phase 1 notes:
 - 2026-12-05 — Phase 4 drafted. GEA2 RX changed to SN74LVC1G14 (inverting;
   GEA2 bus is idle-low). Bus TX kept off U0TXD (boot ROM output). Added
   VIN_SENSE ADC and TPS2121 status to GPIOs.
+- 2026-12-05 — GEA2 parts stay in schematic/PCB but are DNP at fab. Reviews
+  move to HTML artifact pages.

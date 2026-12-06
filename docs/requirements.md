@@ -26,7 +26,7 @@ Out of scope (rev A):
 | ID | Requirement |
 |---|---|
 | F-1 | The adapter shall talk to the heater over GEA3 (230400 baud, 8N1, full duplex, address 0xC0). |
-| F-2 | The adapter shall also support GEA2 (19200 baud, single-wire half duplex) for other GE appliances. |
+| F-2 | The design shall include GEA2 (19200 baud, single-wire half duplex) in the schematic and PCB, placed and routed as if fitted. GEA2-only parts are **DNP** in the rev A fab BOM/CPL (the PH40S10BPY uses GEA3). Parts shared with GEA3 stay fitted. |
 | F-3 | The adapter shall report to Home Assistant: operating mode (0x4020), user setpoint (0x4024), tank temperatures (0x4060, 0x405F), compressor/element/fan status (0x4068). |
 | F-4 | The adapter should also report: measured current and voltage (0x4065, 0x4066), tank size (0x4041), other temperatures. |
 | F-5 | The adapter shall let Home Assistant set mode and setpoint (firmware limits setpoint to 95–125 °F by default). |
