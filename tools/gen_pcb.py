@@ -1,17 +1,26 @@
 """Generate the rev A board (placement, nets, outline, holes, zones, rules).
 
-    "C:/Program Files/KiCad/10.0/bin/python.exe" -I tools/gen_pcb.py
+    "C:/Program Files/KiCad/10.0/bin/python.exe" -I tools/gen_pcb.py [--check]
 
 Reads the netlist that kicad-cli exports from the schematic, so footprint
 paths, values and nets match the schematic (DRC schematic parity).
 Writes hw/kicad/geospring_adapter.kicad_pcb (unrouted) and the net classes
-in geospring_adapter.kicad_pro. Routing is a separate step (see docs/pcb.md).
+in geospring_adapter.kicad_pro. Routing is a separate step (tools/route_pcb.sh).
+--check only runs the placement check on the current board file.
 
-Board coordinates below are mm from the top-left board corner, y down.
-Rotation is KiCad's (degrees, counter-clockwise on screen).
+Board: 4 layers, JLC04161H-7628 stackup.
+  F.Cu   signals + GND pour
+  In1.Cu solid GND plane
+  In2.Cu power planes: +3V3 (background), VSYS and 5V_BUS regions
+  B.Cu   signals + GND pour
+
+Coordinates are mm from the top-left board corner, y down (see
+docs/ee-me-interface.md). Rotation is KiCad's (degrees, CCW on screen).
 """
 import json
+import math
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -30,79 +39,111 @@ LOCAL = {"JLC-MCP": os.path.join(KDIR, "libraries", "footprints", "JLC-MCP.prett
 OUT = os.path.join(KDIR, "geospring_adapter.kicad_pcb")
 
 OX, OY = 100.0, 100.0          # board origin on the KiCad page
-W, H = 56.0, 44.0              # board size
+W, H = 44.0, 34.0              # board size (docs/ee-me-interface.md)
 CORNER = 1.5                   # outline corner radius
 
-# ref: (x, y, rot). Blocks follow docs/pcb.md.
+# ref: (x, y, rot). Blocks are described in docs/pcb-plan.md.
 PLACE = {
-    # --- connectors, bottom edge (cables exit the same way) ---
-    "J2": (11.0, 40.4, 0),      # USB-C, receptacle face flush with the edge
-    "J1": (45.5, 34.99, 0),     # RJ45, mouth flush with the bottom edge
-    # --- module, top centre; antenna connector on its top face ---
-    "U4": (27.0, 9.5, 0),
-    "C17": (18.3, 7.1, 90), "C15": (16.2, 9.2, 90), "C16": (16.2, 12.8, 90),
-    "R11": (18.4, 12.3, 90), "C18": (18.4, 14.5, 90),
-    "R12": (32.0, 17.2, 0),
-    # --- UI: RESET, LEDs top-left; BOOT, test pads top-right ---
-    "SW1": (8.8, 4.6, 0),
-    "D4": (14.8, 2.4, 180), "R15": (17.9, 2.4, 0),
-    "D5": (14.8, 4.8, 180), "R16": (17.9, 4.8, 0),
-    "SW2": (47.0, 4.6, 0),
-    "TP1": (36.6, 3.0, 0), "TP2": (39.2, 3.0, 0),
-    "TP3": (36.6, 5.6, 0), "TP4": (39.2, 5.6, 0),
-    # --- 3V3 buck, left column ---
-    "U2": (8.2, 17.0, 0), "L1": (4.2, 13.4, 90),
-    "C8": (4.8, 16.9, 90), "C9": (4.8, 19.3, 90),
-    "R9": (8.0, 20.2, 0), "R10": (8.0, 21.4, 0),
-    "C6": (11.9, 16.5, 90), "C7": (10.1, 16.5, 90),
-    "C10": (3.0, 9.4, 0), "C11": (7.6, 9.4, 0),
-    # --- 5V_BUS LDO, left column ---
-    "U3": (5.2, 26.0, 0), "C12": (9.8, 23.6, 90),
-    "C13": (12.2, 27.2, 90), "C14": (10.0, 27.4, 90),
+    # --- connectors, front edge (y = H); cables exit the same way ---
+    "J2": (6.2, H - 3.6, 0),        # USB-C, receptacle face flush with the edge
+    "J1": (35.5, H - 9.01, 0),      # RJ45, mouth flush with the edge
+    # --- ESP32 module, top-left; W.FL on its top-left corner ---
+    "U4": (11.2, 7.6, 0),
+    # module 3V3 decoupling, LEDs: left column next to the module pins
+    "C15": (1.15, 4.6, 90), "C17": (2.8, 5.2, 90),
+    "R16": (2.85, 7.25, 90), "R15": (1.3, 8.1, 0),
+    "D4": (1.8, 9.5, 0), "D5": (1.8, 11.9, 0),
+    "C16": (16.4, 14.75, 0), "R12": (17.5, 16.3, 0),
+    # --- UI: RESET and BOOT right of the module, EN RC under RESET ---
+    "SW1": (23.0, 3.4, 0), "SW2": (31.0, 3.4, 0),
+    "R11": (21.0, 7.0, 0), "C18": (23.2, 7.0, 0),
+    "TP1": (8.0, 4.0, 0), "TP2": (10.6, 4.0, 0), "TP3": (8.0, 6.6, 0), "TP4": (10.6, 6.6, 0),
+    # --- 3V3 buck (TPS62933 ref layout: Cin at VIN/GND, short SW loop) ---
+    "U2": (9.4, 16.4, 90), "C7": (9.4, 14.55, 0), "C6": (12.9, 14.75, 0),
+    "L1": (8.2, 19.15, 180), "C8": (10.45, 18.8, 90),
+    "R10": (11.6, 18.8, 90), "C9": (12.8, 18.8, 90), "R9": (14.0, 18.8, 90),
+    "C10": (7.5, 21.6, 0), "C11": (36.0, 3.0, 90),
     # --- USB-C support, above J2 ---
-    "U5": (11.0, 32.2, 0), "R13": (7.4, 34.0, 90), "R14": (14.6, 34.0, 90),
-    "C19": (3.8, 31.6, 90), "C20": (6.2, 30.6, 90),
-    # --- appliance input + power mux, centre bottom ---
-    "D1": (31.6, 41.4, 180), "D2": (31.6, 38.4, 180), "D3": (31.6, 35.4, 0),
-    "C1": (25.8, 38.6, 0), "C2": (25.8, 41.0, 0),
-    "R1": (21.4, 18.6, 0), "R2": (21.4, 19.9, 0), "C3": (21.4, 21.2, 0),
-    "U1": (26.0, 28.0, 0),
-    "R3": (29.6, 24.6, 0), "R4": (29.6, 25.9, 0),
-    "R5": (29.6, 28.2, 0), "R6": (29.6, 29.5, 0),
-    "R8": (22.4, 26.4, 0), "R7": (22.4, 27.7, 0), "C4": (22.4, 29.0, 0),
-    "C5": (26.0, 32.4, 0),
-    # --- GEA3 bus, right column ---
-    "R17": (36.2, 11.0, 90), "U7": (39.6, 11.4, 180),
-    "C21": (36.2, 13.6, 90), "C22": (42.8, 9.2, 0),
-    "D6": (40.0, 15.4, 90), "R18": (43.4, 13.4, 90),
-    "U8": (39.6, 20.0, 180), "C23": (36.2, 20.0, 90), "C24": (42.8, 17.8, 0),
-    "D7": (40.0, 24.0, 90), "R19": (43.4, 22.0, 90), "R20": (43.4, 24.6, 90),
-    "U6": (36.2, 25.8, 270),
-    # --- GEA2 bus (all DNP), right column ---
-    "R21": (46.4, 10.4, 90), "U9": (49.6, 10.4, 0), "C25": (53.2, 10.4, 90),
-    "Q1": (49.6, 14.6, 0), "R22": (53.2, 14.6, 90),
-    "D8": (49.6, 18.8, 0), "R23": (46.4, 18.8, 90), "C26": (53.2, 18.8, 90),
-    "R24": (46.4, 23.2, 90), "U10": (49.6, 23.2, 0), "C27": (53.2, 23.2, 90),
+    "U5": (6.2, 24.75, 0), "R13": (3.3, 24.8, 90), "C20": (2.0, 24.8, 90),
+    "R14": (8.85, 24.8, 90), "C19": (10.4, 24.8, 90),
+    # --- 5V_BUS LDO ---
+    "U3": (17.9, 19.7, 0), "C13": (24.0, 18.9, 0), "C14": (26.5, 19.5, 90),
+    "C12": (18.4, 23.4, 90),
+    # --- power mux and appliance input ---
+    "U1": (13.5, 24.1, 0), "C5": (13.0, 21.3, 0),
+    "R3": (16.4, 23.0, 0), "R4": (16.4, 24.05, 0), "R5": (16.4, 25.1, 0), "R6": (16.4, 26.15, 0),
+    "R7": (12.55, 26.9, 0), "C4": (14.5, 26.9, 0), "R8": (12.55, 27.95, 0),
+    "R1": (18.4, 25.4, 90), "R2": (19.6, 23.4, 90), "C3": (19.6, 25.4, 90),
+    "D1": (23.2, 25.1, 90), "D2": (25.8, 25.1, 90), "D3": (25.5, 30.3, 90),
+    "C1": (24.0, 21.2, 0), "C2": (26.5, 21.5, 90),
+    # --- GEA3 bus ---
+    "U7": (22.0, 10.2, 180), "C21": (19.25, 9.3, 90), "R17": (19.25, 11.4, 90),
+    "C22": (24.75, 9.3, 90), "D6": (27.3, 10.2, 0), "R18": (30.3, 10.2, 90),
+    "U8": (22.0, 14.6, 180), "C23": (19.25, 14.0, 90), "C24": (24.75, 13.7, 90),
+    "D7": (27.3, 14.5, 0), "R19": (30.3, 14.5, 90), "R20": (31.5, 14.5, 90),
+    "U6": (35.3, 15.6, 270),
+    # --- GEA2 bus (all DNP) ---
+    "U10": (34.9, 8.4, 0), "U9": (40.6, 8.5, 0), "C27": (37.75, 8.4, 90),
+    "Q1": (40.6, 12.35, 0), "D8": (40.6, 16.15, 0),
+    "R21": (33.55, 10.95, 0), "R22": (35.5, 10.95, 0), "C25": (37.45, 10.95, 0),
+    "R23": (33.55, 12.0, 0), "R24": (35.5, 12.0, 0), "C26": (37.45, 12.0, 0),
 }
-HOLES = [(2.6, 2.6), (53.4, 2.6), (2.6, 41.4)]
+# Parts on the bottom side (test pads only; no assembled parts).
+BOTTOM = {"TP1", "TP2", "TP3", "TP4"}
 
-# Refs go on F.Fab only; silk carries the functional labels below.
-SHOW_REF = ()
+# Mounting holes (ME request, docs/ee-me-interface.md section 10): M3 screws.
+HOLES = [(41.6, 2.6), (2.6, 17.5), (19.5, 31.4)]
+HOLE_D = 3.3                   # NPTH
+HOLE_CU_KO = 7.0               # no signal copper, outer layers (GND pour OK)
+HOLE_PART_KO = 7.5             # no top-side parts
+# JLC Economic PCBA tooling holes: 1.152 mm NPTH, mask expansion 0.148 mm.
+TOOLING = [(1.6, 1.7), (14.8, 32.9)]
+TOOL_D = 1.152
+TOOL_MASK = 0.148
+TOOL_KO = TOOL_D + 2 * 0.5     # no copper on any layer within 0.5 mm
 
-# Block labels on silk: (text, x, y, size)
-LABELS = [
-    ("RESET", 8.8, 7.9, 0.8), ("BOOT", 47.0, 7.9, 0.8),
-    ("STS/BUS", 14.8, 6.7, 0.6),
-    ("GEA2 DNP", 49.6, 27.0, 0.8), ("GEA3", 40.0, 27.6, 0.8),
-    ("GeoSpring GEA3 adapter rev A", 20.5, 23.5, 0.8),
-    ("TX", 36.6, 1.2, 0.6), ("RX", 39.2, 1.2, 0.6),
-    ("3V3", 36.6, 7.4, 0.6), ("GND", 39.2, 7.4, 0.6),
-    ("USB 5V", 11.0, 29.3, 0.8),
-]
+SHOW_REF = ()                  # refs on F.Fab only; silk carries labels
+LABELS = []                    # (text, x, y, size) on F.SilkS
 
 POWER_NETS = {"VIN_APP": 0.5, "VBUS": 0.5, "VSYS": 0.5, "+3V3": 0.4,
               "5V_BUS": 0.4, "RJ_P1": 0.5, "RJ_P3": 0.5, "GND": 0.4,
               "SW": 0.5}
+
+# In2.Cu power regions: net -> polygon (board mm). +3V3 fills the rest
+# (module, switches, left column). A via of another net in a region just
+# gets an antipad; the router taps each pad to its own net's region.
+IN2_REGIONS = {
+    # USB 5 V: J2, ESD U5, VBUS caps, mux VBUS input
+    "VBUS": [(0.3, 22.7), (11.6, 22.7), (11.6, 33.7), (0.3, 33.7)],
+    # mux output: buck input (U2, C6, C7), LDO input (U3, C12), C5
+    "VSYS": [(8.3, 13.9), (19.3, 13.9), (19.3, 33.7), (11.6, 33.7),
+             (11.6, 22.7), (8.3, 22.7)],
+    # appliance input after the diodes: D1-D3, C1, C2
+    "VIN_APP": [(19.3, 20.7), (27.0, 20.7), (27.0, 33.7), (19.3, 33.7)],
+    # bus 5 V: LDO output, GEA3/GEA2 5 V side, ESD U6, under J1
+    "5V_BUS": [(23.0, 7.8), (43.7, 7.8), (43.7, 33.7), (27.0, 33.7),
+               (27.0, 20.7), (19.3, 20.7), (19.3, 16.9), (23.0, 16.9)],
+}
+
+# JLC04161H-7628 (JLC standard 4-layer, 1.6 mm).
+STACKUP = """\t\t(stackup
+\t\t\t(layer "F.SilkS" (type "Top Silk Screen"))
+\t\t\t(layer "F.Paste" (type "Top Solder Paste"))
+\t\t\t(layer "F.Mask" (type "Top Solder Mask") (thickness 0.01))
+\t\t\t(layer "F.Cu" (type "copper") (thickness 0.035))
+\t\t\t(layer "dielectric 1" (type "prepreg") (thickness 0.2104) (material "7628") (epsilon_r 4.4) (loss_tangent 0.02))
+\t\t\t(layer "In1.Cu" (type "copper") (thickness 0.0152))
+\t\t\t(layer "dielectric 2" (type "core") (thickness 1.065) (material "FR4") (epsilon_r 4.6) (loss_tangent 0.02))
+\t\t\t(layer "In2.Cu" (type "copper") (thickness 0.0152))
+\t\t\t(layer "dielectric 3" (type "prepreg") (thickness 0.2104) (material "7628") (epsilon_r 4.4) (loss_tangent 0.02))
+\t\t\t(layer "B.Cu" (type "copper") (thickness 0.035))
+\t\t\t(layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.01))
+\t\t\t(layer "B.Paste" (type "Bottom Solder Paste"))
+\t\t\t(layer "B.SilkS" (type "Bottom Silk Screen"))
+\t\t\t(copper_finish "HAL lead-free")
+\t\t\t(dielectric_constraints no)
+\t\t)
+"""
 
 
 def mm(v):
@@ -140,10 +181,6 @@ def netlist():
     return comps, pins
 
 
-def short(net):
-    return net.split("/")[-1]
-
-
 def load_fp(fpid):
     lib, name = fpid.split(":")
     path = LOCAL.get(lib, f"{STD}/{lib}.pretty")
@@ -176,23 +213,49 @@ def outline(board):
         board.Add(a)
 
 
-def zone(board, layer, net):
+def circle_pts(x, y, d, n=32):
+    r = d / 2
+    return [(x + r * math.cos(2 * math.pi * i / n), y + r * math.sin(2 * math.pi * i / n))
+            for i in range(n)]
+
+
+def zone(board, layer, net, pts, prio=0, name=None):
     z = pcbnew.ZONE(board)
     z.SetLayer(layer)
     z.SetNet(net)
-    z.SetLocalClearance(mm(0.25))
+    z.SetLocalClearance(mm(0.2))
     z.SetMinThickness(mm(0.2))
     z.SetThermalReliefGap(mm(0.25))
     z.SetThermalReliefSpokeWidth(mm(0.3))
     z.SetPadConnection(pcbnew.ZONE_CONNECTION_THT_THERMAL)  # SMD pads solid
     z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
-    z.SetZoneName(f"GND_{board.GetLayerName(layer)}")
+    z.SetZoneName(name or f"{net.GetNetname()}_{board.GetLayerName(layer)}")
     ol = z.Outline()
     ol.NewOutline()
-    m = 0.3
-    for x, y in ((m, m), (W - m, m), (W - m, H - m), (m, H - m)):
+    for x, y in pts:
         ol.Append(mm(OX + x), mm(OY + y))
-    z.SetAssignedPriority(0)
+    z.SetAssignedPriority(prio)
+    board.Add(z)
+    return z
+
+
+def keepout(board, layers, pts, name, tracks=True, vias=True, pours=False, parts=False):
+    z = pcbnew.ZONE(board)
+    z.SetIsRuleArea(True)
+    ls = pcbnew.LSET()
+    for layer in layers:
+        ls.AddLayer(layer)
+    z.SetLayerSet(ls)
+    z.SetDoNotAllowTracks(tracks)
+    z.SetDoNotAllowVias(vias)
+    z.SetDoNotAllowZoneFills(pours)
+    z.SetDoNotAllowPads(False)
+    z.SetDoNotAllowFootprints(parts)
+    z.SetZoneName(name)
+    ol = z.Outline()
+    ol.NewOutline()
+    for x, y in pts:
+        ol.Append(mm(OX + x), mm(OY + y))
     board.Add(z)
 
 
@@ -206,8 +269,35 @@ def text(board, s, x, y, size, layer=pcbnew.F_SilkS):
     board.Add(t)
 
 
+def tooling_hole(board, i, x, y):
+    """JLC tooling hole: NPTH footprint, board-only (not in schematic/BOM/CPL)."""
+    fp = pcbnew.FOOTPRINT(board)
+    fp.SetReference(f"TH{i}")
+    fp.SetValue("JLC_tooling_1.152")
+    fp.SetFPID(pcbnew.LIB_ID("geospring", "JLC_ToolingHole_1.152mm"))
+    pad = pcbnew.PAD(fp)
+    pad.SetAttribute(pcbnew.PAD_ATTRIB_NPTH)
+    pad.SetShape(pcbnew.PAD_SHAPE_CIRCLE)
+    pad.SetSize(pcbnew.VECTOR2I(mm(TOOL_D), mm(TOOL_D)))
+    pad.SetDrillSize(pcbnew.VECTOR2I(mm(TOOL_D), mm(TOOL_D)))
+    pad.SetLayerSet(pad.UnplatedHoleMask())
+    pad.SetLocalSolderMaskMargin(mm(TOOL_MASK))
+    fp.Add(pad)
+    board.Add(fp)
+    fp.SetPosition(pt(x, y))
+    fp.SetBoardOnly(True)
+    fp.SetExcludedFromBOM(True)
+    fp.SetExcludedFromPosFiles(True)
+    fp.Reference().SetVisible(False)
+    fp.Reference().SetLayer(pcbnew.F_Fab)
+    fp.Value().SetVisible(False)
+    fp.Value().SetLayer(pcbnew.F_Fab)
+    keepout(board, [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu],
+            circle_pts(x, y, TOOL_KO, 16), f"KO_TH{i}", pours=True)
+
+
 def write_project():
-    """Net classes and DRC floor in the .kicad_pro (JLC 2-layer capability)."""
+    """Net classes and DRC floor in the .kicad_pro (JLC 4-layer capability)."""
     pro = os.path.join(KDIR, "geospring_adapter.kicad_pro")
     d = json.load(open(pro, encoding="utf-8"))
     cls = [dict(name="Default", clearance=0.15, track_width=0.2, via_diameter=0.6,
@@ -220,7 +310,7 @@ def write_project():
     for w in widths:
         name = f"Power_{int(w * 100):03d}"
         cls.append(dict(cls[0], name=name, track_width=w, clearance=0.2,
-                        via_diameter=0.7, via_drill=0.35, priority=len(cls)))
+                        via_diameter=0.6, via_drill=0.3, priority=len(cls)))
         pats += [dict(netclass=name, pattern=f"*{n}" if n != "GND" else "GND")
                  for n, ww in POWER_NETS.items() if ww == w]
     d["net_settings"] = dict(classes=cls, meta=dict(version=4),
@@ -242,20 +332,90 @@ def write_project():
     json.dump(d, open(pro, "w", encoding="utf-8"), indent=2)
 
 
+def patch_stackup(path):
+    s = open(path, encoding="utf-8").read()
+    s = re.sub(r"\t\t\(stackup\n.*?\n\t\t\)\n", "", s, flags=re.S)
+    s = s.replace("\t(setup\n", "\t(setup\n" + STACKUP, 1)
+    open(path, "w", encoding="utf-8").write(s)
+
+
+# ---------------------------------------------------------------- check
+EDGE_PARTS = {"J1", "J2"}          # flush with the front edge by design
+
+
+def poly(fp):
+    side = pcbnew.B_CrtYd if fp.GetLayer() == pcbnew.B_Cu else pcbnew.F_CrtYd
+    c = fp.GetCourtyard(side)
+    if c.OutlineCount() == 0:
+        c = pcbnew.SHAPE_POLY_SET()
+        c.NewOutline()
+        bb = fp.GetBoundingBox(False)
+        for x, y in ((bb.GetLeft(), bb.GetTop()), (bb.GetRight(), bb.GetTop()),
+                     (bb.GetRight(), bb.GetBottom()), (bb.GetLeft(), bb.GetBottom())):
+            c.Append(x, y)
+    return c
+
+
+def circle_poly(x, y, d):
+    c = pcbnew.SHAPE_POLY_SET()
+    c.NewOutline()
+    for px, py in circle_pts(x, y, d, 48):
+        c.Append(mm(OX + px), mm(OY + py))
+    return c
+
+
+def overlap(a, b):
+    i = a.CloneDropTriangulation()
+    i.BooleanIntersection(b)
+    return i.Area() > mm(0.01) * mm(0.01)
+
+
+def check(board):
+    """Courtyard overlaps, hole keep-outs, board edge. Silk is not checked."""
+    fps = [f for f in board.GetFootprints() if not f.GetReference().startswith(("H", "TH"))]
+    bad = []
+    for i, a in enumerate(fps):
+        pa = poly(a)
+        for b in fps[i + 1:]:
+            if a.GetLayer() != b.GetLayer():
+                continue
+            if overlap(pa, poly(b)):
+                bad.append(f"overlap {a.GetReference()} / {b.GetReference()}")
+        if a.GetLayer() == pcbnew.F_Cu:
+            for k, (x, y) in enumerate(HOLES, 1):
+                if overlap(pa, circle_poly(x, y, HOLE_PART_KO)):
+                    bad.append(f"{a.GetReference()} in hole keep-out H{k}")
+            for k, (x, y) in enumerate(TOOLING, 1):
+                if overlap(pa, circle_poly(x, y, TOOL_KO)):
+                    bad.append(f"{a.GetReference()} in tooling keep-out TH{k}")
+        if a.GetReference() not in EDGE_PARTS:
+            bb = pa.BBox()
+            if (bb.GetLeft() < mm(OX) or bb.GetTop() < mm(OY)
+                    or bb.GetRight() > mm(OX + W) or bb.GetBottom() > mm(OY + H)):
+                bad.append(f"{a.GetReference()} off board")
+    print("placement check: " + ("OK" if not bad else f"{len(bad)} problems"))
+    for b in bad:
+        print("  " + b)
+    return bad
+
+
 def main():
+    if "--check" in sys.argv:
+        check(pcbnew.LoadBoard(OUT))
+        return
     comps, pins = netlist()
     missing = set(comps) - set(PLACE)
     if missing:
         raise SystemExit(f"no placement for {sorted(missing)}")
     board = pcbnew.BOARD()
-    board.SetCopperLayerCount(2)
+    board.SetCopperLayerCount(4)
     ds = board.GetDesignSettings()
     ds.SetBoardThickness(mm(1.6))
     nets = {}
     for name in sorted(set(pins.values())):
         ni = pcbnew.NETINFO_ITEM(board, name)
         board.Add(ni)
-        nets[name] = ni
+        nets[name.split("/")[-1]] = ni
     outline(board)
     for ref, c in sorted(comps.items()):
         part = BY_REF[ref]
@@ -272,6 +432,8 @@ def main():
         x, y, rot = PLACE[ref]
         board.Add(fp)
         fp.SetPosition(pt(x, y))
+        if ref in BOTTOM:
+            fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
         fp.SetOrientationDegrees(rot)
         fp.SetField("Description", c["desc"])
         fp.GetField("Description").SetVisible(False)
@@ -282,34 +444,54 @@ def main():
             fp.SetExcludedFromBOM(True)
             fp.SetExcludedFromPosFiles(True)
         rf = fp.Reference()
-        rf.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
-        rf.SetTextThickness(mm(0.15))
+        rf.SetTextSize(pcbnew.VECTOR2I(mm(0.6), mm(0.6)))
+        rf.SetTextThickness(mm(0.1))
         if not ref.startswith(SHOW_REF):
-            rf.SetLayer(pcbnew.F_Fab)
+            rf.SetLayer(pcbnew.B_Fab if ref in BOTTOM else pcbnew.F_Fab)
         fp.Value().SetVisible(False)
         for pad in fp.Pads():
             n = pad.GetNumber()
             if n and (ref, n) in pins:
-                pad.SetNet(nets[pins[(ref, n)]])
+                pad.SetNet(nets[pins[(ref, n)].split("/")[-1]])
+    all_cu = [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu]
     for i, (x, y) in enumerate(HOLES, 1):
-        h = load_fp("MountingHole:MountingHole_2.2mm_M2")
+        h = load_fp("MountingHole:MountingHole_3.2mm_M3")
         h.SetReference(f"H{i}")
-        h.SetValue("M2")
+        h.SetValue("M3")
+        for p in h.Pads():
+            p.SetDrillSize(pcbnew.VECTOR2I(mm(HOLE_D), mm(HOLE_D)))
+            p.SetSize(pcbnew.VECTOR2I(mm(HOLE_D), mm(HOLE_D)))
+        board.Add(h)
         h.SetPosition(pt(x, y))
         h.SetExcludedFromBOM(True)
         h.SetExcludedFromPosFiles(True)
         h.SetBoardOnly(True)
         h.Reference().SetVisible(False)
         h.Value().SetVisible(False)
-        board.Add(h)
+        # no signal copper inside the screw-head / boss area; GND pour allowed
+        keepout(board, all_cu, circle_pts(x, y, HOLE_CU_KO), f"KO_H{i}_cu")
+        keepout(board, [pcbnew.In2_Cu], circle_pts(x, y, HOLE_CU_KO), f"KO_H{i}_in2",
+                pours=True)
+        keepout(board, [pcbnew.F_Cu], circle_pts(x, y, HOLE_PART_KO), f"KO_H{i}_parts",
+                tracks=False, vias=False, parts=True)
+    for i, (x, y) in enumerate(TOOLING, 1):
+        tooling_hole(board, i, x, y)
     for s, x, y, sz in LABELS:
         text(board, s, x, y, sz)
+    m = 0.3
+    rect = [(m, m), (W - m, m), (W - m, H - m), (m, H - m)]
     gnd = nets["GND"]
-    zone(board, pcbnew.B_Cu, gnd)
-    zone(board, pcbnew.F_Cu, gnd)
+    zone(board, pcbnew.F_Cu, gnd, rect)
+    zone(board, pcbnew.In1_Cu, gnd, rect)
+    zone(board, pcbnew.B_Cu, gnd, rect)
+    zone(board, pcbnew.In2_Cu, nets["+3V3"], rect, prio=0)
+    for k, (net, pts) in enumerate(IN2_REGIONS.items(), 1):
+        zone(board, pcbnew.In2_Cu, nets[net], pts, prio=k)
     board.Save(OUT)
+    patch_stackup(OUT)
     write_project()
     print(f"wrote {OUT}: {len(comps)} parts, {len(nets)} nets")
+    check(pcbnew.LoadBoard(OUT))
 
 
 if __name__ == "__main__":
