@@ -21,7 +21,7 @@ C12624    KT-0603G
 C5832372  FTC252012S2R2MBCA
 C47986640 IPEX-1
 C99727    AN2051-245
-MOLEX-146153 Molex_146153 https://www.content.molex.com/dxdam/literature/987650-5892.pdf
+MOLEX-146153 Molex_146153 https://www.farnell.com/datasheets/3764461.pdf  # mirror of Molex PS-1461530100; molex.com link failed (expired cert, then HTTP 400)
 C347189   HT7550-1
 TI-TPS62933 TPS62933_TI_en https://www.ti.com/lit/ds/symlink/tps62933.pdf
 TI-TPS2121 TPS2121_TI_en https://www.ti.com/lit/ds/symlink/tps2121.pdf

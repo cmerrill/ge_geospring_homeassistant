@@ -24,6 +24,8 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[R]` needs user revie
 | Quantity | JLC minimums: 5 PCBs, 2 assembled | ME BOM for 2 units |
 | Routing | KiCadRoutingTools + manual tweaks allowed | Final check is KiCad DRC |
 | Size | Goal, not a limit | Re-evaluate in phases 6 and 8 |
+| Part brands | Smaller brands OK if real/reputable with a full datasheet | Revisit in phases 5 and 9 for cost |
+| Antenna | Option (a): Molex 146153-0050 FPC, U.FL | Approved with parts list |
 | VCS | git, commit at the end of each phase | |
 
 ## 2. Open questions (answer before or during the phase listed)
@@ -138,7 +140,7 @@ Phase 1 notes:
   rules) and out-of-scope items.
 - Size target: smaller than ~45 × 30 mm PCB (to confirm after parts are picked).
 
-### Phase 3 — Research, part selection, datasheets `[R]` — draft in `docs/parts.md`, `docs/me-bom.md`; 25 datasheets in `datasheets/` (PDFs gitignored, re-fetch with `tools/fetch_datasheets.py`)
+### Phase 3 — Research, part selection, datasheets `[x]` — approved in `docs/parts.md`, `docs/me-bom.md`; 25 datasheets in `datasheets/` (PDFs gitignored, re-fetch with `tools/fetch_datasheets.py`)
 
 - Confirm the GeoSpring bus (model number) and GEA3 electrical levels.
 - Select parts with jlc-cli. Prefer JLC Basic parts. Check stock (> 500) and

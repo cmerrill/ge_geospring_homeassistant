@@ -1,6 +1,11 @@
 # Parts selection — rev A (Phase 3)
 
-Status: **draft for review**. Stock and prices from jlc-cli on 2026-12-05.
+Status: **approved** (2026-12-05), antenna option (a). Stock and prices from jlc-cli on 2026-12-05.
+
+Brand policy: smaller-brand parts are allowed (e.g. second-source logic,
+LDOs, ESD parts from Nexperia/UMW/TECH PUBLIC-class vendors) if the maker is
+real and reputable and a full datasheet exists. Revisit in Phases 5 and 9 to
+cut cost or Extended-part fees.
 All PCB parts are Economic-PCBA eligible (`pcba_type = economic-and-standard`).
 Datasheets are in `datasheets/` (list: `datasheets/parts.txt`, fetch with
 `python tools/fetch_datasheets.py`).
@@ -78,9 +83,11 @@ enclosure gets a flat inner wall for it, as far from the PCB ground and
 cables as the shape allows. Option (c) stays as a fallback if the PCB has
 spare edge area after placement (Phase 6).
 
-Molex datasheet: https://www.content.molex.com/dxdam/literature/987650-5892.pdf
-(the server's TLS certificate had expired on 2026-12-05, so it is not in
-`datasheets/` yet; download it manually or retry later).
+Molex product spec PS-1461530100 (covers the whole 146153 series) is in
+`datasheets/Molex_146153_MOLEX-146153.pdf`, from a Farnell mirror (the
+molex.com link failed). Confirmed for 146153-0050: 2.4–2.5 GHz, 3.2 dBi
+peak, > 78 % efficiency, return loss < −10 dB, Ø1.13 mm cable, 3M 9077
+adhesive. It is a balanced dipole, so it depends less on the PCB ground.
 
 ## 4. Cost estimate (2 assembled boards, Economic PCBA)
 
