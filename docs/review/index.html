@@ -102,7 +102,7 @@ ol{margin:0;padding-left:22px}li{margin-bottom:8px}
   <div class="panel">
    <h2>Needs your attention</h2>
    <ol>
-    <li><b>Antenna: option (a) chosen.</b> FPC with a W.FL / MHF III plug, no adapter. Default: Kyocera AVX 1003893FT in the MHF III variant (DigiKey/Mouser; the stock U.FL variants do not mate). Preferred if obtainable: Espressif-certified TFPD08H10060011 (no public drawing). Ribs fit a 40 × 8 mm FPC. You buy it separately (docs/me-bom.md note A).</li>
+    <li><b>Antenna: option (a) chosen.</b> FPC with a W.FL / MHF III plug, no adapter. Part: Kyocera AVX <b>9000352F0-AE20L0100</b> (MHF III, Ø0.81 mm cable, 100 mm). Datasheet: FPC 31 × 30.5 × 0.16 mm, 3M 467 adhesive, 3.2 dBi peak at 2.4 GHz. It is made to sit on metal with 5 mm overhanging the edge. <b>Open:</b> the enclosure ribs fit a 40 × 8 mm FPC, so the antenna mount must be redesigned for 31 × 30.5 mm. You buy it separately (DigiKey/Mouser).</li>
     <li><b>Routing is automatic.</b> DRC is clean, but nobody has hand-polished it. In1 is now solid GND under every signal; plane taps are short 0.2 mm stubs. Look at the copper and plane views below.</li>
     <li><b>JLC preview.</b> Before paying, check D4/D5 polarity and IC rotations in JLC's placement preview. The CPL needs no rotation offsets by design (all ICs use JLC's own footprints).</li>
     <li><b>Enclosure fit is modelled, not printed.</b> The hinge lip, screw pilot holes (Ø2.5 mm) and clearances need a test print. Buy 2 × M3×6 and 1 × M3×12 thread-forming screws for plastic (docs/me-bom.md). USB-C overmold clearance is 0.29 mm per side: very thick overmolds may not fit.</li>
@@ -215,12 +215,12 @@ ol{margin:0;padding-left:22px}li{margin-bottom:8px}
     <thead><tr><th>File</th><th>Content</th></tr></thead>
     <tbody>
      <tr><td>geospring_adapter_gerbers.zip</td><td>4 copper + mask/paste/silk/edge, PTH + NPTH drill, drill maps, job file</td></tr>
-     <tr><td>bom_jlc.csv</td><td>31 lines, 63 parts, all with LCSC ids</td></tr>
-     <tr><td>cpl_jlc.csv</td><td>63 placements, top side</td></tr>
-     <tr><td>hand_assembly.csv</td><td>J1 RJ45 (THT, Economic PCBA is SMT only)</td></tr>
+     <tr><td>bom_jlc.csv</td><td>32 lines, 64 parts, all with LCSC ids (J1 included)</td></tr>
+     <tr><td>cpl_jlc.csv</td><td>64 placements, top side</td></tr>
+     <tr><td>hand_assembly.csv</td><td>Empty: JLC fits every part, J1 included</td></tr>
     </tbody>
    </table>
-   <p class="foot" style="margin-top:10px">Order: 4-layer JLC04161H-7628, Economic PCBA, top side, qty 2. Buy J1 (C385834) with it. Details in docs/fab.md.</p>
+   <p class="foot" style="margin-top:10px">Order: 4-layer JLC04161H-7628, Economic PCBA, top side, qty 2. JLC fits J1 (C385834, THT). In the cart (not paid): $78.96 for 5 PCBs + 2 assembled, plus $25.08 shipping, less a $10 coupon = $94.04. Details in docs/fab.md.</p>
   </div>
   <div class="panel">
    <h2>Checks</h2>
