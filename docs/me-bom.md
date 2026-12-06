@@ -5,7 +5,7 @@ Status: **draft** (rev A, 4-layer board). Three M3 screws: two hold the board, o
 
 | # | Item | Part (proposed) | Qty/unit | Source | Notes |
 |---|---|---|---|---|---|
-| 1 | 2.4 GHz FPC antenna, adhesive, U.FL (MHF1) plug, plus a W.FL / MHF III pigtail (option (a), see note A) | **Molex 146153-0050**: FPC 35 × 9 × 0.1 mm (without solder area), balanced dipole, ground-plane independent, Ø1.13 mm cable 50 mm, 3M 9077 adhesive. 2.4–2.5 / 5.15–5.85 / 5.925–7.125 GHz; at 2.4 GHz 3.2 dBi peak, > 78 % efficiency. Pigtail: W.FL / MHF III plug, Ø0.81 mm coax, 50–100 mm | 1 + 1 | LCSC C916292 / DigiKey / Mouser | See note A. Datasheet: `datasheets/Molex_146153_MOLEX-146153.pdf` (git-ignored) |
+| 1 | 2.4 GHz FPC antenna, adhesive, U.FL (MHF1) plug, plus a W.FL / MHF III pigtail (option (a), see note A) | **Molex 146153-0050**: FPC 35 × 9 × 0.1 mm (without solder area), balanced dipole, ground-plane independent, Ø1.13 mm cable 50 mm, 3M 9077 adhesive. 2.4–2.5 / 5.15–5.85 / 5.925–7.125 GHz; at 2.4 GHz 3.2 dBi peak, > 78 % efficiency. Pigtail: **Amphenol RF A-2PA-081-100B2**, AMMC to AMMC, Ø0.81 mm, 100 mm. Cut in half: two 50 mm pigtails (2 units) | 1 antenna + ½ jumper | Antenna: LCSC C916292 (≈ $2.64, 82 in stock 2026-12-06), Farnell / element14 3107399. Jumper: DigiKey A-2PA-081-100B2 (in stock 2026-12-06) | See note A. Datasheet: `datasheets/Molex_146153_MOLEX-146153.pdf` (git-ignored) |
 | 2 | Enclosure, 2 parts | 3D printed (PETG or ASA) | 1 set | Self-printed | CadQuery source in `mech/` |
 | 3 | Adhesive mount | 3M Command strip, small (≈ 16 mm wide) | 1 | Retail | Lies on the flat base face, between two V-grooves (17 mm between the inner edges). Pull tab points sideways |
 | 4 | Patch cable to heater | Cat5e/Cat6 straight, 0.3–1 m | 1 | Retail | T568A or T568B, not crossover |
@@ -22,10 +22,14 @@ an adhesive FPC on the inside of the lid back wall, 11 mm behind the PCB.
 - Part: Molex 146153-0050 (user decision: back-wall redesign). It is a
   balanced dipole and does not need a ground plane. It is easy to get.
 - Connector: the Molex has a U.FL (MHF1) plug. Replace its cable with a
-  W.FL / MHF III pigtail. Cut the pigtail to length, strip it, and solder
-  the centre and the braid to the antenna's feed pads. Keep the unshielded
-  part ≤ 2 mm. An off-the-shelf MHF III-to-MHF1 adapter cable also works,
-  with no soldering. Coil its extra length in the bay.
+  pigtail that mates the module. The module datasheet lists Hirose W.FL,
+  I-PEX MHF III and Amphenol AMMC as compatible. Hirose W.FL jumpers are
+  obsolete at DigiKey (2026-12-06), so use Amphenol A-2PA-081-100B2
+  (AMMC both ends, Ø0.81 mm, 100 mm, active). Cut it in half: one 50 mm
+  pigtail per unit. The cable route is 17 mm, so 50 mm leaves slack.
+- Solder: remove the Molex cable from the feed pads. Strip the pigtail and
+  solder the centre and the braid to the same pads. Keep the unshielded
+  part ≤ 2 mm. Coil any extra length in the bay.
 - Was: Kyocera AVX 9000352F0 (31 × 30.5 mm on-metal FPC, MHF III plug) on
   the lid roof. Dropped: the roof spot needs an on-metal antenna, and the
   user wants a common U.FL part.
