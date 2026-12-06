@@ -67,4 +67,4 @@ This is the CPL risk in PLAN section 6.
 ## 4. Mechanical parts
 
 See `docs/me-bom.md` and `docs/enclosure.md`. Print `mech/out/base.stl` and
-`mech/out/lid.stl`. Get the antenna with a W.FL / MHF III plug (note A).
+`mech/out/lid.stl`. Get the Molex 146153 antenna and a W.FL / MHF III pigtail, and solder the pigtail on (me-bom note A).

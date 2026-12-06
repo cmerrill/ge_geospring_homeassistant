@@ -20,10 +20,10 @@ reads the STL files in `mech/out/`.
 
 | Item | Value |
 |---|---|
-| Outside size | **48.8 × 46.5 × 22.6 mm** (was 48.8 × 51.2 with the back-wall antenna). Corner radius 2 mm |
+| Outside size | **48.8 × 51.2 × 22.6 mm** (back-wall antenna, 11 mm bay). Corner radius 2 mm |
 | Board | 44 × 34 × 1.6 mm, 4-layer (interface rev P4). J1 RJ45 is 12.7 mm tall |
 | Walls | 2.0 mm sides and front, 4.0 mm back (hinge groove), 2.2 mm floor, 1.8 mm roof |
-| Split | At the PCB top face. The base holds the board. The lid holds the antenna on its roof |
+| Split | At the PCB top face. The base holds the board. The lid holds the antenna on its back wall |
 | Board retention | 2 × M3 × 6 thread-forming screws (H1, H2) into base bosses. Independent of the lid |
 | Closure | Back: plastic hinge lip on the lid, under a groove in the base. Front: 1 × M3 × 12 thread-forming screw from the base bottom, through H3, into a lid post |
 | Joint | 2 mm lap ring (inner half of the wall on the base) on the sides, back and front middle |
@@ -71,9 +71,7 @@ H2 (2.6, 17.5) into Ø7.0 mm base bosses.
   PCB (H3) and into the lid post. It stops the swing and holds the front.
   The head is 0.5 mm below the back face.
 - **Metal near the antenna** (R-6, M-4). The hinge is all plastic. H1 is
-  11.1 mm and H2 10.8 mm from the antenna. The H3 tip is 7.2 mm below and in
-  front of the FPC front edge. This is allowed (user decision 2026-12-06):
-  H3 is on the ground side of an on-metal antenna. Check RSSI at bring-up.
+  10.6 mm, H2 24.4 mm and H3 40.2 mm from the antenna (≥ 10 mm).
 - **Back face (M-5).** The H3 head is outside the Command strip area, so the
   strip lies flat. Remove the device from the wall to open it.
 - **Why not snap hooks?** A 0.9 mm snap hook needs a long arm to keep the
@@ -146,31 +144,27 @@ needed.
     the thumb can press it. Standard and snagless boots stay outside.
   - J1 is a latch-down jack (from the STEP: the LED windows are at the top).
     So the latch is on the PCB side, 8.2 mm above the mounting face.
-- **Antenna.** Kyocera AVX 9000352F0 (31 × 30.5 mm FPC, me-bom note A). It
-  sticks flat inside the lid roof, label side down, over the PCB.
-  - The feed edge is 5 mm past the PCB back edge (R-5, vendor guide). That
-    edge carries a 5.5 mm strip without adhesive, the solder joint (1.6 mm
-    high) and the cable. 25.5 mm of the FPC is over the PCB ground.
-  - The FPC spans X −16.8…14.2: 1.4 mm clear of the LED guide, 2.4 mm clear
-    of the H3 post. It is 0.54 mm above the J1 shield.
-  - Two locating ribs (1.0 wide, 0.4 high) make an L at the front edge and
-    the +X edge, 0.3 mm from the FPC. Push the FPC into this corner. The −X
-    edge (cable exit, adhesive tab) and the feed edge stay open.
-  - The bay behind the board is 6.3 mm deep: 5 mm overhang plus 1.3 mm to
-    the back wall (was 11 mm). The two back stops stay.
-- **Antenna cable (R-7).** Ø0.81 mm, 100 mm. It leaves the feed ≈ 6 mm in
-  front of the feed edge, toward −X. The W.FL plug is at board (6.6, 2.6).
-  - Route: from the FPC −X edge down the back-left corner, then forward to
-    the plug. The fit check sweeps a Ø1.21 mm tube along this route: no hit
-    on the base, the lid or parts over 4 mm tall.
-  - Keep every bend radius ≥ 3 mm. Lay the spare cable in a loose loop over
-    the module, inside the lap ring.
-  - Nothing in the lid crosses the cable route. Keep the cable inside the lap
-    ring when the lid swings down, so the split cannot pinch it.
-- **RESET and BOOT.** No pinholes (U-3, U-4, user decision 2026-12-06). The
-  antenna covers both switches, and a pinhole tube would pass through it.
-  Remove the H3 screw and swing the lid up to press them. USB flashing does
-  not need BOOT.
+- **Antenna.** Molex 146153 (35 × 9 mm FPC dipole, me-bom note A). It
+  sticks flat to the inside of the lid back wall, 11 mm behind the PCB back
+  edge (R-5: ≥ 10 mm from the PCB ground).
+  - The top edge butts against the roof. The +X end butts against one
+    locating rib (1.0 wide, 1.0 deep, 0.3 mm from the FPC).
+  - The −X end (4 mm solder area, assumed) and the bottom edge stay open, so
+    the cable can leave either way.
+  - The FPC spans x −20.5…18.5 and z 11.8…20.8. The lid wall starts above
+    the lap ring at z 9.5.
+- **Antenna cable (R-7).** Ø1.13 mm (Molex) or Ø0.81 mm (W.FL pigtail). The
+  W.FL plug is at board (6.6, 2.6). The route from the −X end down and
+  forward to the plug is 17 mm long.
+  - The fit check sweeps a Ø1.53 mm tube along this route: no hit on the
+    base, the lid or parts over 4 mm tall.
+  - Keep every bend radius ≥ 5 mm (≈ 4.5 × cable OD).
+  - Coil any extra cable once in the bay, loop Ø ≥ 12 mm. The bay is
+    44.8 × 11 mm and ≥ 18 mm high.
+  - Nothing in the lid crosses the bay between the board edge and the back
+    wall, so the closing lid does not pinch the cable.
+- **RESET and BOOT.** Ø2.2 mm pinholes with Ø4.4 mm guide tubes (U-3, U-4).
+  Each tube ends 1.2 mm above the switch. Press with a paper clip.
 - **LEDs.** One light guide with two cells, and a Ø1.8 mm hole above each
   LED. Optional: press a Ø1.75 mm clear filament stub into each hole.
 - **J1 leads.** They reach 1.85 mm below the PCB. The standoff is 3.5 mm,
@@ -188,7 +182,7 @@ needed.
 | Part | Orientation | Why |
 |---|---|---|
 | Base | Floor on the bed | Bosses, column, back stops and lap ring print upward. Flat strip face on the bed |
-| Lid | Roof on the bed (turned 180° about X) | Post, light guide, antenna ribs, skirt and lip print upward. Cable openings are notches open at the top |
+| Lid | Roof on the bed (turned 180° about X) | Post, pinhole tubes, light guide, antenna rib, skirt and lip print upward. Cable openings are notches open at the top |
 
 The outer bed-side edges have 0.8 × 45° chamfers, not fillets. A bed-side
 fillet prints as a poor overhang.
@@ -280,22 +274,22 @@ Fixes made for printing:
 ## 8. Assembly
 
 1. Optional: press light-pipe stubs into the LED holes of the lid.
-2. Stick the FPC antenna to the lid roof, label side down. Push it into the
-   corner of the two ribs. The feed edge and the cable point to the back;
-   the cable leaves toward the LED guide side.
+2. Stick the FPC antenna to the inside of the lid back wall. Push its top
+   edge against the roof and its +X end against the rib. The solder end and
+   the cable are at the −X end (the USB side).
 3. Put the board on the base bosses. The connectors go into the front
    openings.
 4. Drive 2 × M3 × 6 into H1 and H2 until the heads seat.
 5. Connect the antenna plug to the module (W.FL / MHF III).
-6. Lay the cable down the back-left corner and in a loose loop over the
-   module, inside the lap ring. Tilt the lid front-up by ≈ 5°. Hook the lid
+6. Lay the cable down across the bay to the plug. Coil any extra cable
+   in the bay, loop Ø ≥ 12 mm. Tilt the lid front-up by ≈ 5°. Hook the lid
    lip under the base groove at the back.
 7. Swing the lid down. Do not pinch the antenna cable.
 8. Drive 1 × M3 × 12 into H3 from the bottom.
 9. Stick the Command strip between the two V-grooves. Let the pull tab
    point sideways.
 
-To open (also to press RESET or BOOT): pull the strip tab and take the device
+To open: pull the strip tab and take the device
 off the wall. Remove the H3 screw. Swing the lid up at the front, then unhook
 it.
 
@@ -310,17 +304,17 @@ it.
 2. Screws vs board, base and lid. The thread core is used against the part
    the screw taps into.
 3. Roof clearance over the tallest part, and the minimum lid-to-part gap.
-4. Antenna: distance from each screw to the FPC (≥ 10 mm; H3 ≥ 7 mm),
-   overhang past the PCB edge, FPC vs parts, LED guide and H3 post, and the
-   cable route tube vs base, lid and tall parts.
+4. Antenna: distance from each screw to the FPC (≥ 10 mm), PCB to FPC
+   (≥ 10 mm, R-5), FPC, joint and cable vs board, base and lid, and the
+   cable route tube vs base, lid and tall parts, with its length.
 5. Hinge sweep: lid vs base at 1–15° of swing. It needs ≥ 6° free swing.
 6. Negative control: the board moved 1.5 mm up. The check must find hits.
 7. Cable plugs, fully mated: overlap with base and lid, and clearance.
 
 ### 9.1 Results
 
-Result for board rev P4 (PCB commit 49ef899), enclosure of 2026-12-06 (roof
-antenna, 45° hinge):
+Result for board rev P4 (PCB commit 49ef899), enclosure of 2026-12-06 (back-wall
+antenna Molex 146153, 45° hinge):
 
 | Check | Result |
 |---|---|
@@ -331,12 +325,13 @@ antenna, 45° hinge):
 | [2] Thread engagement | 4.4 mm (H1, H2), 7.6 mm (H3). H3 head 0.5 mm below the back face |
 | [3] Roof over J1 (tallest, 12.7 mm) | 0.75 mm. Minimum lid-to-part gap 0.20 mm |
 | [3] H3 post to PCB | 0.13 mm |
-| [4] Screw to antenna | H1 11.1 mm, H2 10.8 mm (≥ 10). H3 7.2 mm (≥ 7, user decision) |
-| [4] Antenna position | Feed edge 5.0 mm past the PCB back edge; 25.5 of 30.5 mm over the PCB; 1.3 mm to the back wall |
-| [4] Antenna vs parts | FPC, joint, cable: 0 hits. 0.54 mm min gap (J1 shield). LED guide 1.4 mm, H3 post 2.4 mm |
-| [4] Cable route (Ø1.21 tube) | 0 hits on base, lid and parts over 4 mm tall |
+| [4] Screw to antenna | H1 10.6 mm, H2 24.4 mm, H3 40.2 mm (≥ 10) |
+| [4] PCB to antenna | 11.7 mm (R-5: ≥ 10 mm) |
+| [4] Antenna position | x −20.5…18.5 (inner wall ±22.4), z 11.8…20.8 (lid wall from z 9.5) |
+| [4] Antenna vs parts | FPC, joint, cable: 0 hits on board, base and lid |
+| [4] Cable route (Ø1.53 tube) | 0 hits on base, lid and parts over 4 mm tall. Length 17 mm |
 | [5] Hinge free swing | 8° (needs 6°) |
-| [6] Negative control (board +1.5 mm) | 3 hits found: the check works (5 before; the pinhole tubes are gone) |
+| [6] Negative control (board +1.5 mm) | 5 hits found: the check works |
 | [7] RJ45 plug + latch | 0 overlap, 0.90 mm clearance. Seats fully. Sticks out 4.8 mm: latch tail outside, thumb access OK |
 | [7] RJ45 boot (standard / snagless) | 0 overlap, 4.90 / 2.04 mm clearance |
 | [7] USB-C overmold | 0 overlap, 0.29 mm clearance (0.30 / 0.45 mm per side). Seats fully |
@@ -348,8 +343,8 @@ Renders in `docs/review/mech/`:
 - `base_with_board.png`, `lid_inside.png`, `base_bottom.png`;
 - `section_h3_hinge.png`, `section_hinge_detail.png`, `section_h1_board_screw.png`;
 - `cables_plugged.png`, `section_rj45_plug.png` (plugs fully mated);
-- `lid_antenna.png`, `antenna_in_lid.png`, `section_antenna.png` (antenna on the roof);
-- `section_leadin_h3.png`, `section_leadin_h1.png`;
+- `lid_antenna.png`, `antenna_in_lid.png`, `section_antenna.png` (antenna on the back wall);
+- `section_leadin_pinhole.png`, `section_leadin_h3.png`, `section_leadin_h1.png`;
 - `print_overhangs.png` (print orientation, overhangs in red).
 
 ## 10. Open points
@@ -357,10 +352,11 @@ Renders in `docs/review/mech/`:
 - Test-print the hinge. Tune `HFIT`, `LIP` and `GROOVE_X` if the lid is
   stiff or loose.
 - Check the pilot hole size with the actual screws and filament.
-- H3 is 7.2 mm from the antenna (allowed, ≥ 7 mm). Check RSSI at bring-up
-  (A-5). If it is weak, try an M3 × 8 (10.6 mm, 3.6 mm engagement).
-- The FPC is 0.54 mm above the J1 shield and 13 mm above In1. The vendor
-  tests it directly on metal. Check RSSI at bring-up (A-5).
+- The Molex 146153 solder area (4 mm at the −X end) is assumed. The
+  sales drawing was not found. Check the real part: the −X end and the
+  bottom edge are open, so a different cable exit still fits.
+- If a W.FL pigtail replaces the antenna's own cable (me-bom note A), check
+  RSSI at bring-up (A-5).
 - The RJ45 latch side is from the STEP shape (latch down). Check it on the
   real jack.
 - No labels are moulded in.

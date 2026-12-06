@@ -4,8 +4,8 @@
 
 Builds the parts with enclosure.py, loads build/board.step and writes
 docs/review/mech/*.png: closed views, exploded view with screws, base with
-board, lid inside, base bottom, the antenna in the lid (with the cable route
-and a section), section views (H3 closure screw + hinge, H1 board screw),
+board, lid inside, base bottom, the antenna on the lid back wall (with the
+cable route and a section), section views (H3 closure screw + hinge, H1 board screw),
 lead-in close-ups, cables plugged in, and the print orientation with the
 overhangs found by mech/printcheck.py.
 """
@@ -180,28 +180,28 @@ def main():
          "base_with_board.png", (0, -40, 200), up=(0, 1, 0),
          notes=["Base + board: screws H1, H2 into base bosses; bay at the top"])
     shot([actor(f_lid, LID, flip=True)], "lid_inside.png", (60, -120, 160),
-         notes=["Lid inside (print orientation): H3 post, LED guide, antenna ribs, skirt"])
+         notes=["Lid inside (print orientation): H3 post, pinhole tubes, LED guide, antenna rib, skirt"])
 
-    # antenna on the lid roof (9000352F0), cable route to the W.FL plug
+    # antenna on the lid back wall (Molex 146153), cable route to the W.FL plug
     ant = cq.Compound.makeCompound([a.val() for a in enc.antenna()])
     f_ant = stl(ant, "antenna")
-    f_cab = stl(enc.cable_route(enc.ANT_CABLE[1]), "cable")
+    f_cab = stl(enc.cable_route(enc.ANT_CABLE), "cable")
+    zm = enc.Z_TOP - (enc.ANT_Z0 + enc.ANT_Z1) / 2      # antenna middle, lid flipped
     shot([actor(f_lid, LID, flip=True), actor(f_ant, ANTC, flip=True)],
-         "lid_antenna.png", (0, -60, 200), up=(0, 1, 0),
-         focal=(0, enc.Y_IN_C, enc.Z_TOP), zoom=1.1,
-         notes=["Lid inside with the antenna (orange), seen from below the roof",
-                "Kyocera AVX 9000352F0: 31 x 30.5 mm FPC, pushed into the rib corner",
-                "Feed edge (solder joint, cable) at the back; cable exits toward -X"])
+         "lid_antenna.png", (0, -90, 110), focal=(0, enc.Y_IN_B - 6, zm), zoom=1.3,
+         notes=["Lid inside (turned over) with the antenna (orange) on the back wall",
+                "Molex 146153: 35 x 9 mm flex, top edge on the roof, +X edge on the rib",
+                "Solder area and cable at the -X end (right here: the lid is turned over)"])
     shot([actor(f_base, SHELL), actor(f_board, GREEN), actor(f_scr, METAL),
           actor(f_lid, LID, opacity=0.25), actor(f_ant, ANTC), actor(f_cab, CABLE)],
-         "antenna_in_lid.png", (-120, 150, 150), focal=(-4, 6, 14), zoom=1.2,
-         notes=["Closed, lid transparent: antenna on the roof over the PCB",
-                "Feed edge 5 mm past the PCB back edge (R-5); cable route to the W.FL plug"])
+         "antenna_in_lid.png", (-110, -90, 140), focal=(-6, 18, 12), zoom=1.3,
+         notes=["Closed, lid transparent: antenna on the back wall, 11 mm behind the PCB",
+                f"Cable route to the W.FL plug: {enc.cable_length():.0f} mm (dia {enc.ANT_CABLE} mm)"])
     xa = (enc.ANT_X0 + enc.ANT_X1) / 2
     section_view(base, lid, board, ant, xa, "section_antenna.png",
-                 ["Section through the antenna (orange line under the roof, dark here)",
-                  "25.5 mm over the PCB ground, 5 mm past the back edge, 1.3 mm to the wall"],
-                 (enc.Y_IN_C + 3, enc.Z_TOP / 2), 18)
+                 ["Section through the antenna (dark line on the back wall)",
+                  "PCB back edge to the antenna: 11 mm (R-5: >= 10 mm)"],
+                 (enc.Y_IN_C + 6, enc.Z_TOP / 2), 18)
     shot([actor(f_base, SHELL), actor(f_scr, METAL)], "base_bottom.png", (40, -90, -160),
          notes=["Base bottom: V-grooves mark the Command strip edges; H3 head recessed"])
 
@@ -222,6 +222,12 @@ def main():
                 "Opening chamfered 0.6 x 45 deg outside; plug and boot clear the wall"])
 
     # lead-in close-ups
+    xs = enc.bx(enc.SW[0][0])
+    ys = enc.by(enc.SW[0][1])
+    section_view(base, lid, board, scr, xs, "section_leadin_pinhole.png",
+                 ["Lead-in: RESET pinhole. Roof entry cone 3.2 -> 2.2 mm,",
+                  "tube end tapered 4.4 -> 4.2 mm, flare 2.6 mm at the tube tip"],
+                 (ys, (enc.Z_TOP + enc.Z_PCB_TOP) / 2 + 1), 9)
     xh, yh = enc.bx(enc.CLOSE_HOLE[0]), enc.by(enc.CLOSE_HOLE[1])
     section_view(base, lid, board, scr, xh, "section_leadin_h3.png",
                  ["Lead-ins at H3: 0.3 mm chamfer at the counterbore mouth (bed side),",
@@ -252,7 +258,7 @@ def main():
                  ["Section through H3. Grey base, blue lid, green PCB/parts, dark screw",
                   "Front (left): M3x12 from below: base column -> PCB -> lid post",
                   "Back (right): lid skirt lip hooks under the base groove (hinge)",
-                  "Antenna (not shown) on the roof, feed edge 5 mm past the PCB"],
+                  "Antenna (not shown) on the inside of the lid back wall"],
                  (enc.Y_IN_C, enc.Z_TOP / 2), 20)
     section_view(base, lid, board, scr, x3, "section_hinge_detail.png",
                  ["Hinge detail: lid lip (0.9 mm) under the base groove ceiling",

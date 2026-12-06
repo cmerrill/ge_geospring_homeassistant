@@ -15,7 +15,7 @@ Status: **draft for review**.
 | 3V3 buck | TPS62933 + 2.2 µH | VSYS (4.5–15 V) → 3.3 V, 3 A capable |
 | 5V_BUS LDO | HT7550 | VSYS → ~5 V for the bus side, ~10 mA load |
 | Bus interface | SN74LVC1T45 ×2, 74LVC1G07, DTA143X, SN74LVC1G14, SRV05-4, BAV99, series R | Level shifting, GEA2 single-wire driver, ESD |
-| MCU / radio | ESP32-C6-MINI-1U-H4 | ESPHome + esphome-gea. U.FL to antenna |
+| MCU / radio | ESP32-C6-MINI-1U-H4 | ESPHome + esphome-gea. W.FL / MHF III to antenna |
 | Antenna | Molex 146153-0050 (ME BOM) | 2.4 GHz FPC dipole, stuck inside the enclosure |
 | UI | 2 LEDs, BOOT + RESET buttons | Status and recovery through pinholes |
 | USB ESD | USBLC6-2SC6 | D+/D− protection |

@@ -5,7 +5,7 @@ Status: **draft** (rev A, 4-layer board). Three M3 screws: two hold the board, o
 
 | # | Item | Part (proposed) | Qty/unit | Source | Notes |
 |---|---|---|---|---|---|
-| 1 | 2.4 GHz FPC antenna, adhesive, **W.FL / MHF III plug** (option (a), no adapter) | **Kyocera AVX 9000352F0-AE20L0100**: FPC 31 × 30.5 × 0.16 mm (1.6 mm at the cable joint), MHF III plug, Ø0.81 mm cable 100 ± 3 mm, 3M 467 adhesive. 2.4–2.48 / 5.15–7.125 GHz; at 2.4 GHz 3.2 dBi peak, 55 % efficiency | 1 | DigiKey (≈ $4.58, in stock 2026-12-06) | See note A. Datasheet: `datasheets/KyoceraAVX_9000352F0_antenna.pdf` (git-ignored) |
+| 1 | 2.4 GHz FPC antenna, adhesive, U.FL (MHF1) plug, plus a W.FL / MHF III pigtail (option (a), see note A) | **Molex 146153-0050**: FPC 35 × 9 × 0.1 mm (without solder area), balanced dipole, ground-plane independent, Ø1.13 mm cable 50 mm, 3M 9077 adhesive. 2.4–2.5 / 5.15–5.85 / 5.925–7.125 GHz; at 2.4 GHz 3.2 dBi peak, > 78 % efficiency. Pigtail: W.FL / MHF III plug, Ø0.81 mm coax, 50–100 mm | 1 + 1 | LCSC C916292 / DigiKey / Mouser | See note A. Datasheet: `datasheets/Molex_146153_MOLEX-146153.pdf` (git-ignored) |
 | 2 | Enclosure, 2 parts | 3D printed (PETG or ASA) | 1 set | Self-printed | CadQuery source in `mech/` |
 | 3 | Adhesive mount | 3M Command strip, small (≈ 16 mm wide) | 1 | Retail | Lies on the flat base face, between two V-grooves (17 mm between the inner edges). Pull tab points sideways |
 | 4 | Patch cable to heater | Cat5e/Cat6 straight, 0.3–1 m | 1 | Retail | T568A or T568B, not crossover |
@@ -15,23 +15,22 @@ Status: **draft** (rev A, 4-layer board). Three M3 screws: two hold the board, o
 | 8b | Option for item 8 | M3 × 10 pan-head machine screw (ISO 7045) + M3 × 5.7 heat-set insert (Ruthex RX-M3x5.7 class) | 1 + 1 | Retail | Only with `enclosure.py --insert`. Use if the lid is opened often |
 | 6 | Light pipes (optional) | Ø1.75 mm clear PETG filament, 2 × 2 mm stubs | 0–2 | Spare filament | Press into the LED holes in the lid |
 
-**Note A (decided 2026-12-06).** Antenna option (a): an adhesive FPC with a
-W.FL / MHF III plug that mates the module directly. No adapter.
+**Note A (decided 2026-12-06, changed 2026-12-06).** Antenna option (a):
+an adhesive FPC on the inside of the lid back wall, 11 mm behind the PCB.
 - The ESP32-C6-MINI-1U has a third-generation connector (Hirose W.FL,
   I-PEX MHF III, Amphenol AMMC). It is not U.FL/MHF1.
-- Part: Kyocera AVX 9000352F0-AE20L0100 (user decision, 2026-12-06). A
-  distributor search found no other adhesive 2.4 GHz FPC with an MHF III plug
-  and a datasheet. Kyocera 1003893FT (40 × 8 mm) is U.FL only; other
-  connectors are a special inquiry. Espressif's TFPD08H10060011 has no public
-  drawing.
-- Placement (datasheet): the antenna is made to sit over metal, with only
-  5 mm of the FPC past the metal edge. It sticks inside the lid roof over the
-  board. The feed edge (5.5 mm strip without adhesive, solder joint, cable)
-  is 5 mm past the PCB back edge. This replaces the ≥ 10 mm ground clearance
-  in R-5.
-- Enclosure: two locating ribs on the roof form a corner (front edge, +X
-  edge). Push the FPC into the corner, label side down (docs/enclosure.md).
-- The antenna covers RESET and BOOT, so they have no pinholes (U-3, U-4).
+- Part: Molex 146153-0050 (user decision: back-wall redesign). It is a
+  balanced dipole and does not need a ground plane. It is easy to get.
+- Connector: the Molex has a U.FL (MHF1) plug. Replace its cable with a
+  W.FL / MHF III pigtail. Cut the pigtail to length, strip it, and solder
+  the centre and the braid to the antenna's feed pads. Keep the unshielded
+  part ≤ 2 mm. An off-the-shelf MHF III-to-MHF1 adapter cable also works,
+  with no soldering. Coil its extra length in the bay.
+- Was: Kyocera AVX 9000352F0 (31 × 30.5 mm on-metal FPC, MHF III plug) on
+  the lid roof. Dropped: the roof spot needs an on-metal antenna, and the
+  user wants a common U.FL part.
+- Enclosure: the top edge butts against the roof, the +X end against one
+  rib (docs/enclosure.md). RESET and BOOT have pinholes again (U-3, U-4).
 - Gain above 2.33 dBi (Espressif's certified antenna) is outside the module
   certification. The device is for personal use (requirements section 2), so
   this is accepted. Check A-5 (RSSI) at bring-up.
