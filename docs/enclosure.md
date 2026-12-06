@@ -42,8 +42,9 @@ H2 (2.6, 17.5) into Ø7.0 mm base bosses.
 - Snap hooks over the board edge need edge keep-outs and hold less well
   against vibration. A slot plus a screw needs a part-free back strip, and the
   module sits there. So screws are the robust choice.
-- The H3 closure screw also clamps the front edge between the base column and
-  the lid post. This is extra; the board does not need it.
+- The H3 closure screw passes through the front edge. The base column is
+  under the PCB, and the lid post stops 0.13 mm above it. So the front edge
+  cannot lift even if H1/H2 loosen. This is extra; the board does not need it.
 
 ## 3. Closure
 
@@ -157,12 +158,19 @@ Result: see section 9.
 
 ## 9. Results
 
-Result for the P1 stand-in board (final board: see the review page):
-- 0 overlaps (base, lid, screws).
-- Roof 0.75 mm above J1.
-- H1 is 10.3 mm from the antenna.
-- Free swing 8°.
-- The negative control finds 4 hits.
+Result for the final routed board (interface rev P3, PCB commit a384872):
+
+| Check | Result |
+|---|---|
+| Board vs base / lid | 0 / 0 overlapping solids |
+| Screws vs board, base, lid | 0 overlaps for H1, H2, H3 |
+| Thread engagement | 4.4 mm (H1, H2), 7.1 mm (H3) |
+| Roof over J1 (tallest, 9.55 mm) | 0.75 mm. Minimum lid-to-part gap 0.24 mm (front wall at J1) |
+| H3 post to PCB | 0.13 mm |
+| Screw to antenna zone | H1 10.4 mm, H2 25.2 mm, H3 39.7 mm |
+| Board edge to antenna plane | 11.0 mm |
+| Hinge free swing | 8° (needs 6°) |
+| Negative control (board +1.5 mm) | 5 hits found: the check works |
 
 Renders in `docs/review/mech/`:
 - closed (front, back);
