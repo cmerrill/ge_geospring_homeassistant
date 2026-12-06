@@ -51,7 +51,7 @@ USB = (6.2, 1.65, 13.0, 7.5, 1.5)          # J2: 12.4 x 6.6 overmold + 0.3 / 0.4
 RJ = (35.5, (TALL + 0.6) / 2, 15.0, TALL + 0.6, 0.6)  # plug 11.7, boots <= 14 wide
 J1_LEADS = (27.0, 44.0, 18.6, 33.6)        # u0, u1, v0, v1 of the floor pocket
 J1_POCKET = 0.0                            # J1 pins 1.4 mm below the PCB: no pocket needed
-SW = [(23.0, 3.4), (31.0, 3.4)]            # RESET, BOOT
+SW = [(22.75, 3.4), (30.45, 3.4)]          # SW1 RESET (EN), SW2 BOOT (GPIO9); gen_pcb.py
 SW_TOP = 1.5                               # switch actuator above PCB top
 PIN_D, LED_D = 2.2, 1.8                    # pinhole, LED hole
 # engraved labels on the roof beside each pinhole, on its outer side:
@@ -67,8 +67,8 @@ DATASHEET = {
     "J1 RJ45R08P-A004": (35.5, 26.0, 12.7, 1.6),
     "J2 USB-C": (6.2, 31.0, 3.26, None),
     "U4 ESP32-C6-MINI-1U": (11.2, 10.0, 2.4, None),
-    "SW1 TS-1187A": (23.0, 3.4, 1.5, None),
-    "SW2 TS-1187A": (31.0, 3.4, 1.5, None),
+    "SW1 TS-1187A": (22.75, 3.4, 1.5, None),
+    "SW2 TS-1187A": (30.45, 3.4, 1.5, None),
 }
 HEIGHT_TOL = 0.4                # 1.2 mm would be lost in a bad offset (J1 was 3.2 mm off)
 
@@ -702,6 +702,24 @@ def check(base, lid):
     print(f"  roof to tallest part: {pcb_free:.2f} mm")
     print(f"  min lid-to-component distance: {dmin:.2f} mm")
     print(f"  H3 post to PCB top: {l.distance(pcb):.2f} mm (post clamps the PCB)")
+    # each pinhole must sit over its switch actuator (the small top solid)
+    for (u, v), (txt, _) in zip(SW, SW_LABELS):
+        x, y = bx(u), by(v)
+        act = [s.BoundingBox() for s in parts
+               if s.BoundingBox().xmin <= x <= s.BoundingBox().xmax
+               and s.BoundingBox().ymin <= y <= s.BoundingBox().ymax
+               and abs(s.BoundingBox().zmax - Z_PCB_TOP - SW_TOP) < 0.1
+               and s.BoundingBox().xlen < 3.0]
+        if not act:
+            print(f"  {txt} pinhole: no switch actuator under it  FAIL")
+            ok = False
+            continue
+        c = act[0].center
+        off = math.hypot(c.x - x, c.y - y)
+        good = off <= 0.1
+        ok &= good
+        print(f"  {txt} pinhole over actuator (dia {act[0].xlen:.1f}): offset {off:.2f} mm",
+              "OK" if good else "FAIL")
     ok &= pcb_free > 0.3 and dmin > 0.15   # 0.2 mm front gap is by design
 
     print("\n[4] antenna on the lid back wall (R-5, R-6, R-7)")

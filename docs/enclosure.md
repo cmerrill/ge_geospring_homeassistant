@@ -173,6 +173,10 @@ needed.
     wall, so the closing lid does not pinch the cable.
 - **RESET and BOOT.** Ø2.2 mm pinholes with Ø4.4 mm guide tubes (U-3, U-4).
   Each tube ends 1.2 mm above the switch. Press with a paper clip.
+  - Positions: SW1 RESET (EN) at board (22.75, 3.4), SW2 BOOT (GPIO9) at
+    (30.45, 3.4), from `gen_pcb.py`. The fit check [3] confirms each
+    pinhole is centred on its Ø2.0 mm actuator (≤ 0.1 mm). Before
+    2026-12-06 they used stale P2 values (23.0, 31.0), 0.25 / 0.55 mm off.
   - Labels: "RESET" and "BOOT" engraved 0.6 mm deep in the roof, bold sans,
     3 mm font (2.2 mm cap height). Each sits beside its hole on the outer
     side, 0.8 mm from the entry cone: "RESET ● ● BOOT". They read the right
