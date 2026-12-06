@@ -18,7 +18,8 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[R]` needs user revie
 | Power | USB-C **and** appliance power (RJ45 pins 1/3, 4.3–15 V) | USB-C also gives programming and logs (C6 native USB) |
 | Bus support | GEA3 (full duplex, 230400 baud) **and** GEA2 (single wire, 19200 baud) | GEA2 adds a few small parts |
 | Antenna | Internal (module PCB antenna), no external antenna | Keep-out zone and enclosure material matter |
-| Fab | JLCPCB, economic PCBA, top-side SMT only, prefer Basic parts | Minimise Extended parts (each adds a setup fee) |
+| Fab | JLCPCB **Standard PCBA**, top-side only, prefer Basic parts | Needed for ESP32-C6-MINI-1 (PCB antenna). ~$40–45 more per order than Economic |
+| ECAD | KiCad 10 (user installing) | Create project files in KiCad 10; re-run phase 1 smoke tests on it |
 | VCS | git, commit at the end of each phase | |
 
 ## 2. Open questions (answer before or during the phase listed)
@@ -122,7 +123,7 @@ Phase 1 notes:
   PCB antenna) shows Economic. We must choose: Standard PCBA (more cost),
   a different module with an on-board antenna, or chip-down ESP32-C6.
 
-### Phase 2 — Requirements `[R]`
+### Phase 2 — Requirements `[R]` — draft in `docs/requirements.md`, awaiting review
 
 - Write `docs/requirements.md` from section 1 and the answers to section 2.
 - Include: functional, electrical (rails, current budget, ESD), mechanical
@@ -236,3 +237,5 @@ Phase 1 notes:
 - 2026-12-05 — Plan created. Decisions: ESP32-C6 WiFi-first, RJ45 jack +
   patch cable, USB-C + appliance power, GEA2 + GEA3. Heater model is
   PH40S10BPY (GEA3).
+- 2026-12-05 — Phase 1 done. Chose JLC Standard PCBA for the PCB-antenna
+  module. Switching ECAD to KiCad 10. Phase 2 requirements drafted.
