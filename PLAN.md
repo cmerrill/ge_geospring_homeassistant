@@ -287,3 +287,7 @@ Phase 1 notes:
 - 2026-12-05 — Phase 9 drafted: Gerbers, JLC BOM/CPL in fab/rev-A, checks
   pass (DRC 0/0/0, BOM = CPL). U6 moved to JLC's SOT-23-6 footprint so no
   CPL rotation offsets are needed. J1 is hand-soldered. Not ordered.
+- 2026-12-06 — Antenna back to the lid back wall (user request): Molex
+  146153 (U.FL, ground-plane independent) with a W.FL / MHF III pigtail
+  soldered on. Bay 11 mm, enclosure 48.8 × 51.2 × 22.6 mm, RESET/BOOT
+  pinholes restored. Fit and print checks pass. Kyocera 9000352F0 dropped.

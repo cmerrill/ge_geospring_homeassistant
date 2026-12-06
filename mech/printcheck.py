@@ -106,11 +106,15 @@ def zones(part):
     # hinge faces are a mechanical interface: no overhang at all (M-3)
     for name, box in E.hinge_zones(part):
         z.append(("FORBIDDEN (hinge face overhang)", name, box, "forbid"))
-    # forbidden: inside the board-screw bosses and pilots
+    # forbidden: inside the board-screw bosses and pilots, pinhole tubes
     for (u, v) in E.BOARD_HOLES:
         x, y = E.bx(u), E.by(v)
         z.append(("FORBIDDEN (boss / pilot)", f"boss {u},{v}",
                   (x - 4, x + 4, y - 4, y + 4, -1, E.Z_SPLIT), "forbid"))
+    for (u, v) in E.SW:
+        x, y = E.bx(u), E.by(v)
+        z.append(("FORBIDDEN (pinhole tube)", f"tube {u},{v}",
+                  (x - 2.5, x + 2.5, y - 2.5, y + 2.5, E.Z_SPLIT, E.Z_TOP + 1), "forbid"))
     return z
 
 

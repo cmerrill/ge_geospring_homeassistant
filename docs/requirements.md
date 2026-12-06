@@ -72,8 +72,8 @@ Connected to the heater with a standard straight Ethernet patch cable
 |---|---|---|
 | U-1 | Status LED (power / WiFi state) | accepted |
 | U-2 | Bus activity LED | accepted |
-| U-3 | BOOT button (GPIO9). Was: reachable through a pinhole. Now (2026-12-06, user decision): no pinhole, the roof antenna covers the switch. Open the lid (one screw) to press it | accepted |
-| U-4 | RESET button (EN). Was: reachable through a pinhole. Now (2026-12-06, user decision): no pinhole, as U-3 | accepted |
+| U-3 | BOOT button (GPIO9), reachable through a pinhole. (2026-12-06: briefly no pinhole with the roof antenna; restored with the back-wall antenna) | accepted |
+| U-4 | RESET button (EN), reachable through a pinhole (as U-3) | accepted |
 
 ## 5. Electrical requirements
 
@@ -96,9 +96,9 @@ Connected to the heater with a standard straight Ethernet patch cable
 |---|---|
 | R-1 | No antenna outside the enclosure. The antenna sits inside the enclosure. |
 | R-2 | Use an ESP32-C6 module with an external-antenna connector (on the -MINI-1U this is 3rd-gen W.FL / MHF III / AMMC, not U.FL — Phase 6 finding), e.g. ESP32-C6-MINI-1U (Economic PCBA eligible). The on-module PCB-antenna variant is Standard-PCBA only, so it is not used. |
-| R-3 | The antenna is a separate part on the ME BOM. **Decision (2026-12-06): option (a)**, an adhesive 2.4 GHz FPC antenna with an integrated cable and a W.FL / MHF III plug that mates the module directly (no adapter). Part (2026-12-06): Kyocera AVX 9000352F0-AE20L0100, 31 × 30.5 mm (see `docs/me-bom.md` item 1). It sticks inside the lid, over the board (enclosure redesign pending). Options (b) separate antenna board and (c) on-board antenna are not used. |
+| R-3 | The antenna is a separate part on the ME BOM. **Decision (2026-12-06): option (a)**, an adhesive 2.4 GHz FPC antenna with an integrated cable to the module's W.FL / MHF III receptacle. Part (2026-12-06, changed): Molex 146153-0050, 35 × 9 mm, with a W.FL / MHF III pigtail soldered on in place of its U.FL cable (see `docs/me-bom.md` item 1, note A). It sticks to the inside of the lid back wall. Was: Kyocera AVX 9000352F0 on the lid roof. Options (b) separate antenna board and (c) on-board antenna are not used. |
 | R-4 | Antenna: 2.4 GHz (2400–2500 MHz), 50 Ω, linear, gain ≥ 2 dBi typical, cable ≤ 100 mm, plug mates with the module's W.FL / MHF III / AMMC receptacle (directly or by a short adapter jumper). |
-| R-5 | Antenna placement: follow the antenna vendor's guide. For 9000352F0 (2026-12-06): over the PCB ground plane, with 5 mm of the FPC past the PCB back edge. Keep it away from the RJ45 cable and USB cable. Was: ≥ 10 mm from the PCB ground plane. |
+| R-5 | Antenna placement: follow the antenna vendor's guide. For Molex 146153 (2026-12-06): on the lid back wall, ≥ 10 mm from the PCB ground plane. Keep it away from the RJ45 cable and USB cable. (Briefly: 9000352F0 over the PCB ground, on the roof.) |
 | R-6 | The enclosure holds the antenna in a fixed position (pocket or flat wall area). Plastic only near the antenna (no metal inserts, screws or labels). |
 | R-7 | The U.FL cable route keeps a bend radius per the cable datasheet and does not pinch the cable when the enclosure closes. |
 | R-8 | Target: reliable link at the location of a water heater (often a garage or basement, sometimes near a metal tank). Tested at bring-up. |
