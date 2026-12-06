@@ -73,8 +73,8 @@ The enclosure needs no feature here. Do not put a boss or rib over them.
 
 | Part | Centre | Note |
 |---|---|---|
-| SW1 RESET | (23.0, 3.4) | TS-1187A, 5.1 × 5.1 mm body, actuator top 1.5 mm above PCB |
-| SW2 BOOT | (31.0, 3.4) | same |
+| SW1 RESET | (22.9, 3.4) | TS-1187A, 5.1 × 5.1 mm body, actuator top 1.5 mm above PCB |
+| SW2 BOOT | (30.6, 3.4) | same |
 | D4 status (red) | (1.8, 9.5) | 0603 LED, 0.8 mm tall |
 | D5 bus (green) | (1.8, 11.9) | 0603 LED; 2.4 mm below D4 (one column) |
 
@@ -95,7 +95,8 @@ Nearest part over 1.5 mm tall to a switch centre: the module (2.4 mm),
 
 ## 8. Bottom side
 
-No assembled parts on the bottom. J1 leads and pegs protrude ≈ 3 mm.
+No assembled parts on the bottom. J1 leads, pegs and shield tabs protrude ≤ 5.0 mm
+(shield tabs at about x 29.5–32 and 42–44.5, y 27–31; per ME fit check).
 Test pads TP1–TP4 are bare copper pads on the bottom, under the module
 (x 7–12, y 3–8). Nothing else protrudes. Flat inside Ø7.5 at H1–H3.
 

@@ -18,8 +18,8 @@ insert variant (section 4.3).
 
 | Item | Value |
 |---|---|
-| Outside size | **46.8 × 51.2 × 19.9 mm** (old: 60.8 × 61.2 × 22.6 mm) |
-| Board | 42 × 34 × 1.6 mm, 4-layer |
+| Outside size | **48.8 × 51.2 × 19.9 mm** (old: 60.8 × 61.2 × 22.6 mm). Corner radius 2 mm |
+| Board | 44 × 34 × 1.6 mm, 4-layer (interface rev P2) |
 | Walls | 2.0 mm sides and front, 4.0 mm back (hinge groove), 2.2 mm floor, 1.8 mm roof |
 | Split | At the PCB top face. The base holds the board. The lid holds the antenna |
 | Board retention | 2 × M3 × 6 thread-forming screws (H1, H2) into base bosses. Independent of the lid |
@@ -30,8 +30,8 @@ insert variant (section 4.3).
 
 ## 2. Board retention
 
-**Choice:** two M3 × 6 thread-forming screws through H1 (39.6, 2.6) and
-H2 (2.6, 16.5) into Ø7.0 mm base bosses.
+**Choice:** two M3 × 6 thread-forming screws through H1 (41.6, 2.6) and
+H2 (2.6, 17.5) into Ø7.0 mm base bosses.
 
 **Why:**
 - The screws clamp the board to the bosses. The board cannot lift, slide or
@@ -57,7 +57,7 @@ H2 (2.6, 16.5) into Ø7.0 mm base bosses.
   PCB (H3) and into the lid post. It stops the swing and holds the front.
   The head is 0.5 mm below the back face.
 - **No metal near the antenna** (R-6, M-4). The hinge is all plastic. The
-  nearest screw (H1) is 10.3 mm from the antenna zone. H3 is ≈ 40 mm away.
+  nearest screw (H1) is 10.4 mm from the antenna zone. H3 is ≈ 40 mm away.
 - **Back face (M-5).** The H3 head is outside the Command strip area, so the
   strip lies flat. Remove the device from the wall to open it.
 - **Why not snap hooks?** A 0.9 mm snap hook needs a long arm to keep the
@@ -96,9 +96,12 @@ Use this if the lid is opened often. Build with `enclosure.py --insert`.
 
 ## 5. Other features
 
-- **Cable openings.** USB-C 13 × 7.5 mm (plug overmolds go in) and RJ45
-  16.5 × 10.2 mm, in the front wall. Each has a 0.8 mm × 45° chamfer on the
-  outside edge (N-3). Both connector faces are flush with the board edge.
+- **Cable openings.** In the front wall. Each has a 0.6 mm × 45° chamfer on
+  the outside edge (N-3). Both connector faces are flush with the board edge.
+  - USB-C: 13 × 7.5 mm. A plug overmold (≤ 12.35 × 6.5 mm) goes in and
+    reaches the receptacle face.
+  - RJ45: 14.5 × 10.2 mm. The plug is 11.7 mm wide; the latch stays
+    reachable.
 - **Antenna bay.** 11 mm deep behind the board (R-5: ≥ 10 mm from the PCB
   ground). The FPC antenna sticks to the inside of the lid back wall, between
   two locating ribs. The rib gap (`ANT_L` = 36 mm) and height (`ANT_W` =
@@ -107,7 +110,8 @@ Use this if the lid is opened often. Build with `enclosure.py --insert`.
   ends 1.2 mm above the switch. Press with a paper clip.
 - **LEDs.** One light guide with two cells, and a Ø1.8 mm hole above each
   LED. Optional: press a Ø1.75 mm clear filament stub into each hole.
-- **J1 leads.** A 0.8 mm floor pocket under J1 clears the THT leads and pegs.
+- **J1 leads.** A 1.4 mm floor pocket under J1 clears the THT leads, pegs and
+  shield tabs. The tabs reach 5.0 mm below the PCB. 0.8 mm of floor remains.
 - **Back stops.** Two ribs in the bay, behind the board edge.
 
 ## 6. Printing

@@ -37,18 +37,19 @@ if "--board" in sys.argv:          # test a different board STEP
 
 # --- board: docs/ee-me-interface.md ---
 KICAD_ORIGIN = (100.0, 100.0)   # board top-left corner in the .kicad_pcb
-BW, BH, BT = 42.0, 34.0, 1.6
+BW, BH, BT = 44.0, 34.0, 1.6     # interface rev P2
 TALL = 9.55                     # tallest part above the PCB top (J1)
-BOARD_HOLES = [(39.6, 2.6), (2.6, 16.5)]   # H1, H2: board screws
+BOARD_HOLES = [(41.6, 2.6), (2.6, 17.5)]   # H1, H2: board screws
 CLOSE_HOLE = (19.5, 31.4)                  # H3: closure screw
 HOLE_D = 3.3                    # NPTH
 # cable openings: (centre u, centre z above PCB top, width, height, corner r)
 USB = (6.2, 1.63, 13.0, 7.5, 2.5)          # J2, overmold enters the opening
-RJ = (33.5, (TALL + 0.2) / 2, 16.5, TALL + 0.6, 0.6)
-J1_LEADS = (25.5, 41.5, 19.0, 33.0)        # u0, u1, v0, v1 of the floor pocket
-SW = [(23.0, 3.6), (29.0, 3.6)]            # RESET, BOOT (P1 placeholder)
+RJ = (35.5, (TALL + 0.2) / 2, 14.5, TALL + 0.6, 0.6)  # plug 11.7 wide
+J1_LEADS = (27.0, 44.0, 18.6, 33.6)        # u0, u1, v0, v1 of the floor pocket
+J1_POCKET = 1.4                            # J1 shield tabs reach 5.0 mm below the PCB
+SW = [(23.0, 3.4), (31.0, 3.4)]            # RESET, BOOT
 SW_TOP = 1.5                               # switch actuator above PCB top
-LEDS = [(35.0, 7.4), (35.0, 9.8)]          # status, bus (P1 placeholder)
+LEDS = [(1.8, 9.5), (1.8, 11.9)]           # D4 status, D5 bus
 
 # --- screws: M3 thread-forming screw for plastics, pan head
 # (PT / K30 class, e.g. EJOT PT K30, or generic "M3 self-tapping for plastic")
@@ -72,7 +73,7 @@ BAY = 11.0                      # antenna bay behind the board (R-5: >= 10 mm)
 STANDOFF = 4.0                  # floor to board bottom (J1 leads ~3 mm)
 HEADROOM = 0.75
 LAP_H, LAP_T, FIT = 2.0, 1.0, 0.15
-R_OUT = 3.0
+R_OUT = 2.0
 BOSS_D = 7.0                    # board-screw bosses, lid post (~2.8 x pilot)
 CB_D, CB_DEPTH = 6.8, 2.9       # closure-screw counterbore (head 0.5 below face)
 # hinge: lid skirt with an inward lip, base back wall with a groove
@@ -136,7 +137,7 @@ def shell():
     return outer.cut(cavity)
 
 
-def opening(cx, cz, w, h, r, c=0.8):
+def opening(cx, cz, w, h, r, c=0.6):
     """Cable opening through the front wall with a c x 45 deg chamfer on the
     outside edge (N-3: no sharp edges)."""
     y_out = Y_OUT_F
@@ -176,7 +177,7 @@ def base_features(b):
     b = b.cut(cyl(cx, cy, CB_D, -1, CB_DEPTH))
     # floor pocket for the J1 leads and pegs
     u0, u1, v0, v1 = J1_LEADS
-    b = b.cut(box(bx(u0), bx(u1), by(v1), by(v0), FLOOR - 0.8, FLOOR + 0.1))
+    b = b.cut(box(bx(u0), bx(u1), by(v1), by(v0), FLOOR - J1_POCKET, FLOOR + 0.1))
     # back stops in the bay: the board cannot slide back under plug force
     for x in (-8.0, 8.0):
         b = b.union(box(x - 1.5, x + 1.5, BH / 2 + GAP, BH / 2 + GAP + 2.0,
