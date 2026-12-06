@@ -148,7 +148,10 @@ For all holes:
 
 ### 10.4 Antenna bay (ME)
 
-- The bay is 11 mm deep behind the back edge (R-5: ≥ 10 mm).
-- The FPC antenna sticks to the inside of the lid back wall.
-- **Pending:** the antenna is now 9000352F0 (31 × 30.5 mm). It moves to the lid roof, over the board, 5 mm past the back edge. The bay may change.
-- Nearest metal: the H1 screw. `enclosure.py --check` reports its distance to the antenna zone (≥ 10 mm).
+- Antenna: Kyocera AVX 9000352F0 (31 × 30.5 mm FPC). It sticks flat inside the lid roof, over the board (In1 is solid GND).
+- The feed edge is 5 mm past the board back edge (R-5, vendor guide). The FPC spans board u 5.2–36.2, v −5.0…25.5.
+- The bay is 6.3 mm deep behind the back edge: 5 mm overhang plus 1.3 mm to the back wall.
+- The FPC covers SW1 and SW2. They have no pinholes now (U-3, U-4): open the lid to press them.
+- The FPC is 0.54 mm above the J1 shield (J1 12.7 mm, roof headroom 0.75 mm). Do not raise J1 or any part under the roof.
+- Cable: from the feed (near the back edge, exit toward −u) down the back-left corner to the W.FL plug at (6.6, 2.6). Keep the strip u 0–8, v 0–4 free of parts over 4 mm tall.
+- Metal: `enclosure.py --check` reports each screw's distance to the antenna. H1 11.1 mm, H2 10.8 mm (≥ 10 mm). H3 7.2 mm: allowed (≥ 7 mm, user decision 2026-12-06), check RSSI at bring-up (A-5).

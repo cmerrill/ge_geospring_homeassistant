@@ -5,7 +5,8 @@ Slices mech/out/{base,lid}.stl in print orientation into 0.2 mm layers at
   - overhangs steeper than ~45 deg from vertical, and bridges (span, location);
   - walls thinner than 2 perimeters (0.8 mm) and features under 0.4 mm;
   - slender posts (height / width > 8);
-  - where supports would be needed, with zone rules.
+  - where supports would be needed, with zone rules. Any overhang on a hinge
+    face (base groove, lid skirt and lip) is FORBIDDEN, whatever its reach.
 
 Print orientation: base floor-down. Lid roof-down (turned 180 deg about X).
 
@@ -102,23 +103,14 @@ def zones(part):
     r = E.CB_D / 2 + 1.5
     z.append(("accepted (H3 counterbore ceiling, bridge steps)", "H3",
               (xh - r, xh + r, yh - r, yh + r, -1, E.Z_SPLIT), "ok"))
-    if part == "base":
-        z.append(("accepted (hinge groove ceiling)", "hinge groove",
-                  (-E.X_OUT, E.X_OUT, E.Y_OUT_B - E.SK_T - E.LIP - E.GROOVE_X - 0.5,
-                   E.Y_OUT_B + 0.5, E.Z_SPLIT - E.SK_H - 0.5, E.Z_SPLIT + 0.5), "ok"))
-    else:
-        z.append(("accepted (lid lip underside)", "lid lip",
-                  (-E.X_OUT, E.X_OUT, E.Y_OUT_B - E.SK_T - E.LIP - 0.5, E.Y_OUT_B + 0.5,
-                   E.Z_SPLIT - E.SK_H - 0.5, E.Z_SPLIT - E.SK_H + E.LIP_H + 1.0), "ok"))
-    # forbidden: inside bosses, pinhole tubes, light guide, screw holes
+    # hinge faces are a mechanical interface: no overhang at all (M-3)
+    for name, box in E.hinge_zones(part):
+        z.append(("FORBIDDEN (hinge face overhang)", name, box, "forbid"))
+    # forbidden: inside the board-screw bosses and pilots
     for (u, v) in E.BOARD_HOLES:
         x, y = E.bx(u), E.by(v)
         z.append(("FORBIDDEN (boss / pilot)", f"boss {u},{v}",
                   (x - 4, x + 4, y - 4, y + 4, -1, E.Z_SPLIT), "forbid"))
-    for (u, v) in E.SW:
-        x, y = E.bx(u), E.by(v)
-        z.append(("FORBIDDEN (pinhole tube)", f"tube {u},{v}",
-                  (x - 2.5, x + 2.5, y - 2.5, y + 2.5, E.Z_SPLIT, E.Z_TOP + 1), "forbid"))
     return z
 
 
