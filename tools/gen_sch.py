@@ -154,7 +154,7 @@ def make_custom(name, spec):
     def add(entry, x, y, a):
         nums, pname, ptype = entry
         for i, num in enumerate(nums.split(",")):
-            node = [S("pin"), S(ptype if i == 0 else "passive"), S("line"),
+            node = [S("pin"), S(ptype if i == 0 or ptype == "no_connect" else "passive"), S("line"),
                     [S("at"), n(x), n(y), n(a)], [S("length"), n(2.54)]]
             if i:
                 node.append([S("hide"), S("yes")])

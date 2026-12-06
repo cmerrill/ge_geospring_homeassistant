@@ -36,7 +36,7 @@ VSYS ─ HT7550 LDO ─ 5V_BUS (GEA3/GEA2 bus side, ~10 mA)
 
 | Function | Part | LCSC | Lib | Stock | Unit $ | Package | Notes |
 |---|---|---|---|---|---|---|---|
-| MCU + radio | ESP32-C6-MINI-1U-H4 | C20627095 | E | 2,334 | 4.13 | 13.2×12.5 mm module | U.FL on module. 4 MB flash, 105 °C. Only -1U variant in stock (N4 = 0) |
+| MCU + radio | ESP32-C6-MINI-1U-H4 | C20627095 | E | 2,334 | 4.13 | 13.2×12.5 mm module | 3rd-gen W.FL/MHF III antenna connector on module (not U.FL; see me-bom note A). 4 MB flash, 105 °C. Only -1U variant in stock (N4 = 0) |
 | USB-C | HRO TYPE-C-31-M-12 | C165948 | E | 358k | 0.19 | 16-pin SMT + 4 shell legs | 20 V / 5 A rating. Shell legs reflow-soldered |
 | RJ45 | Ckmtw R-RJ45R08P-A004 | C385834 | E | 97k | 0.22 | THT, 15.9×15.1×12.6 mm | Plain 8P8C, no magnetics, unshielded. Hand-soldered (Economic THT) |
 | Power mux | TPS2121RUXR | C485916 | E | 19k | 0.85 | VQFN-HR-12 2×2.5 mm | 2.8–22 V, **abs max 24 V**, priority mode, current limit |
@@ -77,7 +77,11 @@ VSYS ─ HT7550 LDO ─ 5V_BUS (GEA3/GEA2 bus side, ~10 mA)
 | Assembly | Peel, stick, snap U.FL | Extra part to mount | Snap U.FL jumper |
 | Effect on PCB | None | None | Adds board area, keep-out, 3 extra parts |
 
-**Recommendation: (a) Molex 146153-0050** (or -0100 with 100 mm cable).
+**Phase 6 update:** the module connector is W.FL/MHF III, not U.FL. Option (a)
+now uses a 3rd-gen-plug FPC antenna, or the Molex with an adapter jumper
+(`docs/me-bom.md` note A).
+
+**Recommendation (Phase 3): (a) Molex 146153-0050** (or -0100 with 100 mm cable).
 It has the best RF, needs no tuning tools, and keeps the PCB small. The
 enclosure gets a flat inner wall for it, as far from the PCB ground and
 cables as the shape allows. Option (c) stays as a fallback if the PCB has

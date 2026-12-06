@@ -273,5 +273,5 @@ CUSTOM = {
                ("26", "IO20", "passive"), ("27", "IO21", "passive"),
                ("28", "IO22", "passive"), ("29", "IO23", "passive"), None,
                ("30", "RXD0/IO17", "passive"), ("31", "TXD0/IO16", "passive")],
-        bottom=[(_stack(ESP_GND), "GND", "power_in"), (_stack(ESP_NC), "NC", "passive")]),
+        bottom=[(_stack(ESP_GND), "GND", "power_in"), (_stack(ESP_NC), "NC", "no_connect")]),
 }

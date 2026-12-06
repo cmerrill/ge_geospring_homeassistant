@@ -19,3 +19,5 @@ tools/ext/
 *.tmp
 .DS_Store
 hw/kicad/erc.rpt
+build/
+hw/kicad/drc.rpt

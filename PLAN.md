@@ -12,7 +12,7 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[R]` needs user revie
 
 | Topic | Decision | Notes |
 |---|---|---|
-| MCU / radio | ESP32-C6-MINI-1U (U.FL connector) | WiFi now, Zigbee/Thread later on same hardware. Economic PCBA eligible |
+| MCU / radio | ESP32-C6-MINI-1U (W.FL/MHF III connector) | WiFi now, Zigbee/Thread later on same hardware. Economic PCBA eligible |
 | Firmware (v1) | ESPHome + [esphome-gea](https://github.com/mguaylam/esphome-gea) over WiFi | Zigbee firmware is a later phase |
 | Appliance link | RJ45 jack on PCB + short straight patch cable | No strain on the heater's jack |
 | Power | USB-C **and** appliance power (RJ45 pins 1/3, 4.3–15 V) | USB-C also gives programming and logs (C6 native USB) |
@@ -26,7 +26,7 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[R]` needs user revie
 | Routing | KiCadRoutingTools + manual tweaks allowed | Final check is KiCad DRC |
 | Size | Goal, not a limit | Re-evaluate in phases 6 and 8 |
 | Part brands | Smaller brands OK if real/reputable with a full datasheet | Revisit in phases 5 and 9 for cost |
-| Antenna | Option (a): Molex 146153-0050 FPC, U.FL | Approved with parts list |
+| Antenna | Option (a): FPC antenna with W.FL/MHF III plug (Molex 146153 + adapter as fallback) | Phase 6 change: module is not U.FL |
 | VCS | git, commit at the end of each phase | |
 
 ## 2. Open questions (answer before or during the phase listed)
@@ -179,7 +179,7 @@ Phase 1 notes:
 - Run `kicad-cli sch erc`, fix or waive every item with a reason.
 - Export a PDF and PNG of each sheet for review.
 
-### Phase 6 — PCB planning `[R]`
+### Phase 6 — PCB planning `[R]` (drafted, see docs/pcb-plan.md)
 
 - Board outline and size, from the enclosure concept.
 - Connector placement: USB-C and RJ45 on board edges, cable exits on one or
@@ -192,7 +192,7 @@ Phase 1 notes:
 - Net classes: power 0.4–0.5 mm, signal 0.2 mm, JLC clearances.
 - Write the plan to `docs/pcb-plan.md`.
 
-### Phase 7 — PCB layout, routing, DRC `[R]`
+### Phase 7 — PCB layout, routing, DRC `[R]` (routed, DRC clean)
 
 - Place parts by script (pcbnew Python) from the plan, then tune.
 - Route with KiCadRoutingTools (`route_planes.py` for GND, `route.py` for
@@ -274,3 +274,9 @@ Phase 1 notes:
   (1.24 A; 0.6 A not reachable). Buck 1.2 MHz, 47k/15k FB (3.307 V).
   SRV05-4 and LEDs use KiCad standard symbols. EasyEDA symbol pin types
   fixed in the project libraries.
+- 2026-12-05 — Schematic cleanup accepted for review (one sheet per IC
+  block). Phase 6 finding: ESP32-C6-MINI-1U antenna connector is W.FL /
+  MHF III, not U.FL; ME BOM antenna changed (Molex + adapter is fallback).
+- 2026-12-05 — Phases 6–7 drafted: 56 × 44 mm 2-layer board, connectors on
+  the bottom edge, autorouted with KiCadRoutingTools, DRC 0/0/0. ESP32 NC
+  pins changed to no_connect type (no connectivity change otherwise).

@@ -1711,7 +1711,7 @@
 						)
 					)
 				)
-				(pin passive line
+				(pin no_connect line
 					(at 2.54 -20.32 90)
 					(length 2.54)
 					(name "NC"
@@ -1729,7 +1729,7 @@
 						)
 					)
 				)
-				(pin passive line
+				(pin no_connect line
 					(at 2.54 -20.32 90)
 					(length 2.54)
 					(hide yes)
@@ -1748,7 +1748,7 @@
 						)
 					)
 				)
-				(pin passive line
+				(pin no_connect line
 					(at 2.54 -20.32 90)
 					(length 2.54)
 					(hide yes)
@@ -1767,7 +1767,7 @@
 						)
 					)
 				)
-				(pin passive line
+				(pin no_connect line
 					(at 2.54 -20.32 90)
 					(length 2.54)
 					(hide yes)
@@ -1786,7 +1786,7 @@
 						)
 					)
 				)
-				(pin passive line
+				(pin no_connect line
 					(at 2.54 -20.32 90)
 					(length 2.54)
 					(hide yes)
@@ -1805,7 +1805,7 @@
 						)
 					)
 				)
-				(pin passive line
+				(pin no_connect line
 					(at 2.54 -20.32 90)
 					(length 2.54)
 					(hide yes)
@@ -1824,7 +1824,7 @@
 						)
 					)
 				)
-				(pin passive line
+				(pin no_connect line
 					(at 2.54 -20.32 90)
 					(length 2.54)
 					(hide yes)
