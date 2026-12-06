@@ -1,0 +1,6 @@
+DRC: Found 0 violations / Found 0 unconnected items / Found 0 schematic parity issues
+gerber zip: 13 files: geospring_adapter-B_Cu.gbl, geospring_adapter-B_Mask.gbs, geospring_adapter-B_Silkscreen.gbo, geospring_adapter-Edge_Cuts.gm1, geospring_adapter-F_Cu.gtl, geospring_adapter-F_Mask.gts, geospring_adapter-F_Paste.gtp, geospring_adapter-F_Silkscreen.gto, geospring_adapter-NPTH-drl_map.gbr, geospring_adapter-NPTH.drl, geospring_adapter-PTH-drl_map.gbr, geospring_adapter-PTH.drl, geospring_adapter-job.gbrjob
+CPL: 63 placements
+BOM: 31 lines, 63 parts; hand assembly: J1
+DNP (not in BOM/CPL): C25, C26, C27, D8, Q1, R21, R22, R23, R24, U9, U10
+BOM vs CPL: match

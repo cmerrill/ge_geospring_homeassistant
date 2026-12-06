@@ -216,7 +216,7 @@ Phase 1 notes:
 - Check fit against the board STEP (interference check in CadQuery).
 - Loop back to phase 6/7 if the board shape should change.
 
-### Phase 9 — Fab outputs and verification `[R]`
+### Phase 9 — Fab outputs and verification `[R]` (drafted, see docs/fab.md; not ordered)
 
 - Export with `kicad-cli`: Gerbers, drill, JLC BOM (Comment, Designator,
   Footprint, LCSC), CPL (position file, JLC column names).
@@ -284,3 +284,6 @@ Phase 1 notes:
   antenna bay 13 mm behind the board, pinholes and LED guides, Command-strip
   recess. Fit check: 0 overlaps with the board STEP. USB-C moved flush with
   the board edge (rerouted, DRC still clean).
+- 2026-12-05 — Phase 9 drafted: Gerbers, JLC BOM/CPL in fab/rev-A, checks
+  pass (DRC 0/0/0, BOM = CPL). U6 moved to JLC's SOT-23-6 footprint so no
+  CPL rotation offsets are needed. J1 is hand-soldered. Not ordered.

@@ -165,7 +165,7 @@ PARTS = [
     Part("U6", "Power_Protection:SRV05-4", "SRV05-4",
          {"1": "GEA3_RX_J", "3": "GEA3_TX_J", "4": "GEA2_J", "6": NC,
           "5": "5V_BUS", "2": "GND"},
-         "Package_TO_SOT_SMD:SOT-23-6", "C85364"),
+         SOT23_6, "C85364"),  # JLC-native footprint: CPL rotation needs no offset
     R("R17", "10k", "3V3", "GEA3_TX"),
     Part("U7", G("SN74LVC1T45"), "SN74LVC1T45",
          {"1": "3V3", "3": "GEA3_TX", "5": "3V3", "6": "5V_BUS",
