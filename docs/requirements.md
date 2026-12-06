@@ -72,8 +72,8 @@ Connected to the heater with a standard straight Ethernet patch cable
 |---|---|---|
 | U-1 | Status LED (power / WiFi state) | accepted |
 | U-2 | Bus activity LED | accepted |
-| U-3 | BOOT button (GPIO9), reachable through a pinhole | accepted |
-| U-4 | RESET button (EN), reachable through a pinhole | accepted |
+| U-3 | BOOT button (GPIO9). Was: reachable through a pinhole. Now (2026-12-06, user decision): no pinhole, the roof antenna covers the switch. Open the lid (one screw) to press it | accepted |
+| U-4 | RESET button (EN). Was: reachable through a pinhole. Now (2026-12-06, user decision): no pinhole, as U-3 | accepted |
 
 ## 5. Electrical requirements
 
@@ -109,7 +109,7 @@ Connected to the heater with a standard straight Ethernet patch cable
 |---|---|
 | M-1 | Size: small, but not at the cost of RF, assembly or routing quality. Starting estimate: PCB ~45 × 30 mm, enclosure ~55 × 40 × 22 mm. This is a goal, not a limit. Re-evaluate in Phase 6 (PCB planning) and Phase 8 (housing). |
 | M-2 | USB-C and RJ45 openings on enclosure edges. Cables may exit on the same side or opposite sides (decide in Phase 6). |
-| M-3 | Enclosure 3D-printable on an FDM printer (PETG or ASA suggested for heat), minimal supports. |
+| M-3 | Enclosure 3D-printable on an FDM printer (PETG or ASA suggested for heat), minimal supports. Hinge faces (lid skirt and lip, base groove) need no supports and have no flat overhangs: every hinge face is ≤ 45° from vertical in its print orientation. |
 | M-4 | Board retained without glue (snap fit or screws). Screws away from the antenna. |
 | M-5 | Mounting: 3M Command strip or similar adhesive pad. The enclosure back shall be one flat face, large enough for the chosen strip (size it in Phase 8), with no features that stop the strip lying flat. The strip's pull tab must stay reachable. |
 | M-7 | Total device mass (excluding cables) should be ≤ 50 g. The design should limit cable pull on the adhesive (strain relief, cables exit parallel to the mounting face). |

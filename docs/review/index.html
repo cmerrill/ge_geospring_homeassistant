@@ -165,7 +165,7 @@ ol{margin:0;padding-left:22px}li{margin-bottom:8px}
      <tr><td>Input D1–D3, C1/C2</td><td>Next to J1, on the VIN_APP plane region.</td></tr>
      <tr><td>GEA3 U7, U8, D6, D7, ESD U6</td><td>Two rows from the module bus pins to J1; U6 just above the J1 pins.</td></tr>
      <tr><td>GEA2 (DNP)</td><td>Right of the GEA3 rows, under H1.</td></tr>
-     <tr><td>RESET, BOOT</td><td>Right of the module, under the lid pinholes.</td></tr>
+     <tr><td>RESET, BOOT</td><td>Right of the module, under the roof antenna. No pinholes: open the lid to press them (U-3, U-4).</td></tr>
     </tbody>
    </table>
   </div>
@@ -508,7 +508,7 @@ const show=i=>{img.src=sheets[i][1];img.alt="Schematic sheet: "+sheets[i][0];lnk
 sheets.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.role="tab";b.textContent=s[0];b.onclick=()=>show(i);tabs.appendChild(b)});show(0);
 const gal=(tid,iid,lid,items)=>{const tb=document.getElementById(tid),im=document.getElementById(iid),ln=document.getElementById(lid);const sh=i=>{im.src=items[i][1];im.alt=items[i][0];ln.href=items[i][1];[...tb.children].forEach((b,j)=>b.setAttribute("aria-selected",i===j))};items.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.role="tab";b.textContent=s[0];b.onclick=()=>sh(i);tb.appendChild(b)});sh(0)};
 gal("pcbtabs","pcbimg","pcblink",[["3D top","pcb/3d_top.png"],["3D angle","pcb/3d_iso.png"],["3D front","pcb/3d_front.png"],["Top copper + silk","pcb/top.svg"],["Bottom copper (X-ray from top)","pcb/bottom.svg"],["In1 GND plane","pcb/in1_gnd.svg"],["In2 power planes","pcb/in2_power.svg"],["3D bottom","pcb/3d_bottom.png"]]);
-gal("mechtabs","mechimg","mechlink",[["Closed, front","mech/closed_front.png"],["Exploded with board","mech/exploded.png"],["Cables plugged in","mech/cables_plugged.png"],["Section: RJ45 plug","mech/section_rj45_plug.png"],["Section: lid screw + hinge","mech/section_h3_hinge.png"],["Hinge detail","mech/section_hinge_detail.png"],["Section: board screw","mech/section_h1_board_screw.png"],["Lead-in: pinhole","mech/section_leadin_pinhole.png"],["Lead-in: H3","mech/section_leadin_h3.png"],["Lead-in: H1","mech/section_leadin_h1.png"],["Print overhangs","mech/print_overhangs.png"],["Base with board","mech/base_with_board.png"],["Lid inside","mech/lid_inside.png"],["Closed, back","mech/closed_back.png"],["Base bottom","mech/base_bottom.png"]]);
+gal("mechtabs","mechimg","mechlink",[["Closed, front","mech/closed_front.png"],["Exploded with board","mech/exploded.png"],["Cables plugged in","mech/cables_plugged.png"],["Section: RJ45 plug","mech/section_rj45_plug.png"],["Section: lid screw + hinge","mech/section_h3_hinge.png"],["Hinge detail","mech/section_hinge_detail.png"],["Section: board screw","mech/section_h1_board_screw.png"],["Antenna in the lid","mech/lid_antenna.png"],["Antenna, lid transparent","mech/antenna_in_lid.png"],["Section: antenna","mech/section_antenna.png"],["Lead-in: H3","mech/section_leadin_h3.png"],["Lead-in: H1","mech/section_leadin_h1.png"],["Print overhangs","mech/print_overhangs.png"],["Base with board","mech/base_with_board.png"],["Lid inside","mech/lid_inside.png"],["Closed, back","mech/closed_back.png"],["Base bottom","mech/base_bottom.png"]]);
 document.querySelectorAll(".stack").forEach(t=>{const h=[...t.querySelectorAll("thead th")].map(x=>x.textContent);t.querySelectorAll("tbody tr").forEach(tr=>[...tr.cells].forEach((c,i)=>c.dataset.l=h[i]||""))});
 }
 </script>

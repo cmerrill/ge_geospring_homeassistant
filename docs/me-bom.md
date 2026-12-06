@@ -25,11 +25,13 @@ W.FL / MHF III plug that mates the module directly. No adapter.
   connectors are a special inquiry. Espressif's TFPD08H10060011 has no public
   drawing.
 - Placement (datasheet): the antenna is made to sit over metal, with only
-  5 mm of the FPC past the metal edge. Plan: stick it inside the lid roof over
-  the board, feed edge 5 mm past the PCB back edge. This replaces the
-  ≥ 10 mm ground clearance in R-5.
-- **Enclosure redesign pending.** The current ribs take a 40 × 8 mm FPC and
-  do not fit this antenna. The redesign may make the enclosure larger.
+  5 mm of the FPC past the metal edge. It sticks inside the lid roof over the
+  board. The feed edge (5.5 mm strip without adhesive, solder joint, cable)
+  is 5 mm past the PCB back edge. This replaces the ≥ 10 mm ground clearance
+  in R-5.
+- Enclosure: two locating ribs on the roof form a corner (front edge, +X
+  edge). Push the FPC into the corner, label side down (docs/enclosure.md).
+- The antenna covers RESET and BOOT, so they have no pinholes (U-3, U-4).
 - Gain above 2.33 dBi (Espressif's certified antenna) is outside the module
   certification. The device is for personal use (requirements section 2), so
   this is accepted. Check A-5 (RSSI) at bring-up.

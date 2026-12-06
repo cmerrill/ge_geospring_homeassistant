@@ -9,7 +9,7 @@ reports:
   1. overlaps between board parts and base / lid,
   2. overlaps of the screws with the board, base and lid,
   3. roof clearance over the tallest part,
-  4. metal (screw) distance to the antenna,
+  4. antenna on the roof: screw distance, overhang, parts, cable route,
   5. hinge sweep: lid against base while the lid swings shut,
   6. a negative control (board moved 1.5 mm up) that must report hits,
   7. fully mated cable plugs (RJ45 + boots, USB-C overmold) vs the walls,
@@ -22,7 +22,8 @@ outside face of the base floor.
 
 Retention and closure (docs/enclosure.md):
   - Board: 2 x M3 x 6 thread-forming screws (H1, H2) into base bosses.
-  - Lid: a hinge lip at the back (plastic, near the antenna) and
+  - Lid: a hinge lip at the back (plastic, all faces print without
+    support) and
     1 x M3 x 12 thread-forming screw from the base bottom through H3 into a
     lid post.
 """
@@ -84,7 +85,7 @@ if CLOSE_INSERT:
 WALL, WALL_B = 2.0, 4.0         # side/front wall, back wall (hinge groove)
 FLOOR, ROOF = 2.2, 1.8
 GAP, FRONT_GAP = 0.4, 0.2       # board to wall; connectors flush at the front
-BAY = 11.0                      # antenna bay behind the board (R-5: >= 10 mm)
+# BAY: set below from the antenna overhang (R-5)
 STANDOFF = 3.5                  # floor to board bottom (J1 pins 1.4 mm; boss depth for M3 x 6)
 HEADROOM = 0.75
 LAP_H, LAP_T, FIT = 2.0, 1.0, 0.15
@@ -94,14 +95,34 @@ LEAD = 0.5                      # 45 deg lead-in on screw pilots
 BOSS_D = 7.0                    # board-screw bosses, lid post (~2.8 x pilot)
 CB_D, CB_DEPTH = 6.8, 2.9       # closure-screw counterbore (head 0.5 below face)
 BRIDGE_L = 0.2                  # one layer: bridge steps over the counterbore ceiling
-# hinge: lid skirt with an inward lip, base back wall with a groove
+# hinge: lid skirt with an inward lip, base back wall with a groove.
+# Every hinge face prints without support (M-3): the lip top and the groove
+# ceiling are parallel 45 deg slopes, not flat ceilings.
 SK_H, SK_T = 3.5, 1.2           # skirt height below the split, thickness
-LIP, LIP_H = 0.9, 1.0           # lip engagement, lip height
+LIP, LIP_T = 0.9, 0.8           # lip engagement, height of the lip tip face
+LIP_CH = 0.3                    # 45 deg chamfer on the lip tip (lead-in)
+HFIT = 0.2                      # gap between the lip slope and the groove ceiling
+SK_GAP = 0.4                    # gap under the skirt and lip (swing drops them)
 GROOVE_X = 0.45                 # extra groove depth for the swing
-# antenna (parametric): sized for a 40 x 8 mm FPC (Kyocera AVX 1003893FT class);
-# also takes 35 x 9 mm parts. Rib gap = L + 1, rib height = W + 1.
-ANT_L, ANT_W = 41.0, 9.0         # opening between the locating ribs
-RIB_T, RIB_D = 1.0, 1.0
+# antenna: Kyocera AVX 9000352F0-AE20L0100 (me-bom item 1, note A), stuck flat
+# inside the lid roof over the PCB. The feed edge (5.5 mm strip without
+# adhesive, solder joint, cable) is 5 mm past the PCB back edge (R-5, vendor
+# guide). Label side faces the PCB; the cable exits toward -X, ~6 mm from the
+# feed edge.
+ANT_A, ANT_B = 31.0, 30.5       # FPC size: A along X, B along Y
+ANT_T = 0.21                    # FPC 0.16 + 3M 467 adhesive 0.05
+ANT_OVER = 5.0                  # feed edge past the PCB back edge
+ANT_X0 = -16.8                  # -X (cable) edge: 1.4 mm clear of the LED guide
+ANT_BACK_CLR = 1.3              # feed edge to the back wall (FPC tolerance + slack)
+ANT_JOINT = (7.0, 5.5, 3.0, 1.6)  # solder joint: from the -X edge, from the feed
+                                  # edge, size, height incl. solder (datasheet)
+ANT_CABLE = (6.0, 0.81)         # cable: from the feed edge, diameter
+# metal to antenna (R-6), per screw. H3 sits 4.4 mm in front of the FPC and
+# below it, on the ground side of an on-metal antenna: 7 mm allowed for H3
+# with M3 x 12 (user decision 2026-12-06; check RSSI at bring-up, A-5).
+METAL_MIN = {"H1": 10.0, "H2": 10.0, "H3": 7.0}
+RIB_T, RIB_H, RIB_GAP = 1.0, 0.4, 0.3   # locating ribs (front, +X), gap to the FPC
+BAY = ANT_OVER + ANT_BACK_CLR   # antenna bay behind the board
 # Command strip area, across X, open at both sides (tab reachable). A flat
 # recess on the bed face would print as a 17 mm bridge, so two 90 deg V-groove
 # locators mark the strip edges instead; the strip lies on the flat face (M-5).
@@ -122,8 +143,27 @@ Y_OUT_F = Y_IN_F - WALL
 Y_OUT_B = Y_IN_B + WALL_B
 Y_IN_C = (Y_IN_F + Y_IN_B) / 2
 L_IN = Y_IN_B - Y_IN_F
-# hinge pivot: the lip top bears on the outer edge of the groove ceiling
-PIVOT = (Y_OUT_B - SK_T - FIT, Z_SPLIT - SK_H + LIP_H + FIT)
+# hinge section (YZ): lip tip, lip slope, groove ceiling (HFIT above the slope)
+Z_LIP0 = Z_SPLIT - SK_H                     # skirt / lip bottom
+Y_LIP_TIP = Y_OUT_B - SK_T - LIP
+Y_RECESS = Y_OUT_B - SK_T - FIT             # base recess wall (skirt inner face - FIT)
+Y_GROOVE0 = Y_LIP_TIP - GROOVE_X            # groove inner wall
+Z_GROOVE0 = Z_LIP0 - SK_GAP                 # groove and recess floor
+Z_CEIL = Z_LIP0 + LIP_T + (Y_RECESS - Y_LIP_TIP) + HFIT * math.sqrt(2)  # at Y_RECESS
+
+
+def lip_slope_z(y):
+    """Model z of the lip top (45 deg slope) at y."""
+    return Z_LIP0 + LIP_T + (y - Y_LIP_TIP)
+
+
+# hinge pivot: the top of the groove ceiling, on the recess wall. The lid
+# rocks there on the outer edge of the base wall top.
+PIVOT = (Y_RECESS, Z_CEIL)
+# antenna in the enclosure frame
+ANT_Y1 = BH / 2 + ANT_OVER                  # feed edge
+ANT_Y0 = ANT_Y1 - ANT_B
+ANT_X1 = ANT_X0 + ANT_A
 SK_CH = 0.8                     # 45 deg relief at the skirt / base joint
 
 
@@ -249,14 +289,18 @@ def base_features(b):
     # (an outer radius of 1.5 left a 0.57 mm sliver at the corners; printcheck)
     ring = ring.faces(">Z").edges().chamfer(0.3)
     b = b.union(ring.cut(front_corners(2.5)))
-    # hinge: recess for the lid skirt (full width) and a groove for its lip
-    b = b.cut(box(-50, 50, Y_OUT_B - SK_T - FIT, Y_OUT_B + 1,
-                  Z_SPLIT - SK_H - FIT, Z_SPLIT + 0.01))
-    xs = X_OUT - R_OUT
-    b = b.cut(box(-xs, xs, Y_OUT_B - SK_T - LIP - GROOVE_X, Y_OUT_B,
-                  Z_SPLIT - SK_H - FIT, Z_SPLIT - SK_H + LIP_H + FIT))
+    # hinge: recess for the lid skirt and a groove for its lip, both full width
+    # (the skirt ends then swing free). The groove ceiling is a 45 deg slope:
+    # no flat ceiling, no support.
+    b = b.cut(box(-50, 50, Y_RECESS, Y_OUT_B + 1, Z_GROOVE0, Z_SPLIT + 0.01))
+    dz = Y_RECESS - Y_GROOVE0
+    groove = (cq.Workplane("YZ").polyline([
+        (Y_GROOVE0, Z_GROOVE0), (Y_RECESS + 0.01, Z_GROOVE0),
+        (Y_RECESS + 0.01, Z_CEIL + 0.01), (Y_RECESS, Z_CEIL),
+        (Y_GROOVE0, Z_CEIL - dz)]).close().extrude(50, both=True))
+    b = b.cut(groove)
     # 45 deg relief on the outer edge below the skirt (swing clearance)
-    zr = Z_SPLIT - SK_H - FIT
+    zr = Z_GROOVE0
     relief = (cq.Workplane("YZ").polyline([(Y_OUT_B - SK_CH, zr), (Y_OUT_B + 1, zr),
                                             (Y_OUT_B + 1, zr - SK_CH - 1)]).close()
               .extrude(50, both=True))
@@ -272,6 +316,25 @@ def base_features(b):
     return b
 
 
+def h3_post():
+    """Closure post over H3 (solid; the pilot is cut in lid_features)."""
+    cx, cy = bx(CLOSE_HOLE[0]), by(CLOSE_HOLE[1])
+    post = cyl(cx, cy, BOSS_D, Z_PCB_TOP + 0.05, Z_IN_TOP + 0.1)
+    return post.cut(rbox(-X_IN - LAP_T - FIT, X_IN + LAP_T + FIT,
+                         Y_IN_F - LAP_T - FIT, Y_IN_B + LAP_T + FIT,
+                         Z_SPLIT - 1, Z_SPLIT + LAP_H + FIT, 1.0 + LAP_T + FIT)
+                    .cut(rbox(-X_IN + FIT, X_IN - FIT, Y_IN_F + FIT, Y_IN_B - FIT,
+                              Z_SPLIT - 2, Z_SPLIT + LAP_H + 2, 1.0)))
+
+
+def led_guide():
+    """LED light guide block (solid; the cells are cut in lid_features)."""
+    (lu, lv0), (_, lv1) = LEDS
+    cx, cy = bx(lu), (by(lv0) + by(lv1)) / 2
+    half = abs(by(lv0) - by(lv1)) / 2 + 0.8 + 0.8    # cell half 0.8 + 0.8 wall
+    return box(cx - 2.0, cx + 2.0, cy - half, cy + half, Z_PCB_TOP + 1.3, Z_IN_TOP + 0.1)
+
+
 def lid_features(lid):
     # lap: remove the inner half of the lid wall where the base ring enters
     lid = lid.cut(rbox(-X_IN - LAP_T - FIT, X_IN + LAP_T + FIT,
@@ -283,9 +346,13 @@ def lid_features(lid):
     skirt = outer.intersect(box(-50, 50, Y_OUT_B - SK_T, Y_OUT_B + 1,
                                 Z_SPLIT - SK_H, Z_SPLIT + 0.5))
     skirt = skirt.edges("<Z").edges(">Y").chamfer(SK_CH - 0.1)
-    lip = box(-xs, xs, Y_OUT_B - SK_T - LIP, Y_OUT_B - SK_T + 0.01,
-              Z_SPLIT - SK_H, Z_SPLIT - SK_H + LIP_H)
-    lip = lip.edges("|X and <Z and <Y").chamfer(0.5)
+    # lip: tip face LIP_T high, then a 45 deg top slope up to the skirt. Prints
+    # roof down as a 45 deg wall. Ends FIT short of the groove ends.
+    y_root = Y_OUT_B - SK_T
+    lip = (cq.Workplane("YZ").polyline([
+        (Y_LIP_TIP, Z_LIP0 + LIP_CH), (Y_LIP_TIP + LIP_CH, Z_LIP0),
+        (y_root + 0.01, Z_LIP0), (y_root + 0.01, lip_slope_z(y_root + 0.01)),
+        (Y_LIP_TIP, lip_slope_z(Y_LIP_TIP))]).close().extrude(xs - FIT, both=True))
     lid = lid.union(skirt).union(lip)
     # full wall at the front corners (no lap there, see front_corners)
     wall = (rbox(-X_OUT, X_OUT, Y_OUT_F, Y_OUT_B, Z_SPLIT, Z_SPLIT + LAP_H + FIT + 0.05, R_OUT)
@@ -296,13 +363,7 @@ def lid_features(lid):
         lid = lid.cut(cyl(bx(u), by(v), HEAD_D + 0.8, Z_PCB_TOP - 1, Z_PCB_TOP + HEAD_K + 0.5))
     # closure post over H3, pilot hole from below
     cx, cy = bx(CLOSE_HOLE[0]), by(CLOSE_HOLE[1])
-    post = cyl(cx, cy, BOSS_D, Z_PCB_TOP + 0.05, Z_IN_TOP + 0.1)
-    post = post.cut(rbox(-X_IN - LAP_T - FIT, X_IN + LAP_T + FIT,
-                         Y_IN_F - LAP_T - FIT, Y_IN_B + LAP_T + FIT,
-                         Z_SPLIT - 1, Z_SPLIT + LAP_H + FIT, 1.0 + LAP_T + FIT)
-                    .cut(rbox(-X_IN + FIT, X_IN - FIT, Y_IN_F + FIT, Y_IN_B - FIT,
-                              Z_SPLIT - 2, Z_SPLIT + LAP_H + 2, 1.0)))
-    lid = lid.union(post)
+    lid = lid.union(h3_post())
     eng = L_CLOSE - (Z_PCB_TOP - CB_DEPTH)
     if CLOSE_INSERT:
         lid = lid.cut(cyl(cx, cy, INSERT_HOLE, Z_PCB_TOP - 1, Z_PCB_TOP + INSERT_L + 0.5))
@@ -312,36 +373,26 @@ def lid_features(lid):
     z_end = Z_PCB_TOP + 0.05
     hole_d = INSERT_HOLE if CLOSE_INSERT else PILOT
     lid = lid.cut(cone(cx, cy, hole_d + 2 * LEAD, hole_d, z_end - 0.01, z_end + LEAD))
-    # RESET / BOOT pinholes with guide tubes (end 1.2 mm above the actuator)
-    for (u, v) in SW:
-        x, y = bx(u), by(v)
-        z_end = Z_PCB_TOP + SW_TOP + 1.2
-        # tube with a tapered end (Ø4.2 -> Ø4.4 over 0.5 mm; tip wall 0.8 mm)
-        tube = (cyl(x, y, 4.4, z_end + 0.5, Z_IN_TOP + 0.1)
-                .union(cone(x, y, 4.2, 4.4, z_end, z_end + 0.5)))
-        lid = lid.union(tube)
-        lid = lid.cut(cyl(x, y, PIN_D, z_end - 1, Z_TOP + 1))
-        # conical entry on the roof (paper clip finds the hole)
-        lid = lid.cut(cone(x, y, PIN_D + 1.0, PIN_D, Z_TOP - 0.5, Z_TOP + 0.01, flip=True))
-        # flared exit at the tube end, over the switch
-        lid = lid.cut(cone(x, y, PIN_D + 0.4, PIN_D, z_end - 0.01, z_end + 0.2))
+    # RESET / BOOT: no pinholes. The antenna covers both switches; open the
+    # lid to press them (U-3, U-4, user decision 2026-12-06).
     # LED light guide: one tube, two cells, a hole above each LED
     (lu, lv0), (_, lv1) = LEDS
-    cx, cy = bx(lu), (by(lv0) + by(lv1)) / 2
-    half = abs(by(lv0) - by(lv1)) / 2 + 0.8 + 0.8    # cell half 0.8 + 0.8 wall
-    lid = lid.union(box(cx - 2.0, cx + 2.0, cy - half, cy + half,
-                        Z_PCB_TOP + 1.3, Z_IN_TOP + 0.1))
+    cx = bx(lu)
+    lid = lid.union(led_guide())
     for v in (lv0, lv1):
         lid = lid.cut(box(cx - 1.2, cx + 1.2, by(v) - 0.8, by(v) + 0.8,
                           Z_PCB_TOP + 1.0, Z_IN_TOP))
         lid = lid.cut(cyl(cx, by(v), LED_D, Z_IN_TOP - 0.5, Z_TOP + 1))
         lid = lid.cut(cone(cx, by(v), LED_D + 0.6, LED_D, Z_TOP - 0.3, Z_TOP + 0.01, flip=True))
-    # antenna locating ribs on the inside of the back wall (lid part only)
-    z0 = max(Z_IN_TOP - ANT_W - 0.5, Z_SPLIT + LAP_H + FIT)
-    for sx in (-1, 1):
-        x = sx * (ANT_L / 2 + RIB_T / 2)
-        lid = lid.union(box(x - RIB_T / 2, x + RIB_T / 2, Y_IN_B - RIB_D, Y_IN_B + 0.1,
-                            z0, Z_IN_TOP + 0.1))
+    # antenna locating ribs on the roof: an L at the front edge and the +X
+    # edge (push the FPC into the corner). The -X edge (cable exit and
+    # adhesive tab) and the feed edge stay open.
+    z0 = Z_IN_TOP - RIB_H
+    g = RIB_GAP
+    lid = lid.union(box(ANT_X0 + 2.0, ANT_X1 + g + RIB_T, ANT_Y0 - g - RIB_T, ANT_Y0 - g,
+                        z0, Z_IN_TOP + 0.1))
+    lid = lid.union(box(ANT_X1 + g, ANT_X1 + g + RIB_T, ANT_Y0 - g - RIB_T, ANT_Y1 - 6.0,
+                        z0, Z_IN_TOP + 0.1))
     return lid
 
 
@@ -412,10 +463,56 @@ def plugs():
     return out
 
 
+def hinge_zones(part):
+    """Boxes (model frame) around the hinge faces, for mech/printcheck.py.
+    Base: back wall from the groove inner wall to the outer face, groove
+    floor to the split. Lid: skirt and lip."""
+    y0 = Y_GROOVE0 - 0.5
+    z0 = Z_GROOVE0 - 0.5
+    if part == "base":
+        return [("hinge groove", (-X_OUT, X_OUT, y0, Y_OUT_B + 1, z0, Z_SPLIT + 0.5))]
+    return [("hinge skirt + lip", (-X_OUT, X_OUT, y0, Y_OUT_B + 1, z0, Z_SPLIT + 0.5))]
+
+
+def antenna():
+    """FPC antenna on the roof: (flat FPC, solder joint, cable on the FPC)."""
+    fpc = box(ANT_X0, ANT_X1, ANT_Y0, ANT_Y1, Z_IN_TOP - ANT_T, Z_IN_TOP)
+    jx, jy, js, jh = ANT_JOINT
+    joint = box(ANT_X0 + jx - js / 2, ANT_X0 + jx + js / 2,
+                ANT_Y1 - jy - js / 2, ANT_Y1 - jy + js / 2, Z_IN_TOP - jh, Z_IN_TOP - 0.01)
+    cy, cd = ANT_CABLE
+    cable = (cq.Workplane("YZ").workplane(offset=ANT_X0 - 0.5)
+             .center(ANT_Y1 - cy, Z_IN_TOP - ANT_T - cd / 2).circle(cd / 2)
+             .extrude(jx + 0.5))
+    return fpc, joint, cable
+
+
 def antenna_zone():
-    """Volume the FPC antenna occupies on the back wall."""
-    z0 = max(Z_IN_TOP - ANT_W - 0.5, Z_SPLIT + LAP_H + FIT)
-    return box(-ANT_L / 2, ANT_L / 2, Y_IN_B - 0.3, Y_IN_B, z0, Z_IN_TOP)
+    """Volume the FPC antenna occupies (for the metal-distance check)."""
+    fpc, joint, cable = antenna()
+    return fpc.union(joint).union(cable)
+
+
+# W.FL / MHF III receptacle on the module (ee-me-interface section 4) and a
+# cable route to the antenna exit: down the back-left corner, then forward.
+WFL = (6.6, 2.6)
+CABLE_ROUTE = [  # (x, y, z) in the enclosure frame
+    (ANT_X0 - 0.5, ANT_Y1 - ANT_CABLE[0], Z_IN_TOP - ANT_T - ANT_CABLE[1] / 2),
+    (ANT_X0 - 3.0, ANT_Y1 - ANT_CABLE[0], Z_IN_TOP - 3.0),
+    (ANT_X0 - 3.3, BH / 2 + 1.5, Z_PCB_TOP + 8.0),
+    (bx(WFL[0]) - 3.0, by(WFL[1]) + 0.5, Z_PCB_TOP + 4.5),
+    (bx(WFL[0]), by(WFL[1]), Z_PCB_TOP + 3.5),
+]
+
+
+def cable_route(d=ANT_CABLE[1] + 0.4):
+    """Swept tube along CABLE_ROUTE (cable diameter + 0.4 mm)."""
+    pts = [cq.Vector(*p) for p in CABLE_ROUTE]
+    path = cq.Workplane().spline(pts, includeCurrent=False)
+    t0 = (pts[1] - pts[0]).normalized()
+    prof = cq.Workplane(cq.Plane(origin=pts[0], xDir=t0.cross(cq.Vector(0, 0, 1)).normalized()
+                                 if abs(t0.z) < 0.9 else cq.Vector(1, 0, 0), normal=t0)).circle(d / 2)
+    return prof.sweep(path)
 
 
 def board_solids(dz=0.0):
@@ -525,14 +622,35 @@ def check(base, lid):
     print(f"  H3 post to PCB top: {l.distance(pcb):.2f} mm (post clamps the PCB)")
     ok &= pcb_free > 0.3 and dmin > 0.15   # 0.2 mm front gap is by design
 
-    print("\n[4] metal to antenna (R-6: >= 10 mm)")
+    print("\n[4] antenna on the lid roof (R-5, R-6, R-7)")
     az = antenna_zone().val()
     for name, major, _ in sc:
         d = major.val().distance(az)
-        ok &= d >= 10.0
-        print(f"  {name}: {d:.1f} mm")
-    dg = sol_min_y_gap = Y_IN_B - bb.ymax
-    print(f"  board back edge to antenna plane: {dg:.1f} mm (R-5: >= 10 mm)")
+        lim = METAL_MIN[name[:2]]
+        ok &= d >= lim
+        print(f"  {name} to antenna: {d:.1f} mm (>= {lim:g} mm)", "OK" if d >= lim else "FAIL")
+    over = ANT_Y1 - BH / 2
+    print(f"  feed edge past the PCB back edge: {over:.1f} mm (vendor: 5 mm); "
+          f"FPC over the PCB: {ANT_B - over:.1f} of {ANT_B} mm")
+    print(f"  FPC x {ANT_X0:.1f}..{ANT_X1:.1f} (PCB x {-BW / 2:.1f}..{BW / 2:.1f}); "
+          f"feed edge to the back wall {Y_IN_B - ANT_Y1:.1f} mm")
+    ant = [p.val() for p in antenna()]
+    ha = [overlaps(sols, a) for a in ant]
+    hl = sum((a.intersect(l).Volume() for a in ant[1:]), 0.0)
+    da = min(a.distance(s) for a in ant for s in parts)
+    ok &= not any(ha) and hl < 0.01 and da > 0.15
+    print(f"  FPC / joint / cable vs board: {[len(x) for x in ha]} hits; joint + cable vs "
+          f"lid {hl:.3f} mm3; min gap to a board part {da:.2f} mm")
+    gaps = {"LED guide": az.distance(led_guide().val()), "H3 post": az.distance(h3_post().val())}
+    print("  FPC to " + ", ".join(f"{k} {v:.1f} mm" for k, v in gaps.items()))
+    ok &= min(gaps.values()) >= 0.5
+    cr = cable_route().val()
+    hc = overlaps([cr], b) + overlaps([cr], l)
+    tall = [s for s in parts if s.BoundingBox().zmax > Z_PCB_TOP + 4.0]
+    hb = overlaps(tall, cr)
+    ok &= not hc and not hb
+    print(f"  cable route W.FL -> antenna (tube {ANT_CABLE[1] + 0.4:.2f} mm): base/lid "
+          f"{len(hc)} hits, parts > 4 mm tall {len(hb)} hits")
 
     print("\n[5] hinge sweep (lid swung open about the lip, front up)")
     free = 0
