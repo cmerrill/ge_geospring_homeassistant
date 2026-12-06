@@ -11,7 +11,7 @@ The PCB–enclosure contract is `docs/ee-me-interface.md`.
 | Size | 44 × 34 mm, 1.5 mm corner radius (was 56 × 44 mm, −39 % area) |
 | Stackup | 4 layers, JLC04161H-7628, 1.6 mm, 1 oz outer / 0.5 oz inner (see 1.1) |
 | Parts side | Top only (Economic PCBA). RJ45 J1 is THT. Test pads TP1–TP4 are bare pads on the bottom |
-| Mounting | 3 × M3, Ø3.3 NPTH: H1 (41.6, 2.6), H2 (2.6, 17.5), H3 (19.5, 31.4). Ø7.0 no signal copper, Ø7.5 no parts (hole courtyard) |
+| Mounting | 3 × M3, Ø3.3 NPTH: H1 (41.6, 2.6), H2 (2.6, 17.5), H3 (19.5, 31.4). Ø7.0 no signal copper, Ø7.5 no parts (hole courtyard). In2 is GND within Ø8.4 (see 1.1) |
 | Tooling | 2 × JLC tooling holes, Ø1.152 NPTH, mask +0.148: TH1 (1.6, 1.7), TH2 (31.0, 16.9). Ø2.15 copper keep-out on all layers |
 
 ### 1.1 Stackup and plane assignment
@@ -36,7 +36,16 @@ In2 regions (`IN2_REGIONS` in `tools/gen_pcb.py`):
 | Between the diodes and J1 | VIN_APP | x 15.5–27, y > 20.2 (stepped) | D1–D3, C1, C2, dividers |
 | Right half, under J1 | 5V_BUS | x > 18.3 (stepped), y > 7.8 | LDO output, U6, U7/U8 B side, D6/D7, GEA2 |
 
-| USB strip | GND | ±0.9 mm around the B.Cu USB section, plus patches at both via pairs | Reference plane for the B.Cu USB pair |
+| USB strip | GND | ±1.6 mm around the B.Cu USB section, plus patches at both via pairs | Reference plane for the B.Cu USB pair |
+| Hole discs | GND | Ø8.4 mm round H1, H2, H3 | Keeps the power regions away from the screw holes |
+
+**GND round the M3 holes.** The power regions stay out of a Ø8.4 mm disc
+round each M3 hole. In2 is GND there. A cracked hole wall or a deep
+thread-forming screw then cannot short a power rail. GND there is harmless,
+because the screws float, and it improves the return paths. Vias may not
+sit inside Ø7.0 mm, so each disc has 2–3 GND vias on a 3.85 mm radius
+(`hole_gnd_vias()` in `gen_pcb.py`). They tie the disc to In1 and the
+outer pours. At H2 the disc also joins the USB GND strip.
 
 Each +3V3 zone is the board rectangle minus the other regions, so no
 +3V3 island sits inside another region. A pad reaches its plane through a
@@ -115,9 +124,10 @@ tap via next to the pad (no via-in-pad).
 | Item | Result |
 |---|---|
 | Nets | Autorouter: 36/36 single-ended, 108/108 multi-point pads. The rest is pre-routed |
-| Tracks | F.Cu 349 mm, B.Cu 323 mm. In1/In2 carry no tracks (planes only) |
-| Vias | 147 (0.6/0.3 mm; one 0.5 mm VBUS via at U5), of which 52 GND. 41 are GND stitching vias from `tools/stitch_gnd.py` |
-| Pre-routes | 67 locked track segments (`gen_pcb.py`): the USB pair (5.1); U1 PWR_SRC/ILM/MUX_SS to R8/R7/C4; U1 PR1/OV2 to the divider row via B.Cu; U1 pin 5 GND via; divider middles R3–R4, R5–R6; GEA2_BUS at R22–R24 |
+| Tracks | F.Cu 328 mm, B.Cu 299 mm. In1/In2 carry no tracks (planes only) |
+| Vias | 183 (0.6/0.3 mm; one 0.5 mm VBUS via at U5), of which 91 GND. `tools/stitch_gnd.py` adds 73 GND vias: 1 on the USB flank, 42 next to GND pads, 30 on the grid and in pour fragments |
+| Pre-routes | 71 locked track segments (`gen_pcb.py`): the USB pair (5.1); U1 PWR_SRC/ILM/MUX_SS to R8/R7/C4; U1 PR1/OV2 to the divider row via B.Cu; U1 pin 5 GND via; divider middles R3–R4, R5–R6; GEA2_BUS at R22–R24; R9 +3V3 sense (5.1); U6 pin 2 to its GND via |
+| Locked vias | 24: USB (4 signal, 4 return, U5 VBUS and GND), U1, dividers, buck GND (10.85, 17.75), U6 GND (35.3, 18.1), 7 hole-disc GND vias |
 | DRC | `kicad-cli pcb drc --schematic-parity --severity-all`: 0 violations, 0 unconnected, 0 parity issues |
 | Netlist | `tools/check_netlist.py` against the Phase 5 baseline: 0 differences (79 parts) |
 | Pad to edge | ≥ 0.52 mm (except J1/J2) |
@@ -127,6 +137,8 @@ The router result can change from run to run on this dense board.
 The weak spots (U1, GEA2 grid, USB) are pre-routed, so the result is stable.
 Each F/B GND pour fragment gets a stitching via. One 0.4 mm² island near
 J1 pin 8 (no pads) is too small for a via; KiCad does not flag it.
+`stitch_gnd.py` keeps every via 0.15 mm off every pad (no via-in-pad).
+It also removes a router via that sits < 0.25 mm from a same-net via.
 
 ### 5.1 USB D+/D− pair
 
@@ -160,10 +172,34 @@ side by side at the same point of the route:
 
 The coupled section is on B.Cu because the F.Cu path to the module is
 blocked by the buck converter and the H2 keep-out. Its adjacent plane (In2)
-is GND under the whole B.Cu section (strip ±0.9 mm plus patches that tie it
+is GND under the whole B.Cu section (strip ±1.6 mm plus patches that tie it
 to the four return vias). In1 stays solid GND. No other signal runs on In2
 under the pair. U5 VBUS (pin 5) and GND (pin 2) use their own vias next to
 U5, so nothing crosses the pair on F.Cu.
+
+**GND beside the pair (P6).** The B.Cu GND pour on both sides of the
+coupled section is continuous: no slivers, pockets or islands.
+`gen_pcb.py` places keep-outs along both sides (`USB_FLANK_CL`):
+- B.Cu tracks of any net: none from 0.55 to 1.8 mm off the centre line.
+- Vias of any net: none from 0.55 to 1.3 mm off the centre line.
+
+Before P6, PWR_SRC (B.Cu) ran 1.1 mm beside D+, and the +3V3 sense line of
+R9 dropped through a via 0.3 mm beside D−. Two VSYS tap vias sat 0.3 mm
+from D+ between those tracks. That left a pocket and a sliver of pour.
+Now PWR_SRC runs ≥ 1.8 mm off the centre line, the VSYS taps sit at
+(9.35, 19.15), (8.4, 21.2) and (9.3, 21.0), ≥ 1.75 mm off the centre line.
+R9 senses +3V3 through an F.Cu pre-route north to a tap via at (6.2, 14.5),
+clear of the pair (the router places that via; see `gen_pcb.py`).
+
+GND stitching: return vias at both via pairs, the H2 disc vias at
+(4.53, 20.83), the buck GND via at (10.85, 17.75) and a flank via at
+(8.46, 13.69). `stitch_gnd.py` looks for more flank spots 1.65–2.3 mm off
+the centre line, but the buck (U2, R9/R10, C6/C7) sits on F.Cu right
+above the pair, so most spots are taken.
+
+GND fill within ±2.5 mm of the centre line (`USB_CL`), before → after:
+B.Cu 29.1 → 32.7 mm², In2 17.6 → 35.4 mm². Other-net B.Cu track copper in
+that band: 2.1 → 0.9 mm² (only the far ends: PWR_SRC at the module, VBUS at U5).
 
 **Result.**
 
@@ -177,6 +213,36 @@ Vias: 2 per net. Coupled gap 0.20 mm everywhere on B.Cu (DRC rule).
 The A-row skew comes from the USB-C row join (D+ loops round the A7 pad).
 1.98 mm is about 13 ps. Full Speed allows far more (bit time 83 ns).
 The plug uses only one row, so the other row's join is a ≤ 3 mm stub.
+
+### 5.2 Layout review (P6)
+
+Fixed:
+- **Via-in-pad.** Grid stitching vias sat on GND pads C15.2, D5.1 and
+  U4 pad 55 / TP4. `stitch_gnd.py` now keeps vias 0.15 mm off all pads.
+- **GND vias at decoupling caps and ICs.** Many GND pads reached In1 only
+  through the pour, 3–7 mm to the next via. `stitch_gnd.py` now puts a
+  GND via within 1.5 mm of each top GND pad where one fits (42 vias).
+- **Buck input loop.** GND via between U2 pin 4 and C7 (locked). C7 sits
+  across VIN/GND; SW → L1 stays short on F.Cu; FB runs west, away from SW.
+- **Bus ESD U6.** Pin 2 goes straight to its own GND via (was 2 mm).
+- **USB pair.** GND pour beside it (5.1).
+- **Router artefacts.** Duplicate stacked vias are removed.
+
+Left as minor:
+- U7 pin 2, U8 pin 2 and C21 GND reach a via in 3.5–4.6 mm. They sit
+  in solid F.Cu pour; no via fits closer.
+- The router narrows some power links at fine-pitch pins: VBUS to 0.15 mm
+  at U1 pin 7, +3V3 / VSYS / 5V_BUS / VIN_APP stubs to 0.2 mm, SW to 0.25 mm
+  (4.8 mm long). The planes carry the current; each stub is short.
+- A few T-joints from the router meet at 30–45° (+3V3 at (21.7, 13.9),
+  VSYS at (18.6, 22.5)). Modern etch makes these acid traps harmless.
+- RJ_P1 passes 0.26 mm from the J1 Ø3.4 peg hole (rule 0.25 mm).
+- Pours stop 0.3 mm from the board edge on all four layers.
+- One 0.4 mm² F/B GND island near J1 pin 8 (5).
+- D3 (TVS) is 4–5 mm from the J1 pins; its GND via is 1.0 mm away.
+- U4 is the -1U (W.FL) module, so there is no PCB antenna keep-out. No
+  part sits between the W.FL and the edge.
+- 16 silk labels are 0.5–0.6 mm high (section 7).
 
 ## 6. 3D model audit
 
@@ -259,6 +325,7 @@ footprint differ from the library and DRC warns. So the frame stays.
 - **3D models (P4).** Model offsets fixed (section 6). J1 moved 0.37 mm toward the front edge so its mouth stays flush.
 - **USB (P4).** USB pair re-done as a ~90 Ω coupled pair with two symmetric via pairs (section 5.1).
 - **Silk labels and tenting (P5).** Reference labels on F.SilkS (section 7). Every via is tented front and back; `tools/fab.py` checks it.
+- **USB GND and review (P6).** Continuous GND beside the USB pair (5.1). In2 GND discs round the M3 holes (1.1). Layout review fixes (5.2). Full re-route with `tools/route_pcb.sh`.
 - **Schematic connectivity:** unchanged (`tools/check_netlist.py` against the Phase 5 baseline).
 
 ## 9. Open points for review

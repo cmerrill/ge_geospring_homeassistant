@@ -104,6 +104,11 @@ HOLES = [(41.6, 2.6), (2.6, 17.5), (19.5, 31.4)]
 HOLE_D = 3.3                   # NPTH
 HOLE_CU_KO = 7.0               # no signal copper, outer layers (GND pour OK)
 HOLE_PART_KO = 7.5             # no top-side parts (= hole footprint courtyard)
+# In2 around each M3 hole: GND only. The power regions stay out of the
+# HOLE_IN2_GND circle, so a cracked hole wall or a deep thread-forming screw
+# cannot short a power rail (the screws float; GND there is harmless).
+HOLE_IN2_GND = 8.4             # In2 GND disc diameter (Ø7.0 via keep-out + ring)
+HOLE_VIA_R = 3.85              # stitching vias on this radius tie the disc to GND
 # JLC Economic PCBA tooling holes: 1.152 mm NPTH, mask expansion 0.148 mm.
 TOOLING = [(1.6, 1.7), (31.0, 16.9)]
 TOOL_D = 1.152
@@ -326,7 +331,7 @@ def write_project():
                    min_through_hole_diameter=0.3, min_via_annular_width=0.1,
                    min_hole_clearance=0.25, min_hole_to_hole=0.25,
                    min_copper_edge_clearance=0.3, min_silk_clearance=0.0,
-                   min_text_height=0.6, min_text_thickness=0.1,
+                   min_text_height=0.5, min_text_thickness=0.1,
                    solder_mask_to_copper_clearance=0.0, allow_blind_buried_vias=False,
                    allow_microvias=False),
         defaults=dict(board_outline_line_width=0.05, copper_line_width=0.2,
@@ -373,9 +378,20 @@ PREROUTE_XY = [
     (("R5", "2"), "F", [(16.4, 24.9), ("pad",)]),
     (("U1", "5"), "F", [("pad",), (13.2, 18.3), (13.15, 17.95)]),            # GND
 ]
+# R9 (FB divider top) senses +3V3 on the main In2 +3V3 plane. Its pad sits
+# right over the B.Cu USB pair, so the pre-route runs north on F.Cu, west of
+# R9/R10, to (6.25, 14.45) above the In2 +3V3 plane, clear of the pair. The
+# router adds the tap via there. (A pre-placed +3V3 via makes the router
+# route all of +3V3 as traces instead of plane taps, so there is none.)
+PREROUTE_XY.append((("R9", "1"), "F", [("pad",), (6.45, 18.51), (6.25, 18.31), (6.25, 14.45)]))
 PREVIAS = [(("U1", "6"), 12.3, 18.55), (("R3", "2"), 18.8, 24.9),
            (("U1", "4"), 13.9, 18.55), (("R5", "2"), 16.4, 24.9),
-           (("U1", "5"), 13.15, 17.95)]
+           (("U1", "5"), 13.15, 17.95),
+           # buck: GND via between U2 GND pin 4 and C7 GND (input loop to In1)
+           (("U2", "4"), 10.85, 17.75),
+           # bus ESD U6: GND pin 2 straight down to its own GND via
+           (("U6", "2"), 35.3, 18.1)]
+PREROUTE_XY.append((("U6", "2"), "F", [("pad",), (35.3, 18.1)]))
 
 
 def preroute(board):
@@ -427,7 +443,13 @@ def preroute(board):
 #    so the pair has GND on the adjacent plane on both layers.
 USB_W, USB_GAP = 0.33, 0.20       # mm, 90.4 ohm diff on F.Cu/B.Cu (h 0.2104, er 4.4)
 USB_NECK = 0.25                   # mm, near pads
-USB_STRIP_HALF = 0.9              # mm, In2 GND strip half-width (pair edge + 0.47)
+USB_STRIP_HALF = 1.6              # mm, In2 GND strip half-width (pair edge + 1.17)
+# B.Cu flanks of the coupled section: no tracks of any net from 0.55 to
+# USB_FLANK mm off the centre line, and no vias from 0.55 to USB_FLANK_VIA,
+# so the GND pour beside the pair stays whole (no slivers or pockets).
+# GND stitching vias go just outside the via band (stitch_gnd.py).
+USB_FLANK, USB_FLANK_VIA = 1.8, 1.3
+USB_FLANK_CL = [(6.2, 21.3), (6.2, 20.6), (6.9, 19.9), (6.9, 18.5), (10.3, 15.1)]
 # B.Cu centre line, south (U5) to north (module)
 USB_CL = [(6.2, 21.7), (6.2, 20.6), (6.9, 19.9), (6.9, 18.5), (10.8, 14.6), (10.8, 14.3)]
 USB_VIA_LO = {"USB_DN": (5.6, 22.0), "USB_DP": (6.8, 22.0)}
@@ -535,6 +557,101 @@ def usb_pair(board):
     track(vbus, F, 0.3, [u5, (u5[0], 22.65)])
     via(vbus, u5[0], 22.65, d=0.5)
     return USB_CL
+
+
+def buffer_poly(cl, d):
+    """SHAPE_POLY_SET of a polyline buffered by d (flat ends, round joins)."""
+    out = pcbnew.SHAPE_POLY_SET()
+    for (x0, y0), (x1, y1) in zip(cl, cl[1:]):
+        L = math.hypot(x1 - x0, y1 - y0)
+        nx, ny = (y1 - y0) / L * d, -(x1 - x0) / L * d
+        r = pcbnew.SHAPE_POLY_SET()
+        r.NewOutline()
+        for x, y in ((x0 + nx, y0 + ny), (x1 + nx, y1 + ny), (x1 - nx, y1 - ny), (x0 - nx, y0 - ny)):
+            r.Append(mm(OX + x), mm(OY + y))
+        out.BooleanAdd(r)
+    for x, y in cl[1:-1]:
+        out.BooleanAdd(circle_poly(x, y, 2 * d))
+    out.Simplify()
+    return out
+
+
+def usb_flanks(board):
+    """Keep-outs on both sides of the coupled USB section: B.Cu tracks out
+    to USB_FLANK, vias (all layers) out to USB_FLANK_VIA."""
+    for name, w, ls, tr, vi in (("flank", USB_FLANK, [pcbnew.B_Cu], True, False),
+                                ("flank_via", USB_FLANK_VIA, [pcbnew.F_Cu, pcbnew.B_Cu], False, True)):
+        flank_band(board, name, w, ls, tr, vi)
+
+
+def flank_band(board, name, width, layers, tracks, vias):
+    band = buffer_poly(USB_FLANK_CL, width)
+    band.BooleanSubtract(buffer_poly(USB_FLANK_CL, 0.55))
+    # cut everything past the two end caps (the round joins reach past them),
+    # so the band splits into two sides and stays off the via pairs
+    for i, j in ((0, 1), (-1, -2)):
+        (x0, y0), (x1, y1) = USB_FLANK_CL[i], USB_FLANK_CL[j]
+        L = math.hypot(x0 - x1, y0 - y1)
+        ux, uy = (x0 - x1) / L, (y0 - y1) / L
+        band.BooleanSubtract(buffer_poly([(x0, y0), (x0 + 5 * ux, y0 + 5 * uy)], 5))
+    band.Simplify()
+    for i in range(band.OutlineCount()):
+        assert band.HoleCount(i) == 0
+        o = band.Outline(i)
+        pts = [(pcbnew.ToMM(o.CPoint(k).x) - OX, pcbnew.ToMM(o.CPoint(k).y) - OY)
+               for k in range(o.PointCount())]
+        keepout(board, layers, pts, f"KO_USB_{name}{i}", tracks=tracks, vias=vias)
+
+
+def hole_gnd_vias(board, hx, hy, gnd, n=3):
+    """Up to n GND vias on radius HOLE_VIA_R round a hole, clear of pads,
+    other copper, tooling keep-outs and the board edge. Locked."""
+    pads = []
+    for p in board.GetPads():
+        sp = pcbnew.SHAPE_POLY_SET()
+        p.TransformShapeToPolygon(sp, pcbnew.F_Cu if p.IsOnLayer(pcbnew.F_Cu) else pcbnew.B_Cu,
+                                  mm(0.3 + 0.25), mm(0.01), pcbnew.ERROR_OUTSIDE)
+        pads.append(sp)
+    items = [(t.GetPosition(), t.GetWidth(pcbnew.F_Cu) / 2) for t in board.GetTracks()
+             if t.GetClass() == "PCB_VIA"]
+    segs = [t for t in board.GetTracks() if t.GetClass() == "PCB_TRACK"]
+    no_via = []
+    for z in board.Zones():
+        if z.GetIsRuleArea() and z.GetDoNotAllowVias():
+            ko = z.Outline().CloneDropTriangulation()
+            ko.Inflate(mm(0.35), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, mm(0.02))
+            no_via.append(ko)
+    got = []
+    for k in range(48):
+        a = 2 * math.pi * k / 48
+        x, y = hx + HOLE_VIA_R * math.cos(a), hy + HOLE_VIA_R * math.sin(a)
+        if not (0.9 <= x <= W - 0.9 and 0.9 <= y <= H - 0.9):
+            continue
+        if any(math.hypot(x - tx, y - ty) < TOOL_KO / 2 + 0.35 for tx, ty in TOOLING):
+            continue
+        q = pt(x, y)
+        if any(ko.Contains(q) for ko in no_via):
+            continue
+        if any(sp.Contains(q) for sp in pads):
+            continue
+        if any((c - q).EuclideanNorm() < r + mm(0.3 + 0.4) for c, r in items):
+            continue
+        if any(s.HitTest(q, mm(0.3 + 0.25)) for s in segs):
+            continue
+        if any(abs(((a - b + math.pi) % (2 * math.pi)) - math.pi) < math.radians(70) for b in got):
+            continue
+        got.append(a)
+        v = pcbnew.PCB_VIA(board)
+        v.SetPosition(q)
+        v.SetWidth(mm(0.6))
+        v.SetDrill(mm(0.3))
+        v.SetNet(gnd)
+        v.SetLocked(True)
+        board.Add(v)
+        items.append((q, mm(0.3)))
+        if len(got) == n:
+            break
+    return len(got)
 
 
 def strip_poly(cl, half):
@@ -675,10 +792,12 @@ def main():
         h.SetPosition(pt(x, y))
         # no signal copper inside the screw-head / boss area; GND pour allowed
         keepout(board, all_cu, circle_pts(x, y, HOLE_CU_KO), f"KO_H{i}_cu")
-        keepout(board, [pcbnew.In2_Cu], circle_pts(x, y, HOLE_CU_KO), f"KO_H{i}_in2",
-                pours=True)
     for i, (x, y) in enumerate(TOOLING, 1):
         tooling_hole(board, i, x, y)
+    usb_flanks(board)
+    for i, (x, y) in enumerate(HOLES, 1):
+        k = hole_gnd_vias(board, x, y, nets["GND"])
+        print(f"H{i}: {k} GND vias on the In2 GND disc")
     for s, x, y, sz in LABELS:
         text(board, s, x, y, sz)
     m = 0.3
@@ -704,6 +823,10 @@ def main():
               for k in range(o.PointCount())], prio=0, name=f"+3V3_In2_{i}", solid=True)
     for k, (net, pts) in enumerate(IN2_REGIONS.items(), 1):
         zone(board, pcbnew.In2_Cu, nets[net], pts, prio=k, solid=True)
+    # In2 GND discs round the M3 holes: above every power region
+    for i, (x, y) in enumerate(HOLES, 1):
+        zone(board, pcbnew.In2_Cu, gnd, circle_pts(x, y, HOLE_IN2_GND, 48),
+             prio=len(IN2_REGIONS) + 3, name=f"GND_In2_H{i}", solid=True)
     # GND strip on In2 under the B.Cu USB section (highest priority)
     ext = [(usb_cl[0][0], usb_cl[0][1] + 0.3)] + usb_cl + [(usb_cl[-1][0], usb_cl[-1][1] - 0.9)]
     zone(board, pcbnew.In2_Cu, gnd, strip_poly(ext, USB_STRIP_HALF), prio=len(IN2_REGIONS) + 1,

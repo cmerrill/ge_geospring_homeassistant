@@ -18,7 +18,7 @@ JLC Economic PCBA accepts 2/4/6-layer boards with the standard stackup,
 0.8–1.6 mm, single-sided placement (jlcpcb.com PCBA capabilities, checked
 2026-12-06). Fiducials and edge rails are not needed for Economic.
 
-**Vias tented.** All 147 vias are tented on both sides (F.Mask and B.Mask
+**Vias tented.** All 183 vias are tented on both sides (F.Mask and B.Mask
 cover them). The masks have no via openings, and there is no via-in-pad.
 In the JLC PCB order options, set **Via Covering: Tented**. Do not choose
 "Untented", plugged or filled vias. Silk labels may cross vias.
@@ -40,7 +40,7 @@ wave, selective or hand soldering. Expect a small THT solder-joint fee.
 | Gerber set | 10 layers (F.Cu, In1.Cu, In2.Cu, B.Cu, paste, silk, mask, edge) + PTH/NPTH drill + drill maps + job file |
 | Drill | PTH: 0.3 mm vias, USB-C shell, 0.914 mm RJ45 pins. NPTH: 3 × 3.3 mm (M3), 2 × 1.152 mm (tooling), 2 × 3.4 mm (RJ45 pegs), 2 × 0.6 mm (USB-C pegs) |
 | Tooling holes | 2 × TH, Ø1.152 NPTH (count and diameter checked) |
-| Vias tented | Board setup tents front and back. Each of the 147 vias reports tented on F.Mask and B.Mask. F.Mask and B.Mask Gerbers have no flash at any via centre |
+| Vias tented | Board setup tents front and back. Each of the 183 vias reports tented on F.Mask and B.Mask. F.Mask and B.Mask Gerbers have no flash at any via centre |
 | BOM refs = CPL refs | Match (64) |
 | LCSC id on every BOM line | Yes |
 | Excluded | DNP: C25–C27, D8, Q1, R21–R24, U9, U10 (GEA2). Not on BOM: TP1–TP4 (bottom pads), H1–H3, TH1–TH2. Hand: none |

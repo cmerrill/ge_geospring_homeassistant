@@ -2,7 +2,7 @@ DRC: Found 0 violations / Found 0 unconnected items / Found 0 schematic parity i
 F_Mask Gerber: 286 flashes, 0 at via centres
 B_Mask Gerber: 25 flashes, 0 at via centres
 gerber zip: 15 files: geospring_adapter-B_Cu.gbl, geospring_adapter-B_Mask.gbs, geospring_adapter-B_Silkscreen.gbo, geospring_adapter-Edge_Cuts.gm1, geospring_adapter-F_Cu.gtl, geospring_adapter-F_Mask.gts, geospring_adapter-F_Paste.gtp, geospring_adapter-F_Silkscreen.gto, geospring_adapter-In1_Cu.g1, geospring_adapter-In2_Cu.g2, geospring_adapter-NPTH-drl_map.gbr, geospring_adapter-NPTH.drl, geospring_adapter-PTH-drl_map.gbr, geospring_adapter-PTH.drl, geospring_adapter-job.gbrjob
-Via tenting: 147 vias, board default front+back tented -- OK
+Via tenting: 183 vias, board default front+back tented -- OK
 Tooling holes: TH2 (31.00, 16.90) d=1.152 mask+0.148; TH1 (1.60, 1.70) d=1.152 mask+0.148 -- OK
 CPL: 64 placements
 BOM: 32 lines, 64 parts; hand assembly: none
