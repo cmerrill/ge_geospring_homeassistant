@@ -25,6 +25,7 @@ def search(query, limit, in_stock=True):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument("queries", nargs="+")
     ap.add_argument("--limit", type=int, default=8)

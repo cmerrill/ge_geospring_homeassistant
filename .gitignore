@@ -18,3 +18,4 @@ tools/ext/
 # CadQuery viewer / misc
 *.tmp
 .DS_Store
+hw/kicad/erc.rpt
