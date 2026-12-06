@@ -1,16 +1,19 @@
 """GeoSpring adapter enclosure, rev A, 4-layer board (CadQuery).
 
-    mech/.venv/Scripts/python.exe mech/enclosure.py [--check]
+    mech/.venv/Scripts/python.exe mech/enclosure.py [--check] [--printcheck]
 
 Writes mech/out/{base,lid}.{step,stl} and mech/out/assembly.step.
 --check loads build/board.step (kicad-cli pcb export step --subst-models) and
 reports:
+  0. 3D-model sanity: parts sunk into the PCB, heights vs datasheet,
   1. overlaps between board parts and base / lid,
   2. overlaps of the screws with the board, base and lid,
   3. roof clearance over the tallest part,
   4. metal (screw) distance to the antenna,
   5. hinge sweep: lid against base while the lid swings shut,
-  6. a negative control (board moved 1.5 mm up) that must report hits.
+  6. a negative control (board moved 1.5 mm up) that must report hits,
+  7. fully mated cable plugs (RJ45 + boots, USB-C overmold) vs the walls,
+  8. FDM printability (mech/printcheck.py; also alone with --printcheck).
 
 Board numbers come from docs/ee-me-interface.md (board frame: origin top-left,
 +u right, +v down, front edge v = H).
@@ -38,18 +41,30 @@ if "--board" in sys.argv:          # test a different board STEP
 # --- board: docs/ee-me-interface.md ---
 KICAD_ORIGIN = (100.0, 100.0)   # board top-left corner in the .kicad_pcb
 BW, BH, BT = 44.0, 34.0, 1.6     # interface rev P2
-TALL = 9.55                     # tallest part above the PCB top (J1)
+TALL = 12.7                     # tallest part above the PCB top (J1 body, datasheet)
 BOARD_HOLES = [(41.6, 2.6), (2.6, 17.5)]   # H1, H2: board screws
 CLOSE_HOLE = (19.5, 31.4)                  # H3: closure screw
 HOLE_D = 3.3                    # NPTH
 # cable openings: (centre u, centre z above PCB top, width, height, corner r)
-USB = (6.2, 1.63, 13.0, 7.5, 2.5)          # J2, overmold enters the opening
-RJ = (35.5, (TALL + 0.2) / 2, 14.5, TALL + 0.6, 0.6)  # plug 11.7 wide
+USB = (6.2, 1.65, 13.0, 7.5, 1.5)          # J2: 12.4 x 6.6 overmold + 0.3 / 0.45
+RJ = (35.5, (TALL + 0.6) / 2, 15.0, TALL + 0.6, 0.6)  # plug 11.7, boots <= 14 wide
 J1_LEADS = (27.0, 44.0, 18.6, 33.6)        # u0, u1, v0, v1 of the floor pocket
-J1_POCKET = 1.4                            # J1 shield tabs reach 5.0 mm below the PCB
+J1_POCKET = 0.0                            # J1 pins 1.4 mm below the PCB: no pocket needed
 SW = [(23.0, 3.4), (31.0, 3.4)]            # RESET, BOOT
 SW_TOP = 1.5                               # switch actuator above PCB top
+PIN_D, LED_D = 2.2, 1.8                    # pinhole, LED hole
 LEDS = [(1.8, 9.5), (1.8, 11.9)]           # D4 status, D5 bus
+# datasheet heights, to catch bad 3D-model offsets in the board STEP:
+# name: (u, v inside the body, top above PCB top, depth below PCB bottom)
+# J1: pins 1.4 mm below per datasheet; the shield tabs reach ~1.85 mm.
+DATASHEET = {
+    "J1 RJ45R08P-A004": (35.5, 26.0, 12.7, 1.6),
+    "J2 USB-C": (6.2, 31.0, 3.26, None),
+    "U4 ESP32-C6-MINI-1U": (11.2, 10.0, 2.4, None),
+    "SW1 TS-1187A": (23.0, 3.4, 1.5, None),
+    "SW2 TS-1187A": (31.0, 3.4, 1.5, None),
+}
+HEIGHT_TOL = 0.4                # 1.2 mm would be lost in a bad offset (J1 was 3.2 mm off)
 
 # --- screws: M3 thread-forming screw for plastics, pan head
 # (PT / K30 class, e.g. EJOT PT K30, or generic "M3 self-tapping for plastic")
@@ -70,21 +85,28 @@ WALL, WALL_B = 2.0, 4.0         # side/front wall, back wall (hinge groove)
 FLOOR, ROOF = 2.2, 1.8
 GAP, FRONT_GAP = 0.4, 0.2       # board to wall; connectors flush at the front
 BAY = 11.0                      # antenna bay behind the board (R-5: >= 10 mm)
-STANDOFF = 4.0                  # floor to board bottom (J1 leads ~3 mm)
+STANDOFF = 3.5                  # floor to board bottom (J1 pins 1.4 mm; boss depth for M3 x 6)
 HEADROOM = 0.75
 LAP_H, LAP_T, FIT = 2.0, 1.0, 0.15
 R_OUT = 2.0
+EDGE_CH = 0.8                   # chamfer on the base bottom and lid top edges
+LEAD = 0.5                      # 45 deg lead-in on screw pilots
 BOSS_D = 7.0                    # board-screw bosses, lid post (~2.8 x pilot)
 CB_D, CB_DEPTH = 6.8, 2.9       # closure-screw counterbore (head 0.5 below face)
+BRIDGE_L = 0.2                  # one layer: bridge steps over the counterbore ceiling
 # hinge: lid skirt with an inward lip, base back wall with a groove
 SK_H, SK_T = 3.5, 1.2           # skirt height below the split, thickness
 LIP, LIP_H = 0.9, 1.0           # lip engagement, lip height
 GROOVE_X = 0.45                 # extra groove depth for the swing
-# antenna (parametric: FPC ~35 x 9, Molex 146153 34.9 x 9)
-ANT_L, ANT_W = 36.0, 10.0       # opening between the locating ribs
+# antenna (parametric): sized for a 40 x 8 mm FPC (Kyocera AVX 1003893FT class);
+# also takes 35 x 9 mm parts. Rib gap = L + 1, rib height = W + 1.
+ANT_L, ANT_W = 41.0, 9.0         # opening between the locating ribs
 RIB_T, RIB_D = 1.0, 1.0
-# Command strip recess, across X, open at both sides (tab reachable)
-STRIP_W, STRIP_DEPTH, STRIP_YC = 17.0, 0.4, 6.0
+# Command strip area, across X, open at both sides (tab reachable). A flat
+# recess on the bed face would print as a 17 mm bridge, so two 90 deg V-groove
+# locators mark the strip edges instead; the strip lies on the flat face (M-5).
+STRIP_W, STRIP_YC = 17.0, 3.0      # grooves clear the H1 pilot and the H3 head
+VGROOVE = 0.4                   # V-groove depth (width 0.8 at the face)
 
 Z_PCB_BOT = FLOOR + STANDOFF
 Z_PCB_TOP = Z_PCB_BOT + BT
@@ -125,6 +147,13 @@ def rbox(x0, x1, y0, y1, z0, z1, r):
             .extrude(z1 - z0).edges("|Z").fillet(r))
 
 
+def cone(x, y, d0, d1, z0, z1, flip=False):
+    """Cone frustum with d0 at z0 and d1 at z1 (flip swaps d0 and d1)."""
+    if flip:
+        d0, d1 = d1, d0
+    return cq.Workplane().add(cq.Solid.makeCone(d0 / 2, d1 / 2, z1 - z0, cq.Vector(x, y, z0)))
+
+
 def cyl(x, y, d, z0, z1):
     return (cq.Workplane("XY").workplane(offset=z0).center(x, y)
             .circle(d / 2).extrude(z1 - z0))
@@ -132,7 +161,9 @@ def cyl(x, y, d, z0, z1):
 
 def shell():
     outer = rbox(-X_OUT, X_OUT, Y_OUT_F, Y_OUT_B, 0, Z_TOP, R_OUT)
-    outer = outer.edges(">Z or <Z").fillet(1.0)
+    # 45 deg chamfers, not fillets: both edges are on the bed (base floor,
+    # lid roof) and a bed-side fillet prints as a poor overhang
+    outer = outer.edges(">Z or <Z").chamfer(EDGE_CH)
     cavity = rbox(-X_IN, X_IN, Y_IN_F, Y_IN_B, FLOOR, Z_IN_TOP, 0.5)
     return outer.cut(cavity)
 
@@ -163,6 +194,20 @@ def openings():
     return o
 
 
+def front_corners(dy):
+    """Front-wall strips between each cable opening and the near corner. The
+    lap ring there is a short stub, and the opening chamfer thins the outer
+    lid wall to 0.45 mm (printcheck). So the base has no ring there, and the
+    lid front wall is full thickness. dy: how far the zone reaches back past
+    the inner front face. The base ring stops 2.5 mm back, so the lid wall
+    (dy = 0) has room to swing on the hinge (check [5])."""
+    xl = bx(USB[0]) - USB[2] / 2 + 1.0
+    xr = bx(RJ[0]) + RJ[2] / 2 - 1.0
+    z0, z1 = Z_SPLIT, Z_SPLIT + LAP_H + FIT + 0.05
+    return (box(-X_OUT - 1, xl, Y_OUT_F - 1, Y_IN_F + dy, z0, z1)
+            .union(box(xr, X_OUT + 1, Y_OUT_F - 1, Y_IN_F + dy, z0, z1)))
+
+
 def base_features(b):
     # board-screw bosses with pilot holes (H1, H2)
     for (u, v) in BOARD_HOLES:
@@ -170,24 +215,40 @@ def base_features(b):
     for (u, v) in BOARD_HOLES:
         z_tip = max(Z_PCB_TOP - L_BOARD - 0.5, 0.6)
         b = b.cut(cyl(bx(u), by(v), PILOT, z_tip, Z_PCB_BOT + 0.1))
+        b = b.cut(cone(bx(u), by(v), PILOT, PILOT + 2 * LEAD, Z_PCB_BOT - LEAD, Z_PCB_BOT + 0.01))
     # closure-screw column (H3): clearance hole and counterbore from below
     cx, cy = bx(CLOSE_HOLE[0]), by(CLOSE_HOLE[1])
     b = b.union(cyl(cx, cy, CB_D + 1.6, FLOOR - 0.1, Z_PCB_BOT))
     b = b.cut(cyl(cx, cy, CLEAR, -1, Z_PCB_BOT + 0.1))
     b = b.cut(cyl(cx, cy, CB_D, -1, CB_DEPTH))
+    # bridge steps over the counterbore ceiling (printed face down): layer 1
+    # leaves a CLEAR-wide slot, so it bridges straight across the counterbore;
+    # layer 2 leaves a CLEAR square, so it bridges across the slot. No ring
+    # overhang around the hole, and the head seats on flat bridges.
+    b = b.cut(box(cx - CLEAR / 2, cx + CLEAR / 2, cy - CB_D / 2, cy + CB_D / 2,
+                  CB_DEPTH - 0.01, CB_DEPTH + BRIDGE_L)
+              .intersect(cyl(cx, cy, CB_D, CB_DEPTH - 0.1, CB_DEPTH + 1)))
+    b = b.cut(box(cx - CLEAR / 2, cx + CLEAR / 2, cy - CLEAR / 2, cy + CLEAR / 2,
+                  CB_DEPTH - 0.01, CB_DEPTH + 2 * BRIDGE_L))
+    # small bed-side chamfer on the counterbore mouth (elephant foot)
+    b = b.cut(cone(cx, cy, CB_D + 0.6, CB_D, -0.01, 0.3))
+    # lead-in where the screw leaves the column under the PCB
+    b = b.cut(cone(cx, cy, CLEAR, CLEAR + 0.6, Z_PCB_BOT - 0.3, Z_PCB_BOT + 0.01))
     # floor pocket for the J1 leads and pegs
     u0, u1, v0, v1 = J1_LEADS
-    b = b.cut(box(bx(u0), bx(u1), by(v1), by(v0), FLOOR - J1_POCKET, FLOOR + 0.1))
+    if J1_POCKET > 0:
+        b = b.cut(box(bx(u0), bx(u1), by(v1), by(v0), FLOOR - J1_POCKET, FLOOR + 0.1))
     # back stops in the bay: the board cannot slide back under plug force
     for x in (-8.0, 8.0):
         b = b.union(box(x - 1.5, x + 1.5, BH / 2 + GAP, BH / 2 + GAP + 2.0,
                         FLOOR - 0.1, Z_PCB_BOT + 1.0))
     # lap ring: inner half of the wall rises above the split
     ring = (rbox(-X_IN - LAP_T, X_IN + LAP_T, Y_IN_F - LAP_T, Y_IN_B + LAP_T,
-                 Z_SPLIT, Z_SPLIT + LAP_H, 1.5)
+                 Z_SPLIT, Z_SPLIT + LAP_H, 1.0 + LAP_T)     # concentric corners:
             .cut(rbox(-X_IN, X_IN, Y_IN_F, Y_IN_B, Z_SPLIT - 1, Z_SPLIT + LAP_H + 1, 1.0)))
+    # (an outer radius of 1.5 left a 0.57 mm sliver at the corners; printcheck)
     ring = ring.faces(">Z").edges().chamfer(0.3)
-    b = b.union(ring)
+    b = b.union(ring.cut(front_corners(2.5)))
     # hinge: recess for the lid skirt (full width) and a groove for its lip
     b = b.cut(box(-50, 50, Y_OUT_B - SK_T - FIT, Y_OUT_B + 1,
                   Z_SPLIT - SK_H - FIT, Z_SPLIT + 0.01))
@@ -203,9 +264,11 @@ def base_features(b):
     # reliefs in the lap ring around the board-screw heads
     for (u, v) in BOARD_HOLES:
         b = b.cut(cyl(bx(u), by(v), HEAD_D + 0.8, Z_PCB_TOP + 0.01, Z_SPLIT + LAP_H + 1))
-    # Command strip recess, open at both sides
-    b = b.cut(box(-X_OUT - 1, X_OUT + 1, STRIP_YC - STRIP_W / 2, STRIP_YC + STRIP_W / 2,
-                  -1, STRIP_DEPTH))
+    # Command strip locators: two V-grooves at the strip edges (no bridges)
+    for y in (STRIP_YC - STRIP_W / 2 - VGROOVE, STRIP_YC + STRIP_W / 2 + VGROOVE):
+        v = (cq.Workplane("YZ").polyline([(y - VGROOVE, -0.01), (y + VGROOVE, -0.01),
+                                          (y, VGROOVE)]).close().extrude(60, both=True))
+        b = b.cut(v)
     return b
 
 
@@ -213,7 +276,7 @@ def lid_features(lid):
     # lap: remove the inner half of the lid wall where the base ring enters
     lid = lid.cut(rbox(-X_IN - LAP_T - FIT, X_IN + LAP_T + FIT,
                        Y_IN_F - LAP_T - FIT, Y_IN_B + LAP_T + FIT,
-                       Z_SPLIT - 1, Z_SPLIT + LAP_H + FIT, 1.5))
+                       Z_SPLIT - 1, Z_SPLIT + LAP_H + FIT, 1.0 + LAP_T + FIT))
     # hinge skirt with an inward lip (catches under the base groove)
     xs = X_OUT - R_OUT
     outer = rbox(-X_OUT, X_OUT, Y_OUT_F, Y_OUT_B, Z_SPLIT - SK_H - 1, Z_SPLIT + 1, R_OUT)
@@ -224,6 +287,10 @@ def lid_features(lid):
               Z_SPLIT - SK_H, Z_SPLIT - SK_H + LIP_H)
     lip = lip.edges("|X and <Z and <Y").chamfer(0.5)
     lid = lid.union(skirt).union(lip)
+    # full wall at the front corners (no lap there, see front_corners)
+    wall = (rbox(-X_OUT, X_OUT, Y_OUT_F, Y_OUT_B, Z_SPLIT, Z_SPLIT + LAP_H + FIT + 0.05, R_OUT)
+            .cut(rbox(-X_IN, X_IN, Y_IN_F, Y_IN_B, Z_SPLIT - 1, Z_SPLIT + LAP_H + 1, 0.5)))
+    lid = lid.union(wall.intersect(front_corners(0.0)))
     # reliefs in the lid wall around the board-screw heads
     for (u, v) in BOARD_HOLES:
         lid = lid.cut(cyl(bx(u), by(v), HEAD_D + 0.8, Z_PCB_TOP - 1, Z_PCB_TOP + HEAD_K + 0.5))
@@ -232,7 +299,7 @@ def lid_features(lid):
     post = cyl(cx, cy, BOSS_D, Z_PCB_TOP + 0.05, Z_IN_TOP + 0.1)
     post = post.cut(rbox(-X_IN - LAP_T - FIT, X_IN + LAP_T + FIT,
                          Y_IN_F - LAP_T - FIT, Y_IN_B + LAP_T + FIT,
-                         Z_SPLIT - 1, Z_SPLIT + LAP_H + FIT, 1.5)
+                         Z_SPLIT - 1, Z_SPLIT + LAP_H + FIT, 1.0 + LAP_T + FIT)
                     .cut(rbox(-X_IN + FIT, X_IN - FIT, Y_IN_F + FIT, Y_IN_B - FIT,
                               Z_SPLIT - 2, Z_SPLIT + LAP_H + 2, 1.0)))
     lid = lid.union(post)
@@ -242,20 +309,33 @@ def lid_features(lid):
         lid = lid.cut(cyl(cx, cy, CLEAR, Z_PCB_TOP, Z_PCB_TOP + eng + 0.8))
     else:
         lid = lid.cut(cyl(cx, cy, PILOT, Z_PCB_TOP - 1, Z_PCB_TOP + eng + 0.8))
+    z_end = Z_PCB_TOP + 0.05
+    hole_d = INSERT_HOLE if CLOSE_INSERT else PILOT
+    lid = lid.cut(cone(cx, cy, hole_d + 2 * LEAD, hole_d, z_end - 0.01, z_end + LEAD))
     # RESET / BOOT pinholes with guide tubes (end 1.2 mm above the actuator)
     for (u, v) in SW:
-        lid = lid.union(cyl(bx(u), by(v), 4.4, Z_PCB_TOP + SW_TOP + 1.2, Z_IN_TOP + 0.1))
-        lid = lid.cut(cyl(bx(u), by(v), 2.2, Z_PCB_TOP + SW_TOP + 0.5, Z_TOP + 1))
+        x, y = bx(u), by(v)
+        z_end = Z_PCB_TOP + SW_TOP + 1.2
+        # tube with a tapered end (Ø4.2 -> Ø4.4 over 0.5 mm; tip wall 0.8 mm)
+        tube = (cyl(x, y, 4.4, z_end + 0.5, Z_IN_TOP + 0.1)
+                .union(cone(x, y, 4.2, 4.4, z_end, z_end + 0.5)))
+        lid = lid.union(tube)
+        lid = lid.cut(cyl(x, y, PIN_D, z_end - 1, Z_TOP + 1))
+        # conical entry on the roof (paper clip finds the hole)
+        lid = lid.cut(cone(x, y, PIN_D + 1.0, PIN_D, Z_TOP - 0.5, Z_TOP + 0.01, flip=True))
+        # flared exit at the tube end, over the switch
+        lid = lid.cut(cone(x, y, PIN_D + 0.4, PIN_D, z_end - 0.01, z_end + 0.2))
     # LED light guide: one tube, two cells, a hole above each LED
     (lu, lv0), (_, lv1) = LEDS
     cx, cy = bx(lu), (by(lv0) + by(lv1)) / 2
-    half = abs(by(lv0) - by(lv1)) / 2 + 1.8
+    half = abs(by(lv0) - by(lv1)) / 2 + 0.8 + 0.8    # cell half 0.8 + 0.8 wall
     lid = lid.union(box(cx - 2.0, cx + 2.0, cy - half, cy + half,
                         Z_PCB_TOP + 1.3, Z_IN_TOP + 0.1))
     for v in (lv0, lv1):
-        lid = lid.cut(box(cx - 1.2, cx + 1.2, by(v) - 1.0, by(v) + 1.0,
+        lid = lid.cut(box(cx - 1.2, cx + 1.2, by(v) - 0.8, by(v) + 0.8,
                           Z_PCB_TOP + 1.0, Z_IN_TOP))
-        lid = lid.cut(cyl(cx, by(v), 1.8, Z_IN_TOP - 0.5, Z_TOP + 1))
+        lid = lid.cut(cyl(cx, by(v), LED_D, Z_IN_TOP - 0.5, Z_TOP + 1))
+        lid = lid.cut(cone(cx, by(v), LED_D + 0.6, LED_D, Z_TOP - 0.3, Z_TOP + 0.01, flip=True))
     # antenna locating ribs on the inside of the back wall (lid part only)
     z0 = max(Z_IN_TOP - ANT_W - 0.5, Z_SPLIT + LAP_H + FIT)
     for sx in (-1, 1):
@@ -293,6 +373,45 @@ def screws():
     return out
 
 
+# --- mating cable plugs (fully seated), for check [7] and the render ---
+# RJ45 8P8C plug: body 11.7 W x 8.0 H plus the latch (+3.0 free), 15 mm in the
+# jack, 7 mm out; boot 14 W x 12 H. J1 mouth (STEP): z 0.7..11.9 above PCB.
+RJ_PLUG = dict(w=11.7, h=11.0, z0=0.9, inside=15.0, outside=7.0,
+               boot_w=14.0, boot_h=12.0, boot_l=15.0, snagless_gap=4.0)
+# USB-C: max overmold 12.35 x 6.5 (spec); design value 12.4 x 6.6. Shell
+# 8.34 x 2.56 enters 6.65. Receptacle centre 1.65 above the PCB top (STEP).
+USB_PLUG = dict(w=12.4, h=6.6, r=1.0, zc=1.65, shell_w=8.34, shell_h=2.56, shell_l=6.65,
+                mold_l=25.0)
+
+
+def plugs():
+    """Plug envelopes in the mated position: (name, solid)."""
+    yf = -BH / 2                        # connector faces at the board edge
+    out = []
+    x = bx(RJ[0])
+    p = RJ_PLUG
+    z0 = Z_PCB_TOP + p["z0"]
+    zc = z0 + p["h"] / 2
+    out.append(("RJ45 plug + latch",
+                box(x - p["w"] / 2, x + p["w"] / 2, yf - p["outside"], yf + p["inside"],
+                    z0, z0 + p["h"])))
+    for name, ys in (("RJ45 boot", yf - p["outside"]),
+                     ("RJ45 snagless boot", yf - p["snagless_gap"])):
+        out.append((name, box(x - p["boot_w"] / 2, x + p["boot_w"] / 2,
+                              ys - p["boot_l"], ys,
+                              zc - p["boot_h"] / 2, zc + p["boot_h"] / 2)))
+    x = bx(USB[0])
+    q = USB_PLUG
+    zc = Z_PCB_TOP + q["zc"]
+    out.append(("USB-C overmold", box(x - q["w"] / 2, x + q["w"] / 2, yf - q["mold_l"], yf,
+                                      zc - q["h"] / 2, zc + q["h"] / 2)
+                .edges("|Y").fillet(q["r"])))
+    out.append(("USB-C shell", box(x - q["shell_w"] / 2, x + q["shell_w"] / 2,
+                                   yf, yf + q["shell_l"],
+                                   zc - q["shell_h"] / 2, zc + q["shell_h"] / 2)))
+    return out
+
+
 def antenna_zone():
     """Volume the FPC antenna occupies on the back wall."""
     z0 = max(Z_IN_TOP - ANT_W - 0.5, Z_SPLIT + LAP_H + FIT)
@@ -326,6 +445,44 @@ def rotated_lid(lid, deg):
     return lid.val().rotate(cq.Vector(0, py, pz), cq.Vector(1, py, pz), deg)
 
 
+def check_models(sols):
+    """Catch bad 3D-model offsets: no part may sink into the PCB, and key
+    part heights must match the datasheet."""
+    ok = True
+    pcb = max(sols, key=lambda s: s.BoundingBox().xlen * s.BoundingBox().ylen)
+    print("\n[0] 3D models vs PCB and datasheet")
+    sunk = []
+    for s in sols:
+        if s is pcb:
+            continue
+        c = s.intersect(pcb)
+        v = c.Volume() if c else 0.0
+        if v > 2.0:     # small legs in unmodelled slots are OK
+            bb = s.BoundingBox()
+            sunk.append((round(v, 1), round(bb.center.x, 1), round(bb.center.y, 1)))
+    print(f"  parts inside the PCB substrate: {len(sunk)} {sunk[:6]}")
+    ok &= not sunk
+    for name, (u, v, top, below) in DATASHEET.items():
+        x, y = bx(u), by(v)
+        hit = [s for s in sols if s is not pcb
+               and s.BoundingBox().xmin <= x <= s.BoundingBox().xmax
+               and s.BoundingBox().ymin <= y <= s.BoundingBox().ymax]
+        if not hit:
+            print(f"  {name}: no model found at ({u}, {v})  FAIL")
+            ok = False
+            continue
+        t = max(s.BoundingBox().zmax for s in hit) - Z_PCB_TOP
+        d = Z_PCB_BOT - min(s.BoundingBox().zmin for s in hit)
+        good = abs(t - top) <= HEIGHT_TOL
+        msg = f"  {name}: top {t:.2f} mm (datasheet {top})"
+        if below is not None:
+            good &= abs(d - below) <= HEIGHT_TOL
+            msg += f", below PCB {d:.2f} mm (datasheet {below})"
+        print(msg, "OK" if good else "FAIL")
+        ok &= good
+    return ok
+
+
 def check(base, lid):
     ok = True
     board = board_solids()
@@ -334,6 +491,7 @@ def check(base, lid):
           f"z {bb.zmin:.2f}..{bb.zmax:.2f}")
     sols = board.Solids()
     b, l = base.val(), lid.val()
+    ok &= check_models(sols)
 
     print("\n[1] board vs enclosure")
     for name, part in (("base", b), ("lid", l)):
@@ -390,6 +548,25 @@ def check(base, lid):
           f"{(Y_OUT_B - Y_OUT_F) * math.sin(math.radians(6)):.1f} mm > lap {LAP_H} mm)")
     ok &= free >= 6
 
+    print("\n[7] cable plugs, fully mated (must not touch the enclosure)")
+    for name, sol in plugs():
+        if "shell" in name:
+            continue                    # inside the receptacle, away from the walls
+        v = sum(sol.val().intersect(p).Volume() for p in (b, l))
+        d = min(sol.val().distance(p) for p in (b, l))
+        ok &= v < 0.01
+        print(f"  {name}: overlap {v:.3f} mm3, clearance {d:.2f} mm",
+              "OK" if v < 0.01 else "FAIL")
+    p, q = RJ_PLUG, USB_PLUG
+    out = Y_OUT_F - (-BH / 2 - p["outside"])
+    print(f"  RJ45: plug face reaches the jack face (seats fully). The plug sticks out "
+          f"{out:.1f} mm past the outer wall: the latch tail is outside, thumb-reachable.")
+    print(f"  RJ45: latch side faces the PCB; latch is {Z_PCB_TOP + p['z0']:.1f} mm "
+          f"above the mounting face")
+    print(f"  USB-C: overmold face reaches the receptacle face (seats fully). Opening "
+          f"{USB[2]} x {USB[3]} vs overmold {q['w']} x {q['h']}: "
+          f"{(USB[2] - q['w']) / 2:.2f} / {(USB[3] - q['h']) / 2:.2f} mm per side")
+
     print("\n[6] negative control: board 1.5 mm higher (must hit the lid)")
     neg = overlaps(board_solids(dz=1.5).Solids(), l)
     print(f"  lid: {len(neg)} board solid(s) overlap {neg[:4]}")
@@ -419,6 +596,12 @@ def main():
         for i, (name, major, _) in enumerate(screws()):
             asm.add(major, name=f"screw{i}", color=cq.Color(0.6, 0.6, 0.65))
         asm.save(os.path.join(OUT, "assembly.step"))
+    if "--check" in sys.argv or "--printcheck" in sys.argv:
+        import printcheck               # FDM check on the STL files just written
+        print()
+        print("[8] FDM printability (mech/printcheck.py)")
+        if printcheck.main():
+            sys.exit(1)
 
 
 if __name__ == "__main__":

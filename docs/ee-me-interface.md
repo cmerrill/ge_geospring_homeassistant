@@ -115,7 +115,7 @@ Test pads TP1–TP4 are bare copper pads on the bottom, under the module
 
 ## 10. ME requests (ME owns this section)
 
-Status: agreed with EE on P2 (2026-12-06). `mech/enclosure.py` uses the P2 numbers.
+Status: agreed with EE on P2; checked against P4 (2026-12-06). `mech/enclosure.py` uses the P4 board STEP.
 
 ### 10.1 Holes (rev 2: M3, per user preference)
 
@@ -136,8 +136,9 @@ For all holes:
 
 - No notches and no edge keep-out strips needed.
 - Connector faces flush with the front edge (y = 34).
-- Tallest part ≤ 9.55 mm above the PCB top (J1). The roof is 0.75 mm above it.
-- Bottom: only J1 leads/pegs (≤ 3.5 mm). The base standoff height is 4.0 mm, with a floor pocket under J1.
+- Tallest part ≤ 12.7 mm above the PCB top (J1). The roof is 0.75 mm above it.
+- Bottom: only J1 leads, pegs and tabs, ≤ 1.85 mm below the PCB. The base standoff is 3.5 mm.
+  No floor pocket. Tell ME if anything goes lower than 3.0 mm.
 
 ### 10.3 Switches, LEDs, antenna (for P2)
 

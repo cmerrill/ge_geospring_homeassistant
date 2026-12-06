@@ -4,13 +4,15 @@
 
 Builds the parts with enclosure.py, loads build/board.step and writes
 docs/review/mech/*.png: closed views, exploded view with screws, base with
-board, lid inside, base bottom, and two section views (H3 closure screw +
-hinge, H1 board screw).
+board, lid inside, base bottom, section views (H3 closure screw + hinge,
+H1 board screw), lead-in close-ups, cables plugged in, and the print
+orientation with the overhangs found by mech/printcheck.py.
 """
 import os
 import tempfile
 
 import cadquery as cq
+import numpy as np
 import vtk
 
 import enclosure as enc
@@ -35,7 +37,7 @@ def stl(shape, name):
     return path
 
 
-def actor(path, color, opacity=1.0, move=(0, 0, 0), flip=False):
+def actor(path, color, opacity=1.0, move=(0, 0, 0), flip=False, printed=False):
     r = vtk.vtkSTLReader()
     r.SetFileName(path)
     t = vtk.vtkTransform()
@@ -43,6 +45,9 @@ def actor(path, color, opacity=1.0, move=(0, 0, 0), flip=False):
     if flip:  # show the lid upside down (print orientation)
         t.Translate(0, 0, enc.Z_TOP)
         t.RotateY(180)
+    if printed:  # print orientation used by printcheck.py: 180 deg about X
+        t.Translate(0, 0, enc.Z_TOP)
+        t.RotateX(180)
     tf = vtk.vtkTransformPolyDataFilter()
     tf.SetTransform(t)
     tf.SetInputConnection(r.GetOutputPort())
@@ -114,12 +119,31 @@ def section(shape, x, t=0.2):
 
 
 def section_view(base, lid, board, scr, x, name, notes, focal_yz, half):
-    acts = [actor(stl(section(base, x), name + "_b"), BASE_S),
-            actor(stl(section(lid, x), name + "_l"), LID_S),
-            actor(stl(section(board, x), name + "_pcb"), GREEN),
-            actor(stl(section(scr, x), name + "_s"), METAL)]
+    acts = []
+    for shape, tag, col in ((base, "_b", BASE_S), (lid, "_l", LID_S),
+                            (board, "_pcb", GREEN), (scr, "_s", METAL)):
+        sec = section(shape, x)
+        if sec.Volume() > 1e-6:         # skip empty sections (no screw here)
+            acts.append(actor(stl(sec, name + tag), col))
     fy, fz = focal_yz
     shot(acts, name, (x + 300, fy, fz), focal=(x, fy, fz), parallel=half, notes=notes)
+
+
+def points_actor(pts, color, move=(0, 0, 0), size=3):
+    vp = vtk.vtkPoints()
+    for p in pts:
+        vp.InsertNextPoint(p[0] + move[0], p[1] + move[1], p[2] + move[2])
+    pd = vtk.vtkPolyData()
+    pd.SetPoints(vp)
+    g = vtk.vtkVertexGlyphFilter()
+    g.SetInputData(pd)
+    m = vtk.vtkPolyDataMapper()
+    m.SetInputConnection(g.GetOutputPort())
+    a = vtk.vtkActor()
+    a.SetMapper(m)
+    a.GetProperty().SetColor(*color)
+    a.GetProperty().SetPointSize(size)
+    return a
 
 
 def main():
@@ -155,7 +179,54 @@ def main():
     shot([actor(f_lid, LID, flip=True)], "lid_inside.png", (60, -120, 160),
          notes=["Lid inside (print orientation): H3 post, guides, antenna ribs, skirt"])
     shot([actor(f_base, SHELL), actor(f_scr, METAL)], "base_bottom.png", (40, -90, -160),
-         notes=["Base bottom: Command strip recess, H3 head recessed"])
+         notes=["Base bottom: V-grooves mark the Command strip edges; H3 head recessed"])
+
+    # cables plugged in: RJ45 plug + standard boot, USB-C overmold, fully mated
+    plg = cq.Compound.makeCompound([s.val() for n, s in enc.plugs() if "snagless" not in n])
+    f_plg = stl(plg, "plugs")
+    shot([actor(f_base, SHELL), actor(f_lid, LID), actor(f_plg, (0.25, 0.25, 0.3))],
+         "cables_plugged.png", (-110, -170, 80), focal=(0, enc.Y_OUT_F - 10, 12),
+         zoom=1.0, notes=["Cables plugged in fully: RJ45 plug + boot, USB-C overmold",
+                          "0 overlap; RJ45 latch tail outside the wall (thumb access)"])
+    shot([actor(stl(section(base, enc.bx(enc.RJ[0])), "rj_b"), BASE_S),
+          actor(stl(section(lid, enc.bx(enc.RJ[0])), "rj_l"), LID_S),
+          actor(stl(section(board, enc.bx(enc.RJ[0])), "rj_pcb"), GREEN),
+          actor(stl(section(plg, enc.bx(enc.RJ[0])), "rj_p"), METAL)],
+         "section_rj45_plug.png", (enc.bx(enc.RJ[0]) + 300, enc.Y_OUT_F, 12),
+         focal=(enc.bx(enc.RJ[0]), enc.Y_OUT_F - 2, 12), parallel=14,
+         notes=["Section through J1 with the RJ45 plug (dark) fully seated",
+                "Opening chamfered 0.6 x 45 deg outside; plug and boot clear the wall"])
+
+    # lead-in close-ups
+    xs = enc.bx(enc.SW[0][0])
+    ys = enc.by(enc.SW[0][1])
+    section_view(base, lid, board, scr, xs, "section_leadin_pinhole.png",
+                 ["Lead-in: RESET pinhole. Roof entry cone 3.2 -> 2.2 mm,",
+                  "tube end tapered 4.4 -> 4.2 mm, flare 2.6 mm at the tube tip"],
+                 (ys, (enc.Z_TOP + enc.Z_PCB_TOP) / 2 + 1), 9)
+    xh, yh = enc.bx(enc.CLOSE_HOLE[0]), enc.by(enc.CLOSE_HOLE[1])
+    section_view(base, lid, board, scr, xh, "section_leadin_h3.png",
+                 ["Lead-ins at H3: 0.3 mm chamfer at the counterbore mouth (bed side),",
+                  "cone where the screw leaves the column, 0.5 x 45 deg on the lid pilot"],
+                 (yh, enc.Z_SPLIT + 1), 9)
+    x1, y1 = enc.bx(enc.BOARD_HOLES[0][0]), enc.by(enc.BOARD_HOLES[0][1])
+    section_view(base, lid, board, scr, x1, "section_leadin_h1.png",
+                 ["Lead-in at H1: 0.5 x 45 deg countersink on the boss pilot"],
+                 (y1, enc.Z_PCB_BOT), 6)
+
+    # print orientation and the overhang regions from printcheck.py
+    npz = os.path.join(enc.OUT, "overhangs.npz")
+    if os.path.exists(npz):
+        oh = np.load(npz)
+        dx = 2 * enc.X_OUT + 10
+        shot([actor(f_base, SHELL, opacity=0.35), actor(f_lid, LID, opacity=0.35,
+                                                        printed=True, move=(dx, 0, 0)),
+              points_actor(oh["base"], (0.85, 0.1, 0.1)),
+              points_actor(oh["lid"], (0.85, 0.1, 0.1), move=(dx, 0, 0))],
+             "print_overhangs.png", (dx / 2 - 60, -170, 150), focal=(dx / 2, 0, 5),
+             zoom=1.1, notes=["Print orientation: base floor down (left), lid roof down (right)",
+                              "Red: layers that overhang the layer below (printcheck.py)",
+                              "All are accepted: H3 bridge steps, hinge groove, lid lip; no supports"])
 
     # sections, seen from +X: front at left, antenna bay at right
     x3 = enc.bx(enc.CLOSE_HOLE[0])
