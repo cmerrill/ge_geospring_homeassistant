@@ -204,7 +204,52 @@ body bottom of the suspect models was found by slicing the STEP in z.
 All offsets are in the project footprint copies in
 `hw/kicad/libraries/footprints/JLC-MCP.pretty/`.
 
-## 7. Changes made during layout
+## 7. Silkscreen and review views
+
+**Reference labels.** `tools/silk_refs.py` runs after routing (step 5 of
+`tools/route_pcb.sh`). It puts each top part's reference on F.SilkS. The
+F.Fab reference stays. Rules:
+
+- Text is 0.7 mm high with a 0.12 mm stroke. Where that does not fit, it
+  falls back to 0.6 / 0.12 mm, then 0.5 / 0.1 mm. JLC guarantees legibility
+  only from 0.8 mm / 0.15 mm. Treat 0.5–0.6 mm labels as small but readable.
+- Each label sits within 2 mm of its own part body. Its centre is nearer
+  its own body than any other body.
+- Labels keep 0.15 mm from pads (1.0 mm from connector pads, where the 3D
+  pin tails overhang), 0.1 mm from other silk, 0.3 mm from other labels,
+  and 0.4 mm from the board edge. They never sit on a part body.
+- Labels may cross vias. All vias are tented on both sides (docs/fab.md).
+- LEDs, buttons and connectors are labelled first. Then the most
+  constrained part goes first. Horizontal text is preferred.
+- No part moved, no copper changed and no footprint silk changed for labels.
+- DNP GEA2 parts keep their labels.
+
+Result: 68 of 75 top parts have a silk label. 52 are 0.7 mm.
+7 are 0.6 mm: C16 C25 C27 D5 R12 R17 U7.
+9 are 0.5 mm: C3 C15 C17 C18 C22 D2 R6 R11 R16.
+
+Omitted (no free spot next to the part; their F.Fab labels remain):
+
+| Ref | Why |
+|---|---|
+| D4 (red LED) | Boxed in by D5, R15, U4 and the board edge. The gap to U4's silk is 0.45 mm. |
+| R15, R7, R10 | 0402 parts packed between other parts; every free spot is nearer a neighbour. |
+| C8, C20 | Same. |
+| R22 | GEA2 (DNP), between R23/R24 and C26. |
+
+D4 could get a label if the frame line below it were trimmed. That makes the
+footprint differ from the library and DRC warns. So the frame stays.
+
+**Review views.** `bash tools/render_pcb.sh` regenerates every file in
+`docs/review/pcb/`. All views are seen from the top. None is mirrored:
+
+- `top.svg`, `bottom.svg`, `in1_gnd.svg`, `in2_power.svg`: layer views
+  from the top. Bottom silk text reads backwards (X-ray view). That is
+  correct.
+- `3d_bottom.png`: KiCad renders the underside, then the script flips it
+  left-right. Each part is at the same x, y as in `3d_top.png`.
+
+## 8. Changes made during layout
 
 - **2 → 4 layers** (user request). Requirement P-6 updated.
 - **Board 56 × 44 → 44 × 34 mm.** Blocks are dense clusters.
@@ -213,9 +258,10 @@ All offsets are in the project footprint copies in
 - **ESP32 NC pins, USB-C silk, antenna connector:** as in the 2-layer draft (no change).
 - **3D models (P4).** Model offsets fixed (section 6). J1 moved 0.37 mm toward the front edge so its mouth stays flush.
 - **USB (P4).** USB pair re-done as a ~90 Ω coupled pair with two symmetric via pairs (section 5.1).
+- **Silk labels and tenting (P5).** Reference labels on F.SilkS (section 7). Every via is tented front and back; `tools/fab.py` checks it.
 - **Schematic connectivity:** unchanged (`tools/check_netlist.py` against the Phase 5 baseline).
 
-## 8. Open points for review
+## 9. Open points for review
 
 - J1 pin/peg alignment of the model was checked by slicing, not against the
   datasheet drawing (no PDF tool here). Pins and pegs agree with the pads after the fix.

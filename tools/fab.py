@@ -10,11 +10,14 @@ Writes fab/rev-A/:
   check.txt                       Results of the checks below
 Checks: BOM refs == CPL refs; every BOM line has an LCSC id; no DNP, test
 pad or THT part in BOM/CPL; DRC clean with schematic parity; JLC tooling
-holes present (count and diameter); 4 copper layers in the Gerber set.
+holes present (count and diameter); 4 copper layers in the Gerber set;
+every via tented front and back (board setting, per-via state, and no
+F.Mask/B.Mask Gerber flash at any via).
 """
 import csv
 import glob
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -55,12 +58,74 @@ def gerbers(log):
          "--excellon-separate-th", "--generate-map", "--map-format", "gerberx2",
          "-o", tmp + os.sep, PCB])
     files = sorted(os.listdir(tmp))
+    bad = mask_flashes(tmp, files, log)
     zpath = os.path.join(OUT, "geospring_adapter_gerbers.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         for f in files:
             z.write(os.path.join(tmp, f), f)
     shutil.rmtree(tmp)
     log.append(f"gerber zip: {len(files)} files: {', '.join(files)}")
+    return bad
+
+
+def via_xy():
+    import pcbnew  # KiCad python only
+    b = pcbnew.LoadBoard(PCB)
+    return b, [t for t in b.GetTracks() if t.GetClass() == "PCB_VIA"]
+
+
+def gerber_flashes(path):
+    """Return the (x, y) mm of every D03 flash in a Gerber file."""
+    txt = open(path, encoding="ascii", errors="replace").read()
+    fs = re.search(r"%FSLAX(\d)(\d)Y(\d)(\d)\*%", txt)
+    scale = 10 ** int(fs.group(2))
+    inch = "%MOIN*%" in txt
+    x = y = 0
+    out = []
+    for m in re.finditer(r"(?:X(-?\d+))?(?:Y(-?\d+))?D0?([123])\*", txt):
+        if m.group(1):
+            x = int(m.group(1)) / scale * (25.4 if inch else 1)
+        if m.group(2):
+            y = int(m.group(2)) / scale * (25.4 if inch else 1)
+        if m.group(3) == "3":
+            out.append((x, y))
+    return out
+
+
+def mask_flashes(tmp, files, log):
+    """No F.Mask / B.Mask flash may sit on a via centre (vias must be tented)."""
+    import pcbnew
+    b, vias = via_xy()
+    pts = [(pcbnew.ToMM(v.GetPosition().x), -pcbnew.ToMM(v.GetPosition().y)) for v in vias]
+    bad = []
+    for side in ("F_Mask", "B_Mask"):
+        f = [n for n in files if side in n]
+        if len(f) != 1:
+            bad.append(f"{side} Gerber not found")
+            continue
+        fl = gerber_flashes(os.path.join(tmp, f[0]))
+        hits = [p for p in pts if any(abs(p[0] - q[0]) < 0.02 and abs(p[1] - q[1]) < 0.02 for q in fl)]
+        log.append(f"{side} Gerber: {len(fl)} flashes, {len(hits)} at via centres")
+        if hits:
+            bad.append(f"{side}: openings at vias {hits[:5]}")
+    return bad
+
+
+def tenting(log):
+    """Every via tented front and back: board default and per-via state."""
+    import pcbnew
+    b, vias = via_xy()
+    ds = b.GetDesignSettings()
+    bad = []
+    if not (ds.m_TentViasFront and ds.m_TentViasBack):
+        bad.append("board setup does not tent vias front and back")
+    for v in vias:
+        if not (v.IsTented(pcbnew.F_Mask) and v.IsTented(pcbnew.B_Mask))                 or v.IsOnLayer(pcbnew.F_Mask) or v.IsOnLayer(pcbnew.B_Mask):
+            bad.append(f"via at ({pcbnew.ToMM(v.GetPosition().x) - 100:.2f}, "
+                       f"{pcbnew.ToMM(v.GetPosition().y) - 100:.2f}) not tented")
+    log.append(f"Via tenting: {len(vias)} vias, board default front+back tented"
+               + (" -- OK" if not bad else f" -- {len(bad)} problems"))
+    return bad
 
 
 def cpl(log):
@@ -155,8 +220,9 @@ def main():
     drc = run(["pcb", "drc", "--schematic-parity", "--severity-all", "--exit-code-violations",
                "-o", os.path.join(tempfile.gettempdir(), "geospring_drc.rpt"), PCB])
     log.append("DRC: " + " / ".join(x.strip() for x in drc.splitlines() if x.startswith("Found")))
-    gerbers(log)
-    bad = tooling(log)
+    bad = gerbers(log)
+    bad += tenting(log)
+    bad += tooling(log)
     c = cpl(log)
     b = bom(log)
     if b != c:
@@ -165,7 +231,7 @@ def main():
         p = BY_REF[ref]
         if ref.startswith(("TP", "H")) or p.dnp:
             bad.append(f"{ref} should not be in the BOM")
-    log.append("BOM vs CPL / tooling: " + ("OK" if not bad else "; ".join(bad)))
+    log.append("BOM vs CPL / tooling / tenting: " + ("OK" if not bad else "; ".join(bad)))
     open(os.path.join(OUT, "check.txt"), "w", encoding="utf-8").write("\n".join(log) + "\n")
     print("\n".join(log))
     sys.exit(1 if bad else 0)

@@ -11,8 +11,9 @@
 #    their In1/In2 zone. Vias stay 0.1 mm off same-net pads (no via-in-pad).
 # 4. stitch_gnd.py adds GND stitching vias and refills the zones; the result
 #    replaces hw/kicad/geospring_adapter.kicad_pcb.
-# 5. KiCad DRC with schematic parity.
-# The router result varies from run to run on this dense board. Steps 2-5
+# 5. silk_refs.py puts a reference label on F.SilkS next to each top part.
+# 6. KiCad DRC with schematic parity.
+# The router result varies from run to run on this dense board. Steps 2-6
 # repeat until DRC reports 0 violations, 0 unconnected and 0 parity issues.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd -W 2>/dev/null || pwd)
@@ -41,6 +42,7 @@ for try in $(seq 1 "${TRIES:-8}"); do
     grep -E "Single-ended:|Multi-point:" "$WORK/route.log" | tail -2
     cp "$WORK/final.kicad_pcb" "$BOARD"
     "$KPY" -I "$ROOT/tools/stitch_gnd.py" "$BOARD"
+    "$KPY" -I "$ROOT/tools/silk_refs.py" "$BOARD"
     "$KCLI" pcb drc --schematic-parity --severity-all \
         -o "$ROOT/hw/kicad/drc.rpt" "$BOARD" > "$WORK/drc.log"
     grep Found "$WORK/drc.log"
