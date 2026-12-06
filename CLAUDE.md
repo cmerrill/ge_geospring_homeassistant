@@ -51,7 +51,7 @@ mech/.venv/Scripts/python.exe mech/enclosure.py --printcheck
 
 - `--check` loads `build/board.step`. Re-export it after each layout change with `kicad-cli pcb export step --subst-models`.
 - The hinge faces must print with no support. `mech/printcheck.py` forbids overhangs there and exits 1 on a violation.
-- The 2.4 GHz antenna (Kyocera 9000352F0) mounts on the lid roof. Keep metal away from it.
+- The 2.4 GHz antenna (Molex 146153, with a soldered-on AMMC pigtail) mounts on the inside of the lid back wall, ≥ 10 mm behind the board. Keep metal away from it. `--check` also checks its cable route and bend radius.
 
 ## Docs
 
