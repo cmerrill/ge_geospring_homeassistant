@@ -12,14 +12,18 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[R]` needs user revie
 
 | Topic | Decision | Notes |
 |---|---|---|
-| MCU / radio | ESP32-C6 module with on-module PCB antenna | WiFi now, Zigbee/Thread later on same hardware |
+| MCU / radio | ESP32-C6-MINI-1U (U.FL connector) | WiFi now, Zigbee/Thread later on same hardware. Economic PCBA eligible |
 | Firmware (v1) | ESPHome + [esphome-gea](https://github.com/mguaylam/esphome-gea) over WiFi | Zigbee firmware is a later phase |
 | Appliance link | RJ45 jack on PCB + short straight patch cable | No strain on the heater's jack |
 | Power | USB-C **and** appliance power (RJ45 pins 1/3, 4.3–15 V) | USB-C also gives programming and logs (C6 native USB) |
 | Bus support | GEA3 (full duplex, 230400 baud) **and** GEA2 (single wire, 19200 baud) | GEA2 adds a few small parts |
-| Antenna | Internal (module PCB antenna), no external antenna | Keep-out zone and enclosure material matter |
-| Fab | JLCPCB **Standard PCBA**, top-side only, prefer Basic parts | Needed for ESP32-C6-MINI-1 (PCB antenna). ~$40–45 more per order than Economic |
-| ECAD | KiCad 10 (user installing) | Create project files in KiCad 10; re-run phase 1 smoke tests on it |
+| Antenna | Separate 2.4 GHz antenna inside the enclosure, on the ME BOM, via U.FL | Adhesive FPC antenna or pigtail to small antenna board; decide in phase 3/8 |
+| Fab | JLCPCB **Economic PCBA**, top-side only, prefer Basic parts | Every PCB part must be Economic-eligible |
+| ECAD | KiCad 10.0 at `C:\Program Files\KiCad\10.0` | Not on PATH; scripts call it by full path |
+| Mounting | 3M Command strip (adhesive pad) | Flat enclosure back |
+| Quantity | JLC minimums: 5 PCBs, 2 assembled | ME BOM for 2 units |
+| Routing | KiCadRoutingTools + manual tweaks allowed | Final check is KiCad DRC |
+| Size | Goal, not a limit | Re-evaluate in phases 6 and 8 |
 | VCS | git, commit at the end of each phase | |
 
 ## 2. Open questions (answer before or during the phase listed)
@@ -28,17 +32,16 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[R]` needs user revie
    GeoSpring, 40 gal). Same family as the PH65S10BPY in esphome-gea, so the
    heater uses GEA3 at address 0xC0. Confirm tank size ERD 0x4041 reads 40.
    GEA2 stays on the board for other GE appliances.
-2. **Jack location and clearance** (phase 8). Where is the RJ45 jack on the
-   heater? Where will the box mount (on the heater, on a wall, cable-tied)?
-3. **USB-C use** (phase 4). Power only from a USB charger, or also data to a
-   PC for flashing? Plan: support both (C6 native USB D+/D-).
-4. **User interface** (phase 4). Proposed: 1 status LED, 1 bus-activity LED,
-   BOOT button, RESET button (both reachable through enclosure pinholes).
-5. **Quantity and budget** (phase 10). JLC minimum is 5 PCBs; assemble 2 or 5?
-6. **Power priority** (phase 4). When both sources are present, USB wins.
-   Confirm this is acceptable.
-7. **Board layers** (phase 7). Proposed: 2-layer, 1.6 mm, for cost and speed.
-   4-layer is cheap at JLC if routing or RF needs it.
+2. ~~Jack location / mounting~~ **Answered:** adhesive pad (Command strip).
+3. ~~USB-C use~~ **Default accepted:** power and data (flashing, logs).
+4. ~~User interface~~ **Default accepted:** status LED, bus LED, BOOT and
+   RESET pinholes.
+5. ~~Quantity~~ **Answered:** JLC minimums.
+6. ~~Power priority~~ **Default accepted:** USB wins.
+7. **Board layers** (phase 6). Proposed: 2-layer, 1.6 mm. 4-layer if routing
+   needs it.
+8. **Antenna type** (phase 3/8). Adhesive FPC antenna with U.FL cable, or a
+   U.FL pigtail to a small antenna board. Decide on size, cost and RF.
 
 ## 3. Reference design findings (FirstBuild Home Assistant Adapter v1.0)
 
@@ -104,7 +107,8 @@ Reinstall everything with `tools/setup.ps1`.
 
 | Tool | Version | Smoke test (2026-12-05) |
 |---|---|---|
-| KiCad + `kicad-cli` + `pcbnew` Python | 9.0.7 | Pass: ERC on demo, DRC, Gerber, drill, CPL, STEP export |
+| KiCad + `kicad-cli` + `pcbnew` Python | 9.0.7 (removed) | Pass: ERC on demo, DRC, Gerber, drill, CPL, STEP export |
+| KiCad 10 (`C:\Program Files\KiCad\10.0\bin`) | 10.0.8 | Pass: pcbnew Python board build, router round-trip keeps v20260206 format, DRC 0/0, Gerber, drill, STEP. ERC not yet run (no demo schematics shipped); first ERC in phase 5 |
 | Python, uv, Node, git | 3.12 / — / 26.7 / 2.43 | Pass |
 | jlc-cli (`npx @jlcpcb/cli`) | 0.5.0 | Pass: `search --json` gives LCSC id, stock, Basic/Extended, PCBA type |
 | KiCadRoutingTools (`tools/ext/`, own `.venv`) | Rust router v0.24.3 (prebuilt) | Pass: routed a KiCad 9 test board; KiCad DRC 0 violations, 0 unconnected |
@@ -120,10 +124,11 @@ Phase 1 notes:
   Without them, the TUI starts and the command exits with code 255.
 - **Finding for phase 3:** ESP32-C6-MINI-1 variants with the PCB antenna
   show `pcba_type: standard-only` at JLC. Only the -1U (U.FL connector, no
-  PCB antenna) shows Economic. We must choose: Standard PCBA (more cost),
-  a different module with an on-board antenna, or chip-down ESP32-C6.
+  PCB antenna) shows Economic. **Resolved:** use the -1U with a separate
+  antenna inside the enclosure, and stay on Economic PCBA.
+- KiCad 10 replaced KiCad 9. Re-test results are in the KiCad 10 row below.
 
-### Phase 2 — Requirements `[R]` — draft in `docs/requirements.md`, awaiting review
+### Phase 2 — Requirements `[x]` — accepted in `docs/requirements.md`
 
 - Write `docs/requirements.md` from section 1 and the answers to section 2.
 - Include: functional, electrical (rails, current budget, ESD), mechanical
@@ -136,7 +141,10 @@ Phase 1 notes:
 - Confirm the GeoSpring bus (model number) and GEA3 electrical levels.
 - Select parts with jlc-cli. Prefer JLC Basic parts. Check stock (> 500) and
   footprint availability. Candidates:
-  - ESP32-C6-MINI-1 (or -1U variant check) — module with PCB antenna.
+  - ESP32-C6-MINI-1U (-N4 or -H4), U.FL connector. Must be Economic-eligible.
+  - Antenna (ME BOM): 2.4 GHz FPC adhesive antenna with ≤ 100 mm U.FL cable
+    (e.g. Molex 146153 / 2042811 class), or a pigtail to a small antenna
+    board. Compare size, gain, price, availability. Download datasheets.
   - USB-C receptacle (16-pin, SMT, power + USB2), 5.1 k CC resistors.
   - RJ45 jack: SMT or THT? Economic PCBA is SMT-focused. Check JLC options for
     THT/hand-solder; otherwise use a low-profile SMT jack.
@@ -171,8 +179,8 @@ Phase 1 notes:
 - Board outline and size, from the enclosure concept.
 - Connector placement: USB-C and RJ45 on board edges, cable exits on one or
   two sides.
-- ESP32-C6 module at a board edge, antenna overhanging or with full keep-out
-  (no copper on any layer per Espressif guidelines).
+- ESP32-C6-MINI-1U placed so the U.FL connector is reachable for mating and
+  the cable can run to the antenna position without sharp bends.
 - Critical placement: decoupling next to module and regulators, buck loop
   small, protection parts next to the RJ45.
 - Stackup: 2-layer 1.6 mm (or 4-layer if needed), solid GND on bottom.
@@ -194,9 +202,12 @@ Phase 1 notes:
 - CadQuery script in `mech/`, parameters from the board STEP.
 - Two-part snap or screw shell, 3D-printable without supports where possible.
 - Openings: USB-C, RJ45, LED light pipes or windows, BOOT/RESET pinholes.
-- No metal near the antenna; plastic wall ≥ 1 mm from it.
-- Mounting: per answer to question 2 (screw tabs, zip-tie slots, or
-  adhesive pad).
+- Antenna pocket or flat wall area, ≥ 10 mm from the PCB ground where
+  possible, away from cables. U.FL cable route with no pinch points.
+- No metal near the antenna.
+- Mounting: flat back face sized for a Command strip, pull tab reachable.
+  Cables exit parallel to the mounting face.
+- Write `docs/me-bom.md` (antenna, adhesive strip, cables, light pipes).
 - Check fit against the board STEP (interference check in CadQuery).
 - Loop back to phase 6/7 if the board shape should change.
 
@@ -228,7 +239,8 @@ Phase 1 notes:
 | Wrong bus for this heater model | Support GEA2 + GEA3; confirm model in phase 3 |
 | Appliance power too weak for WiFi peaks | USB-C as primary; bulk capacitance; measure at bring-up |
 | Part out of stock at order time | Check stock in phase 9; keep alternates in `docs/parts.md` |
-| Antenna detuned by enclosure or ground | Follow module keep-out; plastic only near antenna |
+| Antenna detuned by enclosure, ground or cables | Follow antenna vendor clearances; plastic only near antenna; check RSSI at bring-up |
+| U.FL connector unmated in shipping or by pull | Retain cable in the enclosure; U.FL rated for few mating cycles, mate once |
 | CPL rotation errors at JLC | Check every part in the JLC 3D preview |
 | Reverse-engineered ERDs incomplete | Firmware can log raw ERDs for discovery |
 
@@ -239,3 +251,7 @@ Phase 1 notes:
   PH40S10BPY (GEA3).
 - 2026-12-05 — Phase 1 done. Chose JLC Standard PCBA for the PCB-antenna
   module. Switching ECAD to KiCad 10. Phase 2 requirements drafted.
+- 2026-12-05 — Phase 2 review: back to **Economic PCBA**, ESP32-C6-MINI-1U
+  with a separate antenna in the enclosure (ME BOM). Adhesive-strip mount.
+  JLC minimum quantities. Size is a goal, not a limit. Manual routing
+  tweaks allowed. Phase 2 accepted.
