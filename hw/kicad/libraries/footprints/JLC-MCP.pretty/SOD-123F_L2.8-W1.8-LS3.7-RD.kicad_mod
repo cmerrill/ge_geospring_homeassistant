@@ -308,7 +308,7 @@
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/libraries/3dmodels/JLC-MCP.3dshapes/SMF15A_C123802.step"
 		(offset
-			(xyz 0 0.007 0)
+			(xyz 0 0.007 0.21)
 		)
 		(scale
 			(xyz 1 1 1)

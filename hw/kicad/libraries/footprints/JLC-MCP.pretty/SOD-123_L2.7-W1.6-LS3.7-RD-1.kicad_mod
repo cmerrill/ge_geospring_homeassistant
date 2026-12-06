@@ -362,7 +362,7 @@
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/libraries/3dmodels/JLC-MCP.3dshapes/B5819W_C8598.step"
 		(offset
-			(xyz 0 0 0)
+			(xyz 0 0 0.6)
 		)
 		(scale
 			(xyz 1 1 1)

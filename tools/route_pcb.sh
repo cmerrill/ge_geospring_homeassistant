@@ -4,8 +4,9 @@
 #   TRIES=1 bash tools/route_pcb.sh    (one attempt)
 # 1. gen_pcb.py places parts, writes nets, outline, holes, keep-outs, the
 #    plane zones (In1 GND; In2 +3V3/VSYS/VBUS/VIN_APP/5V_BUS; GND on F/B)
-#    and a few locked pre-routes (PREROUTE) at the dense U1 and GEA2 pads.
-# 2. KiCadRoutingTools route_diff.py: USB D+/D- pair on F.Cu/B.Cu.
+#    and locked pre-routes: the USB D+/D- pair (usb_pair, ~90 ohm, hand
+#    geometry) and a few links at the dense U1 and GEA2 pads (PREROUTE).
+# 2. (No route_diff.py step: the USB pair is pre-routed and excluded.)
 # 3. route.py: every other net on F.Cu/B.Cu. Plane nets get tap vias into
 #    their In1/In2 zone. Vias stay 0.1 mm off same-net pads (no via-in-pad).
 # 4. stitch_gnd.py adds GND stitching vias and refills the zones; the result
@@ -30,15 +31,11 @@ for try in $(seq 1 "${TRIES:-8}"); do
     (
         cd "$KRT"
         export MSYS2_ARG_CONV_EXCL='*'
-        .venv/Scripts/python.exe -X utf8 py_router/route_diff.py \
-            "$WORK/geospring_adapter.kicad_pcb" "$WORK/diff.kicad_pcb" \
-            --nets 'USB_D[P/]' 'USB_D[N/]' --track-width 0.2 --diff-pair-gap 0.25 \
-            "${COMMON[@]}" --layer-costs 1.0 2.0 > "$WORK/diff.log" 2>&1
-        .venv/Scripts/python.exe -X utf8 py_router/route.py "$WORK/diff.kicad_pcb" "$WORK/final.kicad_pcb" \
-            --nets '*' '!unconnected*' --no-bga-zones --track-width 0.2 "${COMMON[@]}" \
+        .venv/Scripts/python.exe -X utf8 py_router/route.py "$WORK/geospring_adapter.kicad_pcb" "$WORK/final.kicad_pcb" \
+            --nets '*' '!unconnected*' '!USB_D[PN]' --no-bga-zones --track-width 0.2 "${COMMON[@]}" \
             --power-nets 'GN[D/]' '+3V[3/]' '*VIN_APP' 'VBU[S/]' '*VSYS' '5V_BU[S/]' '*/SW' '*RJ_P1' '*RJ_P3' \
             --power-nets-widths 0.4 0.4 0.5 0.5 0.5 0.4 0.5 0.5 0.5 \
-            --rip-existing-nets 'USB_D[N/]' 'USB_D[P/]' --layer-costs 1.0 1.3 \
+            --layer-costs 1.0 1.3 \
             > "$WORK/route.log" 2>&1
     )
     grep -E "Single-ended:|Multi-point:" "$WORK/route.log" | tail -2

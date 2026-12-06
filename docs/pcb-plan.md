@@ -20,7 +20,7 @@ The PCB–enclosure contract is `docs/ee-me-interface.md`.
 |---|---|---|
 | F.Cu | 35 µm | Signals, short power stubs, GND pour |
 | prepreg 7628 | 0.2104 mm | |
-| In1.Cu | 15 µm | **Solid GND** (reference for all top signals and USB) |
+| In1.Cu | 15 µm | **Solid GND** (reference for all F.Cu signals) |
 | core | 1.065 mm | |
 | In2.Cu | 15 µm | **Power planes**, split into regions (below) |
 | prepreg 7628 | 0.2104 mm | |
@@ -32,9 +32,11 @@ In2 regions (`IN2_REGIONS` in `tools/gen_pcb.py`):
 |---|---|---|---|
 | Remainder of the board | +3V3 | Module, switches, left column, top band, buck output | U4, LEDs, U7/U8 A side, pull-ups, L1/C10 |
 | Below module, centre | VSYS | x 8.3–21.9, y 17–34 (stepped; not under L1/C10) | Mux output, buck input (U2, C6, C7), LDO input (U3), C5, C12 |
-| Above J2 | VBUS | x 0.3–11.6, y > 22.7 | J2, U5, C19, C20 |
+| Above J2 | VBUS | x 0.3–11.6, y > 22.7 (to y 22.2 at U5) | J2, U5, C19, C20 |
 | Between the diodes and J1 | VIN_APP | x 15.5–27, y > 20.2 (stepped) | D1–D3, C1, C2, dividers |
 | Right half, under J1 | 5V_BUS | x > 18.3 (stepped), y > 7.8 | LDO output, U6, U7/U8 B side, D6/D7, GEA2 |
+
+| USB strip | GND | ±0.9 mm around the B.Cu USB section, plus patches at both via pairs | Reference plane for the B.Cu USB pair |
 
 Each +3V3 zone is the board rectangle minus the other regions, so no
 +3V3 island sits inside another region. A pad reaches its plane through a
@@ -106,36 +108,118 @@ tap via next to the pad (no via-in-pad).
 | Via in pad | None | Router keeps vias 0.1 mm off same-net pads |
 | Edge clearance | 0.3 mm | Pads ≥ 0.5 mm from the edge, except J1/J2 (`gen_pcb.py` check) |
 | Part spacing | Courtyards do not overlap | Gives ≥ 0.4 mm body gaps: meets JLC's minimum-spacing table |
-| USB D+/D− | Pair, 0.2 / 0.25 mm | Full speed, no impedance control needed |
+| USB D+/D− | Net class `USB_90R`: 0.33 mm width, 0.20 mm gap | ~90 Ω differential, see 5.1. Custom rules in `geospring_adapter.kicad_dru`: coupled gap 0.18–0.22 mm on B.Cu, width 0.2–0.34 mm, uncoupled ≤ 13 mm |
 
 ## 5. Routing result
 
 | Item | Result |
 |---|---|
-| Nets | 40/40 single-ended routed, 219/219 multi-point pads connected, USB pair routed as a pair |
-| Tracks | F.Cu 344 mm, B.Cu 274 mm. In1/In2 carry no tracks (planes only) |
-| Vias | 151 (0.6/0.3 mm), of which 53 GND. 45 are GND stitching vias from `tools/stitch_gnd.py` |
-| Pre-routes | 5 locked tracks: U1 PWR_SRC/ILM/MUX_SS to R8/R7/C4; GEA2_BUS at R22–R24 |
+| Nets | Autorouter: 36/36 single-ended, 108/108 multi-point pads. The rest is pre-routed |
+| Tracks | F.Cu 349 mm, B.Cu 323 mm. In1/In2 carry no tracks (planes only) |
+| Vias | 147 (0.6/0.3 mm; one 0.5 mm VBUS via at U5), of which 52 GND. 41 are GND stitching vias from `tools/stitch_gnd.py` |
+| Pre-routes | 67 locked track segments (`gen_pcb.py`): the USB pair (5.1); U1 PWR_SRC/ILM/MUX_SS to R8/R7/C4; U1 PR1/OV2 to the divider row via B.Cu; U1 pin 5 GND via; divider middles R3–R4, R5–R6; GEA2_BUS at R22–R24 |
 | DRC | `kicad-cli pcb drc --schematic-parity --severity-all`: 0 violations, 0 unconnected, 0 parity issues |
 | Netlist | `tools/check_netlist.py` against the Phase 5 baseline: 0 differences (79 parts) |
 | Pad to edge | ≥ 0.52 mm (except J1/J2) |
 
 The router result can change from run to run on this dense board.
 `tools/route_pcb.sh` repeats routing until DRC is clean (up to 8 attempts).
+The weak spots (U1, GEA2 grid, USB) are pre-routed, so the result is stable.
 Each F/B GND pour fragment gets a stitching via. One 0.4 mm² island near
 J1 pin 8 (no pads) is too small for a via; KiCad does not flag it.
 
-## 6. Changes made during layout
+### 5.1 USB D+/D− pair
+
+Routed by hand geometry in `usb_pair()` (`tools/gen_pcb.py`), locked.
+Measure with `tools/usb_report.py`.
+
+**Impedance.** Target 90 Ω differential, edge-coupled microstrip over a GND
+plane. Stackup JLC04161H-7628: F.Cu→In1 prepreg 0.2104 mm, εr 4.4, 35 µm
+copper (B.Cu→In2 is the same). Width 0.33 mm, gap 0.20 mm gives 90.4 Ω
+(KiCadRoutingTools impedance solver, coupled-microstrip model). The simple
+IPC-2141 formula gives 84 Ω for the same geometry; it is known to read low
+at s/h < 1. JLC does not test impedance on this order, so ±10–15 % is
+expected. USB 2.0 Full Speed (12 Mbit/s) tolerates this easily.
+
+**Path.**
+
+| Section | Layer | Geometry |
+|---|---|---|
+| J2 rows → U5 pins 1/3 | F.Cu | 0.2 mm. No vias. D+ joins A6–B6 on the edge side of the pad row; D− joins A7–B7 on the inner side |
+| U5 pin 1→6, 3→4 | F.Cu | 0.25 mm flow-through under the ESD body |
+| U5 pins 6/4 → low via pair | F.Cu | 0.25 mm, mirror-symmetric fan |
+| Low via pair → high via pair | B.Cu | **Coupled**: 0.33 / 0.20 mm, 45° bends, over the In2 GND strip |
+| High via pair → U4 pins 17/18 | F.Cu | 0.25 mm, 1.1 mm long |
+
+**Via pairs (layer changes).** 2 per net, 4 signal vias in all, each pair
+side by side at the same point of the route:
+- Low pair at (5.6, 22.0) D− and (6.8, 22.0) D+, just above U5. GND return
+  vias at (4.6, 22.0) and (7.8, 22.0).
+- High pair at (10.4, 13.7) D− and (11.2, 13.7) D+, under U4 pins 17/18.
+  GND return vias at (9.55, 13.7) and (12.05, 13.7).
+
+The coupled section is on B.Cu because the F.Cu path to the module is
+blocked by the buck converter and the H2 keep-out. Its adjacent plane (In2)
+is GND under the whole B.Cu section (strip ±0.9 mm plus patches that tie it
+to the four return vias). In1 stays solid GND. No other signal runs on In2
+under the pair. U5 VBUS (pin 5) and GND (pin 2) use their own vias next to
+U5, so nothing crosses the pair on F.Cu.
+
+**Result.**
+
+| Leg | D+ | D− | Skew |
+|---|---|---|---|
+| U5 pin 4/6 → U4 pin 18/17 (coupled section) | 12.716 mm | 12.716 mm | 0.000 mm |
+| J2 B-row → U5 pin 3/1 | 1.985 mm | 2.102 mm | 0.117 mm |
+| J2 A-row → U5 pin 3/1 | 5.085 mm | 3.102 mm | 1.98 mm |
+
+Vias: 2 per net. Coupled gap 0.20 mm everywhere on B.Cu (DRC rule).
+The A-row skew comes from the USB-C row join (D+ loops round the A7 pad).
+1.98 mm is about 13 ps. Full Speed allows far more (bit time 83 ns).
+The plug uses only one row, so the other row's join is a ≤ 3 mm stub.
+
+## 6. 3D model audit
+
+`tools/audit_3d.py` (cadquery, `mech/.venv`) loads each STEP and reports
+the body z range and the model-to-pad offset in the footprint frame. The
+body bottom of the suspect models was found by slicing the STEP in z.
+
+| Ref | Model | Before | Fix (offset x y z) | After: body z | Datasheet height | Result |
+|---|---|---|---|---|---|---|
+| J1 | R-RJ45R08P-A004 | body −3.15…9.55, model 0.33 mm off the pads in y | 0.05 −0.75 6.35; part moved 0.37 mm to the edge | 0 … 12.70, pins to −3.45 (1.85 below PCB) | 12.7 | Fixed |
+| J2 | TYPE-C-31-M-12 | 0.85 … 4.10 (floated) | 0 −0.975 0 | 0 … 3.25, shell legs 0.85 into PCB | 3.26 | Fixed |
+| D1, D2 | B5819W (SOD-123) | −0.60 … 0.85 | 0 0 0.6 | 0 … 1.45 | 1.35 max | Fixed (model 0.1 tall) |
+| D3 | SMF15A (SOD-123F) | −0.21 … 1.10 | 0 0.007 0.21 | 0 … 1.31 | ≈1.1 | Fixed (model 0.2 tall) |
+| D6, D7, D8 | SOT-23 (DTA143XCA model) | xy offset −861 / 843 mm (off the board) | 0 0 0 | 0.1 … 1.10 | 1.1 | Fixed |
+| L1 | FTC252012S | −1.16 … 0.05 (inside PCB) | 0 0 1.16 | 0 … 1.21 | 1.2 | Fixed |
+| U2 | TPS62933 (SOT-583) | −0.14 … 0.45 | 0 0 0.14 | 0 … 0.59 | 0.6 | Fixed |
+| U5 | USBLC6-2SC6 | xy 0.84 / 0.97 mm off the pads | 0 0 0 | 0.1 … 1.60 | 1.45 | Fixed |
+| U4 | ESP32-C6-MINI-1U | 0 … 2.40 | — | 0 … 2.40 | 2.4 | OK (body 0.65 mm off the pad centre by design) |
+| SW1, SW2 | TS-1187A | 0 … 1.50 | — | 0 … 1.50 | 1.5 | OK |
+| U1 | TPS2121 (QFN) | 0 … 1.00 | — | 0 … 1.00 | 1.0 | OK |
+| U3 | HT7550 (SOT-89) | 0 … 1.51 | — | 0 … 1.51 | 1.5 | OK (tab makes the pad centre 0.3 mm off) |
+| U6–U10, Q1 | SOT-23-x | 0.1 … 1.1–1.6 | — | same | ≤ 1.45 | OK (0.1 mm standoff) |
+| D4, D5, R, C | KiCad library | 0 … ≤ 1.25 | — | same | — | OK |
+
+All offsets are in the project footprint copies in
+`hw/kicad/libraries/footprints/JLC-MCP.pretty/`.
+
+## 7. Changes made during layout
 
 - **2 → 4 layers** (user request). Requirement P-6 updated.
 - **Board 56 × 44 → 44 × 34 mm.** Blocks are dense clusters.
 - **Holes.** 3 × M2 → 3 × M3 Ø3.3 NPTH, at ME's positions. Tooling holes added (JLC Economic PCBA).
 - **Footprints.** New project library `geospring.pretty`: M3 hole (Ø7.5 courtyard = part keep-out) and JLC tooling hole. J1 silk at the front edge removed from the project copy (it ran past the board corner).
 - **ESP32 NC pins, USB-C silk, antenna connector:** as in the 2-layer draft (no change).
+- **3D models (P4).** Model offsets fixed (section 6). J1 moved 0.37 mm toward the front edge so its mouth stays flush.
+- **USB (P4).** USB pair re-done as a ~90 Ω coupled pair with two symmetric via pairs (section 5.1).
 - **Schematic connectivity:** unchanged (`tools/check_netlist.py` against the Phase 5 baseline).
 
-## 7. Open points for review
+## 8. Open points for review
 
+- J1 pin/peg alignment of the model was checked by slicing, not against the
+  datasheet drawing (no PDF tool here). Pins and pegs agree with the pads after the fix.
+- USB impedance is not controlled by JLC on this order (see 5.1).
 - The routing is automatic. It is clean but not hand-polished. Plane tap
   stubs are 0.2 mm; the planes carry the current.
 - TH2 sits between the bus parts and J1, not in a board corner (both front corners hold connectors).

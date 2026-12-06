@@ -47,7 +47,7 @@ CORNER = 1.5                   # outline corner radius
 PLACE = {
     # --- connectors, front edge (y = H); cables exit the same way ---
     "J2": (6.2, H - 3.6, 0),        # USB-C, receptacle face flush with the edge
-    "J1": (35.5, H - 9.01, 0),      # RJ45, mouth flush with the edge
+    "J1": (35.5, H - 8.64, 0),      # RJ45, mouth flush with the edge (model face at +8.64)
     # --- ESP32 module, top-left; W.FL on its top-left corner ---
     "U4": (11.2, 7.6, 0),
     # module 3V3 decoupling, LEDs: left column next to the module pins
@@ -122,7 +122,7 @@ POWER_NETS = {"VIN_APP": 0.5, "VBUS": 0.5, "VSYS": 0.5, "+3V3": 0.4,
 # gets an antipad; the router taps each pad to its own net's region.
 IN2_REGIONS = {
     # USB 5 V: J2, ESD U5, VBUS caps
-    "VBUS": [(0.3, 22.7), (11.6, 22.7), (11.6, 33.7), (0.3, 33.7)],
+    "VBUS": [(0.3, 22.7), (5.2, 22.7), (5.2, 22.2), (7.2, 22.2), (7.2, 22.7), (11.6, 22.7), (11.6, 33.7), (0.3, 33.7)],
     # mux output: buck input (U2, C6, C7), LDO input (U3, C12), C5.
     # Kept off the buck output (L1, C10) so those reach +3V3.
     "VSYS": [(8.3, 17.0), (11.3, 17.0), (11.3, 18.6), (18.3, 18.6), (18.3, 20.2),
@@ -296,6 +296,8 @@ def tooling_hole(board, i, x, y):
             circle_pts(x, y, TOOL_KO, 16), f"KO_TH{i}", pours=True)
 
 
+
+
 def write_project():
     """Net classes and DRC floor in the .kicad_pro (JLC 4-layer capability)."""
     pro = os.path.join(KDIR, "geospring_adapter.kicad_pro")
@@ -313,6 +315,10 @@ def write_project():
                         via_diameter=0.6, via_drill=0.3, priority=len(cls)))
         pats += [dict(netclass=name, pattern=f"*{n}" if n != "GND" else "GND")
                  for n, ww in POWER_NETS.items() if ww == w]
+    # USB D+/D-: ~90 ohm edge-coupled microstrip on F.Cu over In1 GND
+    cls.append(dict(cls[0], name="USB_90R", track_width=USB_W, diff_pair_width=USB_W,
+                    diff_pair_gap=USB_GAP, priority=len(cls)))
+    pats += [dict(netclass="USB_90R", pattern="USB_D[PN]")]
     d["net_settings"] = dict(classes=cls, meta=dict(version=4),
                              netclass_assignments=None, netclass_patterns=pats)
     d.setdefault("board", {})["design_settings"] = dict(
@@ -349,7 +355,27 @@ PREROUTE = [
     # GEA2 (DNP) bus node: the resistor grid is too dense for the router
     ("R22", "1", [], "R24", "1"),                               # GEA2_BUS
     ("R23", "1", [], "R24", "1"),                               # GEA2_BUS
+    # PR1 / OV2 divider middles (diagonal between the opposite pads)
+    ("R3", "2", [], "R4", "1"),                                 # PR1
+    ("R5", "2", [], "R6", "1"),                                 # OV2
 ]
+# Free-form locked copper: (net of REF.PAD, layer, [points]) and vias
+# (net of REF.PAD, x, y). U1 PR1 / OV2 leave the top pin row on F.Cu, drop
+# to B.Cu right above U1 and run to the divider row; U1 pin 5 (GND, between
+# them) gets its own via.
+PREROUTE_XY = [
+    (("U1", "6"), "F", [("pad",), (12.7, 18.95), (12.3, 18.55)]),            # PR1
+    (("U1", "6"), "B", [(12.3, 18.55), (12.3, 17.2), (15.9, 17.2), (15.9, 24.2),
+                        (18.8, 24.2), (18.8, 24.9)]),
+    (("R3", "2"), "F", [(18.8, 24.9), ("pad",)]),
+    (("U1", "4"), "F", [("pad",), (13.7, 19.0), (13.9, 18.8), (13.9, 18.55)]),  # OV2
+    (("U1", "4"), "B", [(13.9, 18.55), (15.4, 18.55), (15.4, 24.9), (16.4, 24.9)]),
+    (("R5", "2"), "F", [(16.4, 24.9), ("pad",)]),
+    (("U1", "5"), "F", [("pad",), (13.2, 18.3), (13.15, 17.95)]),            # GND
+]
+PREVIAS = [(("U1", "6"), 12.3, 18.55), (("R3", "2"), 18.8, 24.9),
+           (("U1", "4"), 13.9, 18.55), (("R5", "2"), 16.4, 24.9),
+           (("U1", "5"), 13.15, 17.95)]
 
 
 def preroute(board):
@@ -367,6 +393,154 @@ def preroute(board):
             t.SetNet(a.GetNet())
             t.SetLocked(True)
             board.Add(t)
+    for (ref, num), layer, pts in PREROUTE_XY:
+        p = board.FindFootprintByReference(ref).FindPadByNumber(num)
+        path = [p.GetPosition() if q == ("pad",) else pt(*q) for q in pts]
+        for s, e in zip(path, path[1:]):
+            t = pcbnew.PCB_TRACK(board)
+            t.SetStart(s)
+            t.SetEnd(e)
+            t.SetWidth(mm(0.2))
+            t.SetLayer(pcbnew.F_Cu if layer == "F" else pcbnew.B_Cu)
+            t.SetNet(p.GetNet())
+            t.SetLocked(True)
+            board.Add(t)
+    for (ref, num), x, y in PREVIAS:
+        v = pcbnew.PCB_VIA(board)
+        v.SetPosition(pt(x, y))
+        v.SetWidth(mm(0.6))
+        v.SetDrill(mm(0.3))
+        v.SetNet(board.FindFootprintByReference(ref).FindPadByNumber(num).GetNet())
+        v.SetLocked(True)
+        board.Add(v)
+
+
+# ---------------------------------------------------------------- USB pair
+# USB D+/D- as a ~90 ohm edge-coupled microstrip pair (docs/pcb-plan.md 5.1).
+# J2 -> U5 (USBLC6, flow-through, pins 1/3 in, 6/4 out) -> U4 pins 17/18.
+#  - J2 rows joined on F.Cu without vias: D+ A6-B6 runs on the edge side of
+#    the pad row, D- A7-B7 on the inner side.
+#  - U5 -> module: F.Cu fan to one via pair, coupled pair on B.Cu (free of
+#    the buck and H2 keep-out), via pair back to F.Cu under pins 17/18.
+#    Each via pair has two GND return vias beside it. In2 under the B.Cu
+#    section is a GND strip (USB_STRIP_HALF each side of the centre line),
+#    so the pair has GND on the adjacent plane on both layers.
+USB_W, USB_GAP = 0.33, 0.20       # mm, 90.4 ohm diff on F.Cu/B.Cu (h 0.2104, er 4.4)
+USB_NECK = 0.25                   # mm, near pads
+USB_STRIP_HALF = 0.9              # mm, In2 GND strip half-width (pair edge + 0.47)
+# B.Cu centre line, south (U5) to north (module)
+USB_CL = [(6.2, 21.7), (6.2, 20.6), (6.9, 19.9), (6.9, 18.5), (10.8, 14.6), (10.8, 14.3)]
+USB_VIA_LO = {"USB_DN": (5.6, 22.0), "USB_DP": (6.8, 22.0)}
+USB_VIA_HI = {"USB_DN": (10.4, 13.7), "USB_DP": (11.2, 13.7)}
+USB_GND_VIAS = [(4.6, 22.0), (7.8, 22.0), (9.55, 13.7), (12.05, 13.7)]
+
+
+def offset_line(cl, d):
+    """Parallel offset of a polyline; d > 0 = left of the travel direction."""
+    import math as _m
+    out = []
+    for i, (x, y) in enumerate(cl):
+        segs = []
+        if i > 0:
+            segs.append((cl[i - 1], cl[i]))
+        if i + 1 < len(cl):
+            segs.append((cl[i], cl[i + 1]))
+        nx = ny = 0.0
+        for (x0, y0), (x1, y1) in segs:
+            L = _m.hypot(x1 - x0, y1 - y0)
+            # board y is down: left of travel = (dy, -dx) / L
+            nx += (y1 - y0) / L
+            ny += -(x1 - x0) / L
+        n = _m.hypot(nx, ny)
+        nx, ny = nx / n, ny / n
+        k = 1.0
+        if len(segs) == 2:
+            (a0, a1), (b0, b1) = segs
+            ux, uy = a1[0] - a0[0], a1[1] - a0[1]
+            vx, vy = b1[0] - b0[0], b1[1] - b0[1]
+            cos = (ux * vx + uy * vy) / (_m.hypot(ux, uy) * _m.hypot(vx, vy))
+            k = 1.0 / _m.cos(_m.acos(max(-1, min(1, cos))) / 2)
+        out.append((x + nx * d * k, y + ny * d * k))
+    return out
+
+
+def usb_pair(board):
+    """Lay the USB pair as locked copper. Returns the B.Cu centre line."""
+    def pad(ref, num):
+        return board.FindFootprintByReference(ref).FindPadByNumber(num)
+
+    def xy(p):
+        q = p.GetPosition()
+        return (pcbnew.ToMM(q.x) - OX, pcbnew.ToMM(q.y) - OY)
+
+    def track(net, layer, w, path):
+        for a, b in zip(path, path[1:]):
+            t = pcbnew.PCB_TRACK(board)
+            t.SetStart(pt(*a))
+            t.SetEnd(pt(*b))
+            t.SetWidth(mm(w))
+            t.SetLayer(layer)
+            t.SetNet(net)
+            t.SetLocked(True)
+            board.Add(t)
+
+    def via(net, x, y, d=0.6):
+        v = pcbnew.PCB_VIA(board)
+        v.SetPosition(pt(x, y))
+        v.SetWidth(mm(d))
+        v.SetDrill(mm(0.3))
+        v.SetNet(net)
+        v.SetLocked(True)
+        board.Add(v)
+
+    dp, dn = pad("U5", "3").GetNet(), pad("U5", "1").GetNet()
+    assert dp.GetNetname().endswith("USB_DP") and dn.GetNetname().endswith("USB_DN")
+    F, B = pcbnew.F_Cu, pcbnew.B_Cu
+    # J2 -> U5 pins 1 (D-) / 3 (D+)
+    a6, b6, a7, b7 = (xy(pad("J2", n)) for n in ("A6", "B6", "A7", "B7"))
+    u1, u3 = xy(pad("U5", "1")), xy(pad("U5", "3"))
+    yin, yout = a7[1] - 0.95, a6[1] + 1.05           # inner / edge-side join rows
+    track(dn, F, 0.2, [a7, (a7[0], yin), (b7[0], yin)])
+    track(dn, F, 0.2, [b7, (b7[0], yin), (u1[0], yin + 0.2 - (b7[0] - u1[0])), u1])
+    track(dp, F, 0.2, [a6, (a6[0], yout), (b6[0], yout), b6])
+    track(dp, F, 0.2, [b6, (b6[0], b6[1] - 0.8), (u3[0], b6[1] - 0.8 - (u3[0] - b6[0])), u3])
+    # U5 pins 6 (D-) / 4 (D+) -> low via pair (mirror-symmetric fans)
+    u6, u4 = xy(pad("U5", "6")), xy(pad("U5", "4"))
+    for net, p, key in ((dn, u6, "USB_DN"), (dp, u4, "USB_DP")):
+        vx, vy = USB_VIA_LO[key]
+        track(net, F, USB_NECK, [p, (p[0], p[1] - 0.5), (vx, p[1] - 0.5 - abs(vx - p[0])), (vx, vy)])
+        via(net, vx, vy)
+    # B.Cu coupled section: D- left of travel (west when going north)
+    half = (USB_W + USB_GAP) / 2
+    ln, lp = offset_line(USB_CL, half), offset_line(USB_CL, -half)
+    for net, line, key in ((dn, ln, "USB_DN"), (dp, lp, "USB_DP")):
+        track(net, B, USB_W, [USB_VIA_LO[key]] + line + [USB_VIA_HI[key]])
+    # high via pair -> module pins 17 (D-) / 18 (D+)
+    for net, num, key in ((dn, "17", "USB_DN"), (dp, "18", "USB_DP")):
+        vx, vy = USB_VIA_HI[key]
+        via(net, vx, vy)
+        track(net, F, USB_NECK, [(vx, vy), xy(pad("U4", num))])
+    gnd = pad("U5", "2").GetNet()
+    for x, y in USB_GND_VIAS:
+        via(gnd, x, y)
+    # flow-through under U5: pin 1 -> 6 (D-), pin 3 -> 4 (D+)
+    track(dn, F, USB_NECK, [u1, u6])
+    track(dp, F, USB_NECK, [u3, u4])
+    # U5 GND (pin 2): via under the body. VBUS (pin 5): via just above the
+    # pin, between the low via pair (In2 VBUS region reaches up to it).
+    vbus = pad("U5", "5").GetNet()
+    track(gnd, F, 0.25, [xy(pad("U5", "2")), (6.2, 24.75)])
+    via(gnd, 6.2, 24.75)
+    u5 = xy(pad("U5", "5"))
+    track(vbus, F, 0.3, [u5, (u5[0], 22.65)])
+    via(vbus, u5[0], 22.65, d=0.5)
+    return USB_CL
+
+
+def strip_poly(cl, half):
+    """Polygon (list of points) of a polyline buffered by +/-half (mitred)."""
+    a, b = offset_line(cl, half), offset_line(cl, -half)
+    return a + b[::-1]
 
 
 # ---------------------------------------------------------------- check
@@ -492,6 +666,7 @@ def main():
             if n and (ref, n) in pins:
                 pad.SetNet(nets[pins[(ref, n)].split("/")[-1]])
     preroute(board)
+    usb_cl = usb_pair(board)
     all_cu = [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu]
     for i, (x, y) in enumerate(HOLES, 1):
         h = load_fp("geospring:MountingHole_3.3mm_M3_NPTH")
@@ -529,6 +704,14 @@ def main():
               for k in range(o.PointCount())], prio=0, name=f"+3V3_In2_{i}", solid=True)
     for k, (net, pts) in enumerate(IN2_REGIONS.items(), 1):
         zone(board, pcbnew.In2_Cu, nets[net], pts, prio=k, solid=True)
+    # GND strip on In2 under the B.Cu USB section (highest priority)
+    ext = [(usb_cl[0][0], usb_cl[0][1] + 0.3)] + usb_cl + [(usb_cl[-1][0], usb_cl[-1][1] - 0.9)]
+    zone(board, pcbnew.In2_Cu, gnd, strip_poly(ext, USB_STRIP_HALF), prio=len(IN2_REGIONS) + 1,
+         name="GND_In2_USB", solid=True)
+    # patches that join the strip to the GND return vias at each via pair
+    for i, (x0, y0, x1, y1) in enumerate(((4.1, 21.5, 8.3, 22.15), (9.0, 13.2, 12.6, 14.2))):
+        zone(board, pcbnew.In2_Cu, gnd, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)],
+             prio=len(IN2_REGIONS) + 2, name=f"GND_In2_USB_end{i}", solid=True)
     board.Save(OUT)
     patch_stackup(OUT)
     write_project()

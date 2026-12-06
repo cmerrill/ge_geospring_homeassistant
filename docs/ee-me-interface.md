@@ -11,6 +11,7 @@ Change a value here first, then in the code. Add a line to the log for each chan
 | P1 | 2026-12-06 | EE | PRELIMINARY. 42 × 34 mm outline, connectors, module, hole proposal. |
 | P2 | 2026-12-06 | EE | Width 42 → 44 mm (J1 and H1 move +2 mm in x). H2 moves 1 mm down to (2.6, 17.5) to clear the module. M3 holes per ME 10.1. Switches, LEDs, W.FL, tooling holes added. Placement done; routing not yet. |
 | P3 | 2026-12-06 | EE | Board routed, DRC clean. No change to outline, holes, connectors, switches, LEDs or heights. Small moves inside the board only (mux block 0.4–0.6 mm down; C15/C19 0.1 mm in from the left edge). `build/board.step` re-exported. |
+| P4 | 2026-12-06 | EE | 3D model audit. J1 model was 3.2 mm too low: J1 top 9.55 → **12.7 mm**, J1 below the PCB bottom 5.0 → **1.85 mm**. J1 moves 0.37 mm toward the front edge (y 24.99 → 25.36) so the mouth stays flush (model y-offset fixed). Pegs now at y 28.79. J2 top 4.1 → 3.25 mm. Other model z offsets fixed (D1–D3, L1, U2); heights in section 7 are from the corrected models. USB pair re-routed (no outline/hole change). `build/board.step` re-exported. |
 
 ## 1. Coordinate frame
 
@@ -35,8 +36,8 @@ Change a value here first, then in the code. Add a line to the log for each chan
 
 | Ref | Part | Centre x | Edge relation | Notes |
 |---|---|---|---|---|
-| J2 | USB-C 16P (TYPE-C-31-M-12) | 6.2 | Receptacle face flush with y = 34 (shell overhangs ≈ 1.8 mm, as rev A draft) | Footprint origin (6.2, 30.4). Courtyard x 0.97–11.43 |
-| J1 | RJ45 (RJ45R08P-A004), THT | 35.5 | Mouth flush with y = 34 | Footprint origin (35.5, 24.99). Courtyard x 27.07–43.93, y 18.06–34.0. Pegs Ø3.4 NPTH at (29.15, 28.42) and (41.85, 28.42) |
+| J2 | USB-C 16P (TYPE-C-31-M-12) | 6.2 | Receptacle face at y = 33.97 (flush) | Footprint origin (6.2, 30.4). Body x 1.73–10.67, y 26.07–33.97, 3.25 mm tall. Shell legs go 0.85 mm into the board (not through) |
+| J1 | RJ45 (RJ45R08P-A004), THT | 35.5 | Mouth flush with y = 34.0 | Footprint origin (35.5, 25.36). Body x 27.6–43.5, y 18.9–34.0, 12.7 mm tall. Pegs Ø3.4 NPTH at (29.15, 28.79) and (41.85, 28.79) |
 
 Both connectors sit at the front corners. There is no room for corner notches.
 
@@ -86,18 +87,25 @@ Nearest part over 1.5 mm tall to a switch centre: the module (2.4 mm),
 
 | Part | Height |
 |---|---|
-| J1 RJ45 | 9.55 mm (tallest) |
-| J2 USB-C | ≈ 3.3 mm |
+| J1 RJ45 | **12.7 mm** (tallest; datasheet 12.7) |
+| J2 USB-C | 3.25 mm (datasheet 3.26) |
 | U4 module | 2.4 mm (+ W.FL plug ≈ 1.2 mm when mated) |
 | SW1/SW2 | 1.5 mm |
 | U3 SOT-89 | 1.5 mm |
-| L1, 0805 caps, SOD-123 diodes | ≤ 1.3 mm |
+| U5–U10 SOT-23-5/6 | 1.6 mm (model) |
+| D1/D2 SOD-123 | 1.45 mm |
+| D3 SOD-123F | 1.3 mm |
+| 0805 caps | 1.25 mm |
+| L1 | 1.2 mm |
 | All other parts | ≤ 1.1 mm |
+
+Values are the corrected 3D models in `build/board.step` (audit: `tools/audit_3d.py`).
 
 ## 8. Bottom side
 
-No assembled parts on the bottom. J1 leads, pegs and shield tabs protrude ≤ 5.0 mm
-(shield tabs at about x 29.5–32 and 42–44.5, y 27–31; per ME fit check).
+No assembled parts on the bottom. J1 leads, pegs and shield tabs protrude ≤ 1.85 mm
+below the PCB bottom (STEP model; datasheet pins 3.0 mm below the body = 1.4 mm).
+Shield tabs at about x 29.5–32 and 42–44.5, y 27.4–31.4.
 Test pads TP1–TP4 are bare copper pads on the bottom, under the module
 (x 7–12, y 3–8). Nothing else protrudes. Flat inside Ø7.5 at H1–H3.
 

@@ -1,0 +1,14 @@
+(version 1)
+# USB D+/D- (nets USB_DP / USB_DN), ~90 ohm differential pair.
+# Geometry: tools/gen_pcb.py usb_pair(); numbers: docs/pcb-plan.md 5.1.
+# The coupled section is on B.Cu. F.Cu holds only the terminal fans, the
+# U5 flow-through and the J2 row joins (uncoupled by design).
+(rule "USB pair coupled gap"
+	(condition "A.inDiffPair('USB_D') && A.Layer == 'B.Cu'")
+	(constraint diff_pair_gap (min 0.18mm) (opt 0.2mm) (max 0.22mm)))
+(rule "USB pair uncoupled"
+	(condition "A.inDiffPair('USB_D')")
+	(constraint diff_pair_uncoupled (max 13mm)))
+(rule "USB pair width"
+	(condition "A.inDiffPair('USB_D') && A.Type == 'Track'")
+	(constraint track_width (min 0.2mm) (opt 0.33mm) (max 0.34mm)))

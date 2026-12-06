@@ -326,7 +326,7 @@
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/libraries/3dmodels/JLC-MCP.3dshapes/TPS62933DRLR.step"
 		(offset
-			(xyz 0 0 0)
+			(xyz 0 0 0.14)
 		)
 		(scale
 			(xyz 1 1 1)
