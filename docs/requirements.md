@@ -96,7 +96,7 @@ Connected to the heater with a standard straight Ethernet patch cable
 |---|---|
 | R-1 | No antenna outside the enclosure. The antenna sits inside the enclosure. |
 | R-2 | Use an ESP32-C6 module with a U.FL (IPEX MHF1) connector, e.g. ESP32-C6-MINI-1U (Economic PCBA eligible). The on-module PCB-antenna variant is Standard-PCBA only, so it is not used. |
-| R-3 | The antenna is a separate part on the ME BOM, connected by U.FL. Choose one in Phase 3/8: (a) adhesive FPC 2.4 GHz antenna with integrated U.FL cable, stuck to an inside enclosure wall; or (b) short U.FL pigtail to a small antenna board or on-PCB antenna. Pick by size, cost and RF performance. |
+| R-3 | The antenna is a separate part on the ME BOM, connected by U.FL. Choose one in Phase 3/8: (a) adhesive FPC 2.4 GHz antenna with integrated U.FL cable, stuck to an inside enclosure wall; (b) short U.FL-to-U.FL jumper to a small separate antenna board; or (c) short U.FL-to-U.FL jumper to an antenna on the main board (chip or PCB-trace antenna at a board edge, with its own U.FL receptacle and a matching network). Pick by size, cost and RF performance. For (c), the antenna and matching parts are on the PCB BOM; only the jumper is on the ME BOM. |
 | R-4 | Antenna: 2.4 GHz (2400–2500 MHz), 50 Ω, linear, gain ≥ 2 dBi typical, cable ≤ 100 mm, U.FL/IPEX MHF1 mating. |
 | R-5 | Antenna placement: ≥ 10 mm from the PCB ground plane and copper where possible, away from the RJ45 cable and USB cable. Follow the antenna vendor's clearance guide. |
 | R-6 | The enclosure holds the antenna in a fixed position (pocket or flat wall area). Plastic only near the antenna (no metal inserts, screws or labels). |

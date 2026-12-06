@@ -7,6 +7,9 @@ _autosave-*
 ~*.lck
 \#auto_saved_files#
 
+# Datasheets: re-download with tools/fetch_datasheets.py (list in datasheets/parts.txt)
+datasheets/*.pdf
+
 # Python / tools
 __pycache__/
 .venv/

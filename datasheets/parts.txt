@@ -1,0 +1,27 @@
+# LCSC  search-name  [direct URL]
+C20627095 ESP32-C6-MINI-1U-H4 https://www.espressif.com/sites/default/files/documentation/esp32-c6-mini-1_mini-1u_datasheet_en.pdf
+ESP-C6-CHIP ESP32-C6_chip https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf
+ESP-C6-HWDG ESP32-C6_hw_design_guidelines https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/esp-hardware-design-guidelines-en-master-esp32c6.pdf
+C165948   TYPE-C-31-M-12
+C385834   R-RJ45R08P-A004
+C485916   TPS2121RUXR
+C3200405  TPS62933DRLR
+C7843     SN74LVC1T45DBVR
+C7829     SN74LVC1G07DBVR
+C19829593 74LVC1G17GV
+C2500     BAV99
+C85364    SRV05-4-P-T7
+C2687116  USBLC6-2SC6
+C8598     B5819W
+C123802   SMF15A
+C2910198  DTA143XCA
+C318884   TS-1187A-B-A-B
+C2286     KT-0603R
+C12624    KT-0603G
+C5832372  FTC252012S2R2MBCA
+C47986640 IPEX-1
+C99727    AN2051-245
+MOLEX-146153 Molex_146153 https://www.content.molex.com/dxdam/literature/987650-5892.pdf
+C347189   HT7550-1
+TI-TPS62933 TPS62933_TI_en https://www.ti.com/lit/ds/symlink/tps62933.pdf
+TI-TPS2121 TPS2121_TI_en https://www.ti.com/lit/ds/symlink/tps2121.pdf

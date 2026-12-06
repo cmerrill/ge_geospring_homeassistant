@@ -40,8 +40,10 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[R]` needs user revie
 6. ~~Power priority~~ **Default accepted:** USB wins.
 7. **Board layers** (phase 6). Proposed: 2-layer, 1.6 mm. 4-layer if routing
    needs it.
-8. **Antenna type** (phase 3/8). Adhesive FPC antenna with U.FL cable, or a
-   U.FL pigtail to a small antenna board. Decide on size, cost and RF.
+8. **Antenna type** (phase 3/8). (a) Adhesive FPC antenna with U.FL cable;
+   (b) U.FL jumper to a small separate antenna board; or (c) U.FL jumper to
+   a chip/trace antenna on the main board (own U.FL + matching network).
+   Decide on size, cost and RF.
 
 ## 3. Reference design findings (FirstBuild Home Assistant Adapter v1.0)
 
@@ -136,7 +138,7 @@ Phase 1 notes:
   rules) and out-of-scope items.
 - Size target: smaller than ~45 × 30 mm PCB (to confirm after parts are picked).
 
-### Phase 3 — Research, part selection, datasheets
+### Phase 3 — Research, part selection, datasheets `[R]` — draft in `docs/parts.md`, `docs/me-bom.md`; 25 datasheets in `datasheets/` (PDFs gitignored, re-fetch with `tools/fetch_datasheets.py`)
 
 - Confirm the GeoSpring bus (model number) and GEA3 electrical levels.
 - Select parts with jlc-cli. Prefer JLC Basic parts. Check stock (> 500) and
@@ -255,3 +257,7 @@ Phase 1 notes:
   with a separate antenna in the enclosure (ME BOM). Adhesive-strip mount.
   JLC minimum quantities. Size is a goal, not a limit. Manual routing
   tweaks allowed. Phase 2 accepted.
+- 2026-12-05 — Antenna option (c) added: chip/trace antenna on the main
+  board via U.FL jumper. Phase 3 parts drafted; recommend Molex 146153 FPC
+  antenna (option a). Power path: Schottky OR → TPS2121 (USB priority) →
+  TPS62933 3V3 buck + HT7550 5V LDO.
