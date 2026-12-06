@@ -103,6 +103,12 @@ def zones(part):
     r = E.CB_D / 2 + 1.5
     z.append(("accepted (H3 counterbore ceiling, bridge steps)", "H3",
               (xh - r, xh + r, yh - r, yh + r, -1, E.Z_SPLIT), "ok"))
+    # engraved RESET / BOOT labels on the roof (bed face): short bridges
+    # over the letter recesses, LABEL_DEPTH above the bed
+    bb = E.sw_labels().val().BoundingBox()
+    z.append(("accepted (engraved labels, short bridges)", "labels",
+              (bb.xmin - 0.5, bb.xmax + 0.5, bb.ymin - 0.5, bb.ymax + 0.5,
+               E.Z_TOP - E.LABEL_DEPTH - 0.5, E.Z_TOP + 1), "ok"))
     # hinge faces are a mechanical interface: no overhang at all (M-3)
     for name, box in E.hinge_zones(part):
         z.append(("FORBIDDEN (hinge face overhang)", name, box, "forbid"))

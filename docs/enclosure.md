@@ -173,6 +173,12 @@ needed.
     wall, so the closing lid does not pinch the cable.
 - **RESET and BOOT.** Ø2.2 mm pinholes with Ø4.4 mm guide tubes (U-3, U-4).
   Each tube ends 1.2 mm above the switch. Press with a paper clip.
+  - Labels: "RESET" and "BOOT" engraved 0.6 mm deep in the roof, bold sans,
+    3 mm font (2.2 mm cap height). Each sits beside its hole on the outer
+    side, 0.8 mm from the entry cone: "RESET ● ● BOOT". They read the right
+    way up with the cable edge at the bottom. On the bed face they print as
+    recesses with short bridges (accepted in the print check). The plastic
+    between some letters is 0.4–0.7 mm wide; it may fill in slightly.
 - **LEDs.** One light guide with two cells, and a Ø1.8 mm hole above each
   LED. Optional: press a Ø1.75 mm clear filament stub into each hole.
 - **J1 leads.** They reach 1.85 mm below the PCB. The standoff is 3.5 mm,
@@ -344,12 +350,12 @@ antenna Molex 146153, 45° hinge):
 | [7] RJ45 plug + latch | 0 overlap, 0.90 mm clearance. Seats fully. Sticks out 4.8 mm: latch tail outside, thumb access OK |
 | [7] RJ45 boot (standard / snagless) | 0 overlap, 4.90 / 2.04 mm clearance |
 | [7] USB-C overmold | 0 overlap, 0.29 mm clearance (0.30 / 0.45 mm per side). Seats fully |
-| Print check | PASS. No supports. No hinge overhangs. Two 0.57 mm chamfer tips (accepted). No posts > 8:1. See 7.3 |
+| Print check | PASS. No supports. No hinge overhangs. Two 0.57 mm chamfer tips (accepted). Label recesses: short bridges (accepted), 0.4–0.7 mm plastic between some letters. No posts > 8:1. See 7.3 |
 
 Renders in `docs/review/mech/`:
 - `closed_front.png`, `closed_back.png`;
 - `exploded.png` (with screws);
-- `base_with_board.png`, `lid_inside.png`, `base_bottom.png`;
+- `base_with_board.png`, `lid_inside.png`, `lid_labels.png`, `base_bottom.png`;
 - `section_h3_hinge.png`, `section_hinge_detail.png`, `section_h1_board_screw.png`;
 - `cables_plugged.png`, `section_rj45_plug.png` (plugs fully mated);
 - `lid_antenna.png`, `antenna_in_lid.png`, `section_antenna.png` (antenna on the back wall);

@@ -54,6 +54,11 @@ J1_POCKET = 0.0                            # J1 pins 1.4 mm below the PCB: no po
 SW = [(23.0, 3.4), (31.0, 3.4)]            # RESET, BOOT
 SW_TOP = 1.5                               # switch actuator above PCB top
 PIN_D, LED_D = 2.2, 1.8                    # pinhole, LED hole
+# engraved labels on the roof beside each pinhole, on its outer side:
+# "RESET o  o BOOT". Bold sans, read from outside with the cable edge down.
+SW_LABELS = [("RESET", -1), ("BOOT", 1)]   # same order as SW; side: -1 = -X
+LABEL_SIZE, LABEL_DEPTH = 3.0, 0.6         # font size, depth into the roof
+LABEL_GAP = 0.8                            # roof entry cone edge to the text
 LEDS = [(1.8, 9.5), (1.8, 11.9)]           # D4 status, D5 bus
 # datasheet heights, to catch bad 3D-model offsets in the board STEP:
 # name: (u, v inside the body, top above PCB top, depth below PCB bottom)
@@ -318,6 +323,24 @@ def base_features(b):
     return b
 
 
+def sw_labels():
+    """RESET / BOOT text, LABEL_DEPTH deep into the roof top. Each label
+    sits beside its pinhole on the outer side, LABEL_GAP from the entry
+    cone, centred on the hole in Y."""
+    out = None
+    for (u, v), (txt, side) in zip(SW, SW_LABELS):
+        x, y = bx(u), by(v)
+        t = (cq.Workplane("XY").workplane(offset=Z_TOP + 0.01)
+             .text(txt, LABEL_SIZE, -(LABEL_DEPTH + 0.01), kind="bold",
+                   halign="center", valign="center"))
+        bb = t.val().BoundingBox()
+        edge = x + side * ((PIN_D + 1.0) / 2 + LABEL_GAP)
+        dx = edge - (bb.xmax if side < 0 else bb.xmin)
+        t = t.translate((dx, y - (bb.ymin + bb.ymax) / 2, 0))
+        out = t if out is None else out.union(t)
+    return out
+
+
 def h3_post():
     """Closure post over H3 (solid; the pilot is cut in lid_features)."""
     cx, cy = bx(CLOSE_HOLE[0]), by(CLOSE_HOLE[1])
@@ -388,6 +411,7 @@ def lid_features(lid):
         lid = lid.cut(cone(x, y, PIN_D + 1.0, PIN_D, Z_TOP - 0.5, Z_TOP + 0.01, flip=True))
         # flared exit at the tube end, over the switch
         lid = lid.cut(cone(x, y, PIN_D + 0.4, PIN_D, z_end - 0.01, z_end + 0.2))
+    lid = lid.cut(sw_labels())
     # LED light guide: one tube, two cells, a hole above each LED
     (lu, lv0), (_, lv1) = LEDS
     cx = bx(lu)

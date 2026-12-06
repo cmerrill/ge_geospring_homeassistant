@@ -181,6 +181,11 @@ def main():
          notes=["Base + board: screws H1, H2 into base bosses; bay at the top"])
     shot([actor(f_lid, LID, flip=True)], "lid_inside.png", (60, -120, 160),
          notes=["Lid inside (print orientation): H3 post, pinhole tubes, LED guide, antenna rib, skirt"])
+    ys = enc.by(enc.SW[0][1])
+    shot([actor(f_lid, LID)], "lid_labels.png", (4.3, ys - 25, enc.Z_TOP + 100), up=(0, 1, 0),
+         focal=(4.3, ys, enc.Z_TOP), parallel=14,
+         notes=["Roof: RESET and BOOT engraved 0.6 mm deep beside the pinholes",
+                f"Bold sans, {enc.LABEL_SIZE:g} mm font; cable edge (front) at the bottom"])
 
     # antenna on the lid back wall (Molex 146153), cable route to the W.FL plug
     ant = cq.Compound.makeCompound([a.val() for a in enc.antenna()])

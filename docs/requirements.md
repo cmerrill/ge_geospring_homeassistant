@@ -73,7 +73,7 @@ Connected to the heater with a standard straight Ethernet patch cable
 | U-1 | Status LED (power / WiFi state) | accepted |
 | U-2 | Bus activity LED | accepted |
 | U-3 | BOOT button (GPIO9), reachable through a pinhole. (2026-12-06: briefly no pinhole with the roof antenna; restored with the back-wall antenna) | accepted |
-| U-4 | RESET button (EN), reachable through a pinhole (as U-3) | accepted |
+| U-4 | RESET button (EN), reachable through a pinhole (as U-3). Both pinholes are labelled on the lid ("RESET", "BOOT", engraved 0.6 mm) | accepted |
 
 ## 5. Electrical requirements
 
