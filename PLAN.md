@@ -97,20 +97,30 @@ Each phase ends with a git commit. Phases marked `[R]` stop for user review.
 Going back to an earlier phase is expected. Record each loop-back in the
 change log (section 7).
 
-### Phase 1 — Tools check `[~]`
+### Phase 1 — Tools check `[x]`
 
-| Tool | Status | Action |
+Reinstall everything with `tools/setup.ps1`.
+
+| Tool | Version | Smoke test (2026-12-05) |
 |---|---|---|
-| KiCad 9.0.7 + `kicad-cli` + `pcbnew` Python | installed | none |
-| Python 3.12, uv, Node 26, git | installed | none |
-| jlc-cli (`@jlcpcb/cli`, optional `@jlcpcb/mcp`) | missing | `npx @jlcpcb/cli --help`; check search, stock, Basic/Extended, KiCad export |
-| KiCadRoutingTools | missing | clone to `tools/ext/`, `py -3 -m pip install -r requirements.txt`, `py -3 build_router.py` (prebuilt Windows binary) |
-| CadQuery | missing | `uv` venv in `mech/` with `cadquery` (+ `ocp_vscode` optional for viewing) |
-| PyMuPDF | via `uv run --with pymupdf` | render datasheets and plots to PNG for review |
-| kicad-cli ERC/DRC/export | installed | confirm on a blank project |
-| openEMS | not planned | only if antenna placement needs simulation (module vendor keep-out should be enough) |
+| KiCad + `kicad-cli` + `pcbnew` Python | 9.0.7 | Pass: ERC on demo, DRC, Gerber, drill, CPL, STEP export |
+| Python, uv, Node, git | 3.12 / — / 26.7 / 2.43 | Pass |
+| jlc-cli (`npx @jlcpcb/cli`) | 0.5.0 | Pass: `search --json` gives LCSC id, stock, Basic/Extended, PCBA type |
+| KiCadRoutingTools (`tools/ext/`, own `.venv`) | Rust router v0.24.3 (prebuilt) | Pass: routed a KiCad 9 test board; KiCad DRC 0 violations, 0 unconnected |
+| CadQuery (`mech/.venv`) | 2.8.0 | Pass: solid with fillets, STEP export |
+| PyMuPDF | via `uv run --with pymupdf` | Pass: rendered reference schematic PDF |
+| openEMS | not installed | Only if antenna placement needs simulation |
 
-Done when: each tool runs one smoke-test command and results are logged here.
+Phase 1 notes:
+- The router's sample boards are KiCad 10 format and KiCad 9 cannot open
+  them. The router keeps the format of our own KiCad 9 files, so this does
+  not affect us.
+- jlc-cli `search` and `install` need `--json` / `-y` when run by script.
+  Without them, the TUI starts and the command exits with code 255.
+- **Finding for phase 3:** ESP32-C6-MINI-1 variants with the PCB antenna
+  show `pcba_type: standard-only` at JLC. Only the -1U (U.FL connector, no
+  PCB antenna) shows Economic. We must choose: Standard PCBA (more cost),
+  a different module with an on-board antenna, or chip-down ESP32-C6.
 
 ### Phase 2 — Requirements `[R]`
 
