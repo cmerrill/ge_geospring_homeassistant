@@ -3,13 +3,14 @@
     "C:/Program Files/KiCad/10.0/bin/python.exe" -I tools/fab.py
 
 Writes fab/rev-A/:
-  geospring_adapter_gerbers.zip   Gerbers + Excellon drill (2 layers)
+  geospring_adapter_gerbers.zip   Gerbers + Excellon drill (4 layers)
   bom_jlc.csv                     JLC BOM (Economic PCBA, top side SMT)
   cpl_jlc.csv                     JLC pick-and-place
   hand_assembly.csv               Parts not assembled by JLC
   check.txt                       Results of the checks below
 Checks: BOM refs == CPL refs; every BOM line has an LCSC id; no DNP, test
-pad or THT part in BOM/CPL; DRC clean with schematic parity.
+pad or THT part in BOM/CPL; DRC clean with schematic parity; JLC tooling
+holes present (count and diameter); 4 copper layers in the Gerber set.
 """
 import csv
 import glob
@@ -27,7 +28,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 KCLI = "C:/Program Files/KiCad/10.0/bin/kicad-cli.exe"
 PCB = os.path.join(ROOT, "hw", "kicad", "geospring_adapter.kicad_pcb")
 OUT = os.path.join(ROOT, "fab", "rev-A")
-LAYERS = "F.Cu,B.Cu,F.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts"
+LAYERS = "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts"
+TOOLING_D = 1.152   # JLC Economic PCBA tooling hole (NPTH)
+TOOLING_MIN = 2
 HAND = {"J1": "RJ45 C385834, THT. Hand-solder after PCBA (Economic PCBA is SMT only)."}
 
 # CPL rotation offsets by footprint library. JLC-MCP footprints are JLC's own
@@ -122,6 +125,28 @@ def bom(log):
     return refs
 
 
+def tooling(log):
+    """Check the JLC tooling holes: board-only TH* footprints, 1.152 mm NPTH."""
+    import pcbnew  # KiCad python only
+    b = pcbnew.LoadBoard(PCB)
+    bad, found = [], []
+    for fp in b.GetFootprints():
+        if not fp.GetReference().startswith("TH"):
+            continue
+        for p in fp.Pads():
+            d = pcbnew.ToMM(p.GetDrillSize().x)
+            m = pcbnew.ToMM(p.GetLocalSolderMaskMargin() or 0)
+            pos = fp.GetPosition()
+            found.append(f"{fp.GetReference()} ({pcbnew.ToMM(pos.x) - 100:.2f}, "
+                         f"{pcbnew.ToMM(pos.y) - 100:.2f}) d={d:.3f} mask+{m:.3f}")
+            if p.GetAttribute() != pcbnew.PAD_ATTRIB_NPTH or abs(d - TOOLING_D) > 0.001:
+                bad.append(f"{fp.GetReference()} is not a {TOOLING_D} mm NPTH")
+    if len(found) < TOOLING_MIN:
+        bad.append(f"only {len(found)} tooling holes (need >= {TOOLING_MIN})")
+    log.append("Tooling holes: " + "; ".join(found) + (" -- OK" if not bad else ""))
+    return bad
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for f in glob.glob(os.path.join(OUT, "*")):
@@ -131,16 +156,16 @@ def main():
                "-o", os.path.join(tempfile.gettempdir(), "geospring_drc.rpt"), PCB])
     log.append("DRC: " + " / ".join(x.strip() for x in drc.splitlines() if x.startswith("Found")))
     gerbers(log)
+    bad = tooling(log)
     c = cpl(log)
     b = bom(log)
-    bad = []
     if b != c:
         bad.append(f"BOM-only: {sorted(b - c)}; CPL-only: {sorted(c - b)}")
     for ref in b:
         p = BY_REF[ref]
         if ref.startswith(("TP", "H")) or p.dnp:
             bad.append(f"{ref} should not be in the BOM")
-    log.append("BOM vs CPL: " + ("match" if not bad else "; ".join(bad)))
+    log.append("BOM vs CPL / tooling: " + ("OK" if not bad else "; ".join(bad)))
     open(os.path.join(OUT, "check.txt"), "w", encoding="utf-8").write("\n".join(log) + "\n")
     print("\n".join(log))
     sys.exit(1 if bad else 0)

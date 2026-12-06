@@ -10,6 +10,7 @@ Change a value here first, then in the code. Add a line to the log for each chan
 |---|---|---|---|
 | P1 | 2026-12-06 | EE | PRELIMINARY. 42 × 34 mm outline, connectors, module, hole proposal. |
 | P2 | 2026-12-06 | EE | Width 42 → 44 mm (J1 and H1 move +2 mm in x). H2 moves 1 mm down to (2.6, 17.5) to clear the module. M3 holes per ME 10.1. Switches, LEDs, W.FL, tooling holes added. Placement done; routing not yet. |
+| P3 | 2026-12-06 | EE | Board routed, DRC clean. No change to outline, holes, connectors, switches, LEDs or heights. Small moves inside the board only (mux block 0.4–0.6 mm down; C15/C19 0.1 mm in from the left edge). `build/board.step` re-exported. |
 
 ## 1. Coordinate frame
 
@@ -65,7 +66,7 @@ no In2 power plane inside Ø7.0, no top parts inside Ø7.5.
 | Hole | Position | Drill | Keep clear |
 |---|---|---|---|
 | TH1 | (1.6, 1.7) | Ø1.152 NPTH | Ø2.2; JLC pins it from below |
-| TH2 | (14.8, 32.9) | Ø1.152 NPTH | Ø2.2 |
+| TH2 | (31.0, 16.9) | Ø1.152 NPTH | Ø2.2 (between the bus parts and J1) |
 
 The enclosure needs no feature here. Do not put a boss or rib over them.
 
@@ -73,13 +74,13 @@ The enclosure needs no feature here. Do not put a boss or rib over them.
 
 | Part | Centre | Note |
 |---|---|---|
-| SW1 RESET | (22.9, 3.4) | TS-1187A, 5.1 × 5.1 mm body, actuator top 1.5 mm above PCB |
-| SW2 BOOT | (30.6, 3.4) | same |
+| SW1 RESET | (22.75, 3.4) | TS-1187A, 5.1 × 5.1 mm body, actuator top 1.5 mm above PCB |
+| SW2 BOOT | (30.45, 3.4) | same |
 | D4 status (red) | (1.8, 9.5) | 0603 LED, 0.8 mm tall |
 | D5 bus (green) | (1.8, 11.9) | 0603 LED; 2.4 mm below D4 (one column) |
 
 Nearest part over 1.5 mm tall to a switch centre: the module (2.4 mm),
-5.2 mm from SW1. Nothing over 1.0 mm tall within 2.5 mm of an LED centre.
+4.95 mm from SW1. Nothing over 1.0 mm tall within 2.5 mm of an LED centre.
 
 ## 7. Heights (above PCB top face)
 

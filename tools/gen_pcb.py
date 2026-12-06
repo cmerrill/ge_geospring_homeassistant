@@ -35,7 +35,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 KDIR = os.path.join(ROOT, "hw", "kicad")
 KCLI = "C:/Program Files/KiCad/10.0/bin/kicad-cli.exe"
 STD = "C:/Program Files/KiCad/10.0/share/kicad/footprints"
-LOCAL = {"JLC-MCP": os.path.join(KDIR, "libraries", "footprints", "JLC-MCP.pretty")}
+LOCAL = {"JLC-MCP": os.path.join(KDIR, "libraries", "footprints", "JLC-MCP.pretty"),
+         "geospring": os.path.join(KDIR, "libraries", "footprints", "geospring.pretty")}
 OUT = os.path.join(KDIR, "geospring_adapter.kicad_pcb")
 
 OX, OY = 100.0, 100.0          # board origin on the KiCad page
@@ -50,32 +51,39 @@ PLACE = {
     # --- ESP32 module, top-left; W.FL on its top-left corner ---
     "U4": (11.2, 7.6, 0),
     # module 3V3 decoupling, LEDs: left column next to the module pins
-    "C15": (1.15, 4.6, 90), "C17": (2.8, 5.2, 90),
+    "C15": (1.25, 4.6, 90), "C17": (2.8, 5.2, 90),
     "R16": (2.85, 7.25, 90), "R15": (1.3, 8.1, 0),
     "D4": (1.8, 9.5, 0), "D5": (1.8, 11.9, 0),
-    "C16": (16.4, 14.75, 0), "R12": (17.5, 16.3, 0),
+    "R12": (13.6, 14.3, 0),
     # --- UI: RESET and BOOT right of the module, EN RC under RESET ---
-    "SW1": (23.0, 3.4, 0), "SW2": (31.0, 3.4, 0),
+    "SW1": (22.75, 3.4, 0), "SW2": (30.45, 3.4, 0),
     "R11": (21.0, 7.0, 0), "C18": (23.2, 7.0, 0),
+    "C16": (36.05, 1.55, 0), "C11": (36.05, 4.2, 0),
     "TP1": (8.0, 4.0, 0), "TP2": (10.6, 4.0, 0), "TP3": (8.0, 6.6, 0), "TP4": (10.6, 6.6, 0),
-    # --- 3V3 buck (TPS62933 ref layout: Cin at VIN/GND, short SW loop) ---
-    "U2": (9.4, 16.4, 90), "C7": (9.4, 14.55, 0), "C6": (12.9, 14.75, 0),
-    "L1": (8.2, 19.15, 180), "C8": (10.45, 18.8, 90),
-    "R10": (11.6, 18.8, 90), "C9": (12.8, 18.8, 90), "R9": (14.0, 18.8, 90),
-    "C10": (7.5, 21.6, 0), "C11": (36.0, 3.0, 90),
-    # --- USB-C support, above J2 ---
-    "U5": (6.2, 24.75, 0), "R13": (3.3, 24.8, 90), "C20": (2.0, 24.8, 90),
-    "R14": (8.85, 24.8, 90), "C19": (10.4, 24.8, 90),
-    # --- 5V_BUS LDO ---
-    "U3": (17.9, 19.7, 0), "C13": (24.0, 18.9, 0), "C14": (26.5, 19.5, 90),
-    "C12": (18.4, 23.4, 90),
-    # --- power mux and appliance input ---
-    "U1": (13.5, 24.1, 0), "C5": (13.0, 21.3, 0),
-    "R3": (16.4, 23.0, 0), "R4": (16.4, 24.05, 0), "R5": (16.4, 25.1, 0), "R6": (16.4, 26.15, 0),
-    "R7": (12.55, 26.9, 0), "C4": (14.5, 26.9, 0), "R8": (12.55, 27.95, 0),
-    "R1": (18.4, 25.4, 90), "R2": (19.6, 23.4, 90), "C3": (19.6, 25.4, 90),
-    "D1": (23.2, 25.1, 90), "D2": (25.8, 25.1, 90), "D3": (25.5, 30.3, 90),
-    "C1": (24.0, 21.2, 0), "C2": (26.5, 21.5, 90),
+    # --- 3V3 buck, TPS62933 layout (SLUSEA4D 12.1): Cin C7 across VIN/GND,
+    #     BST cap at BST/SW, SW -> L1 short, FB/SS parts away from SW ---
+    "U2": (9.4, 16.6, 270), "C7": (9.9, 18.45, 0), "C6": (9.3, 20.0, 0),
+    "C8": (10.4, 14.5, 0), "C9": (8.3, 14.5, 0),
+    "R10": (6.9, 15.9, 90), "R9": (6.9, 18.0, 90),
+    "L1": (13.0, 16.6, 0), "C10": (15.75, 16.0, 90),
+    # --- USB-C support, above J2 (ESD U5 between J2 and the module) ---
+    "U5": (6.2, 24.75, 0), "R13": (3.3, 24.8, 90), "C19": (1.25, 25.0, 90),
+    "R14": (8.85, 24.8, 90), "C20": (9.95, 24.8, 90),
+    # --- power mux U1 with its resistor array below ---
+    # rot 90: VBUS pin faces the USB side, VIN_APP the diodes, VSYS pins
+    # face C6 and U3; PWR_SRC/ILM/MUX_SS face down onto R8/R7/C4
+    "U1": (13.45, 20.6, 90),
+    "R8": (12.1, 23.7, 90), "R7": (13.45, 23.7, 270), "C4": (14.8, 23.7, 270),
+    "C12": (12.1, 25.95, 90), "R2": (13.45, 25.95, 90), "C3": (14.8, 25.95, 90),
+    # PR1 / OV2 dividers and VIN_SENSE top resistor in a row right of the array
+    "R5": (16.4, 26.2, 90), "R6": (17.6, 26.2, 90),
+    "R3": (18.8, 26.2, 90), "R4": (20.0, 26.2, 90), "R1": (21.2, 26.2, 90),
+    "C5": (13.5, 32.4, 0),
+    # --- 5V_BUS LDO next to the bus parts ---
+    "U3": (18.45, 21.1, 0), "C14": (21.0, 17.55, 0), "C13": (23.5, 18.5, 90),
+    # --- appliance input: diodes toward J1, TVS and caps ---
+    "D1": (23.2, 25.05, 270), "D2": (25.8, 25.05, 270), "D3": (25.6, 30.4, 270),
+    "C1": (24.3, 21.3, 0), "C2": (26.55, 21.3, 90),
     # --- GEA3 bus ---
     "U7": (22.0, 10.2, 180), "C21": (19.25, 9.3, 90), "R17": (19.25, 11.4, 90),
     "C22": (24.75, 9.3, 90), "D6": (27.3, 10.2, 0), "R18": (30.3, 10.2, 90),
@@ -86,7 +94,7 @@ PLACE = {
     "U10": (34.9, 8.4, 0), "U9": (40.6, 8.5, 0), "C27": (37.75, 8.4, 90),
     "Q1": (40.6, 12.35, 0), "D8": (40.6, 16.15, 0),
     "R21": (33.55, 10.95, 0), "R22": (35.5, 10.95, 0), "C25": (37.45, 10.95, 0),
-    "R23": (33.55, 12.0, 0), "R24": (35.5, 12.0, 0), "C26": (37.45, 12.0, 0),
+    "R23": (33.55, 12.0, 180), "R24": (35.5, 12.0, 0), "C26": (37.45, 12.0, 0),
 }
 # Parts on the bottom side (test pads only; no assembled parts).
 BOTTOM = {"TP1", "TP2", "TP3", "TP4"}
@@ -95,9 +103,9 @@ BOTTOM = {"TP1", "TP2", "TP3", "TP4"}
 HOLES = [(41.6, 2.6), (2.6, 17.5), (19.5, 31.4)]
 HOLE_D = 3.3                   # NPTH
 HOLE_CU_KO = 7.0               # no signal copper, outer layers (GND pour OK)
-HOLE_PART_KO = 7.5             # no top-side parts
+HOLE_PART_KO = 7.5             # no top-side parts (= hole footprint courtyard)
 # JLC Economic PCBA tooling holes: 1.152 mm NPTH, mask expansion 0.148 mm.
-TOOLING = [(1.6, 1.7), (14.8, 32.9)]
+TOOLING = [(1.6, 1.7), (31.0, 16.9)]
 TOOL_D = 1.152
 TOOL_MASK = 0.148
 TOOL_KO = TOOL_D + 2 * 0.5     # no copper on any layer within 0.5 mm
@@ -113,17 +121,23 @@ POWER_NETS = {"VIN_APP": 0.5, "VBUS": 0.5, "VSYS": 0.5, "+3V3": 0.4,
 # (module, switches, left column). A via of another net in a region just
 # gets an antipad; the router taps each pad to its own net's region.
 IN2_REGIONS = {
-    # USB 5 V: J2, ESD U5, VBUS caps, mux VBUS input
+    # USB 5 V: J2, ESD U5, VBUS caps
     "VBUS": [(0.3, 22.7), (11.6, 22.7), (11.6, 33.7), (0.3, 33.7)],
-    # mux output: buck input (U2, C6, C7), LDO input (U3, C12), C5
-    "VSYS": [(8.3, 13.9), (19.3, 13.9), (19.3, 33.7), (11.6, 33.7),
+    # mux output: buck input (U2, C6, C7), LDO input (U3, C12), C5.
+    # Kept off the buck output (L1, C10) so those reach +3V3.
+    "VSYS": [(8.3, 17.0), (11.3, 17.0), (11.3, 18.6), (18.3, 18.6), (18.3, 20.2),
+             (21.9, 20.2), (21.9, 23.9), (15.5, 23.9), (15.5, 33.7), (11.6, 33.7),
              (11.6, 22.7), (8.3, 22.7)],
-    # appliance input after the diodes: D1-D3, C1, C2
-    "VIN_APP": [(19.3, 20.7), (27.0, 20.7), (27.0, 33.7), (19.3, 33.7)],
-    # bus 5 V: LDO output, GEA3/GEA2 5 V side, ESD U6, under J1
-    "5V_BUS": [(23.0, 7.8), (43.7, 7.8), (43.7, 33.7), (27.0, 33.7),
-               (27.0, 20.7), (19.3, 20.7), (19.3, 16.9), (23.0, 16.9)],
+    # appliance input after the diodes: D1-D3, C1, C2, dividers
+    "VIN_APP": [(21.9, 20.2), (27.0, 20.2), (27.0, 33.7), (15.5, 33.7),
+                (15.5, 23.9), (21.9, 23.9)],
+    # bus 5 V: LDO output, GEA3 5 V side, ESD U6, under J1
+    "5V_BUS": [(23.0, 7.8), (32.2, 7.8), (32.2, 14.3), (43.7, 14.3), (43.7, 33.7),
+               (27.0, 33.7), (27.0, 20.2), (18.3, 20.2), (18.3, 16.9), (23.0, 16.9)],
 }
+# +3V3 gets the rest of In2 (module, switches, left column, GEA2 corner).
+# It is drawn as the explicit remainder, not as a background under the
+# other regions, so the router's plane model matches the real fill.
 
 # JLC04161H-7628 (JLC standard 4-layer, 1.6 mm).
 STACKUP = """\t\t(stackup
@@ -219,7 +233,7 @@ def circle_pts(x, y, d, n=32):
             for i in range(n)]
 
 
-def zone(board, layer, net, pts, prio=0, name=None):
+def zone(board, layer, net, pts, prio=0, name=None, solid=False):
     z = pcbnew.ZONE(board)
     z.SetLayer(layer)
     z.SetNet(net)
@@ -227,7 +241,10 @@ def zone(board, layer, net, pts, prio=0, name=None):
     z.SetMinThickness(mm(0.2))
     z.SetThermalReliefGap(mm(0.25))
     z.SetThermalReliefSpokeWidth(mm(0.3))
-    z.SetPadConnection(pcbnew.ZONE_CONNECTION_THT_THERMAL)  # SMD pads solid
+    # SMD pads solid; THT pads thermal on the outer layers (hand soldering),
+    # solid on the inner planes (J1 pins are too dense for thermal spokes)
+    z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL if solid
+                       else pcbnew.ZONE_CONNECTION_THT_THERMAL)
     z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
     z.SetZoneName(name or f"{net.GetNetname()}_{board.GetLayerName(layer)}")
     ol = z.Outline()
@@ -271,27 +288,10 @@ def text(board, s, x, y, size, layer=pcbnew.F_SilkS):
 
 def tooling_hole(board, i, x, y):
     """JLC tooling hole: NPTH footprint, board-only (not in schematic/BOM/CPL)."""
-    fp = pcbnew.FOOTPRINT(board)
+    fp = load_fp("geospring:JLC_ToolingHole_1.152mm")
     fp.SetReference(f"TH{i}")
-    fp.SetValue("JLC_tooling_1.152")
-    fp.SetFPID(pcbnew.LIB_ID("geospring", "JLC_ToolingHole_1.152mm"))
-    pad = pcbnew.PAD(fp)
-    pad.SetAttribute(pcbnew.PAD_ATTRIB_NPTH)
-    pad.SetShape(pcbnew.PAD_SHAPE_CIRCLE)
-    pad.SetSize(pcbnew.VECTOR2I(mm(TOOL_D), mm(TOOL_D)))
-    pad.SetDrillSize(pcbnew.VECTOR2I(mm(TOOL_D), mm(TOOL_D)))
-    pad.SetLayerSet(pad.UnplatedHoleMask())
-    pad.SetLocalSolderMaskMargin(mm(TOOL_MASK))
-    fp.Add(pad)
     board.Add(fp)
     fp.SetPosition(pt(x, y))
-    fp.SetBoardOnly(True)
-    fp.SetExcludedFromBOM(True)
-    fp.SetExcludedFromPosFiles(True)
-    fp.Reference().SetVisible(False)
-    fp.Reference().SetLayer(pcbnew.F_Fab)
-    fp.Value().SetVisible(False)
-    fp.Value().SetLayer(pcbnew.F_Fab)
     keepout(board, [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu],
             circle_pts(x, y, TOOL_KO, 16), f"KO_TH{i}", pours=True)
 
@@ -339,8 +339,39 @@ def patch_stackup(path):
     open(path, "w", encoding="utf-8").write(s)
 
 
+# Fixed, locked tracks routed before the autorouter. U1 (TPS2121) has 0.5 mm
+# pitch with GND pins between signal pins; the router does not escape it
+# reliably. Each entry: (ref, pad, bends [(x, y)], ref, pad), F.Cu, 0.2 mm.
+PREROUTE = [
+    ("U1", "9", [(12.7, 22.25), (12.1, 22.85)], "R8", "2"),     # PWR_SRC
+    ("U1", "10", [(13.2, 22.35), (13.45, 22.6)], "R7", "1"),    # ILM
+    ("U1", "11", [(13.7, 22.25), (14.55, 23.1)], "C4", "1"),    # MUX_SS
+    # GEA2 (DNP) bus node: the resistor grid is too dense for the router
+    ("R22", "1", [], "R24", "1"),                               # GEA2_BUS
+    ("R23", "1", [], "R24", "1"),                               # GEA2_BUS
+]
+
+
+def preroute(board):
+    for r1, p1, bends, r2, p2 in PREROUTE:
+        a = board.FindFootprintByReference(r1).FindPadByNumber(p1)
+        b = board.FindFootprintByReference(r2).FindPadByNumber(p2)
+        assert a.GetNetCode() == b.GetNetCode(), (r1, p1, r2, p2)
+        path = [a.GetPosition()] + [pt(x, y) for x, y in bends] + [b.GetPosition()]
+        for s, e in zip(path, path[1:]):
+            t = pcbnew.PCB_TRACK(board)
+            t.SetStart(s)
+            t.SetEnd(e)
+            t.SetWidth(mm(0.2))
+            t.SetLayer(pcbnew.F_Cu)
+            t.SetNet(a.GetNet())
+            t.SetLocked(True)
+            board.Add(t)
+
+
 # ---------------------------------------------------------------- check
 EDGE_PARTS = {"J1", "J2"}          # flush with the front edge by design
+PAD_EDGE = 0.5                     # mm, JLC PCBA pad-to-edge minimum
 
 
 def poly(fp):
@@ -393,6 +424,13 @@ def check(board):
             if (bb.GetLeft() < mm(OX) or bb.GetTop() < mm(OY)
                     or bb.GetRight() > mm(OX + W) or bb.GetBottom() > mm(OY + H)):
                 bad.append(f"{a.GetReference()} off board")
+            # JLC PCBA: pads >= 0.5 mm from the board edge (J1/J2 excepted)
+            for p in a.Pads():
+                pb = p.GetBoundingBox()
+                d = min(pb.GetLeft() - mm(OX), pb.GetTop() - mm(OY),
+                        mm(OX + W) - pb.GetRight(), mm(OY + H) - pb.GetBottom())
+                if d < mm(PAD_EDGE):
+                    bad.append(f"{a.GetReference()}.{p.GetNumber()} pad {d / 1e6:.2f} mm from edge")
     print("placement check: " + ("OK" if not bad else f"{len(bad)} problems"))
     for b in bad:
         print("  " + b)
@@ -453,27 +491,17 @@ def main():
             n = pad.GetNumber()
             if n and (ref, n) in pins:
                 pad.SetNet(nets[pins[(ref, n)].split("/")[-1]])
+    preroute(board)
     all_cu = [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu]
     for i, (x, y) in enumerate(HOLES, 1):
-        h = load_fp("MountingHole:MountingHole_3.2mm_M3")
+        h = load_fp("geospring:MountingHole_3.3mm_M3_NPTH")
         h.SetReference(f"H{i}")
-        h.SetValue("M3")
-        for p in h.Pads():
-            p.SetDrillSize(pcbnew.VECTOR2I(mm(HOLE_D), mm(HOLE_D)))
-            p.SetSize(pcbnew.VECTOR2I(mm(HOLE_D), mm(HOLE_D)))
         board.Add(h)
         h.SetPosition(pt(x, y))
-        h.SetExcludedFromBOM(True)
-        h.SetExcludedFromPosFiles(True)
-        h.SetBoardOnly(True)
-        h.Reference().SetVisible(False)
-        h.Value().SetVisible(False)
         # no signal copper inside the screw-head / boss area; GND pour allowed
         keepout(board, all_cu, circle_pts(x, y, HOLE_CU_KO), f"KO_H{i}_cu")
         keepout(board, [pcbnew.In2_Cu], circle_pts(x, y, HOLE_CU_KO), f"KO_H{i}_in2",
                 pours=True)
-        keepout(board, [pcbnew.F_Cu], circle_pts(x, y, HOLE_PART_KO), f"KO_H{i}_parts",
-                tracks=False, vias=False, parts=True)
     for i, (x, y) in enumerate(TOOLING, 1):
         tooling_hole(board, i, x, y)
     for s, x, y, sz in LABELS:
@@ -482,11 +510,25 @@ def main():
     rect = [(m, m), (W - m, m), (W - m, H - m), (m, H - m)]
     gnd = nets["GND"]
     zone(board, pcbnew.F_Cu, gnd, rect)
-    zone(board, pcbnew.In1_Cu, gnd, rect)
+    zone(board, pcbnew.In1_Cu, gnd, rect, solid=True)
     zone(board, pcbnew.B_Cu, gnd, rect)
-    zone(board, pcbnew.In2_Cu, nets["+3V3"], rect, prio=0)
+    rest = pcbnew.SHAPE_POLY_SET()
+    rest.NewOutline()
+    for x, y in rect:
+        rest.Append(mm(OX + x), mm(OY + y))
+    for pts in IN2_REGIONS.values():
+        r = pcbnew.SHAPE_POLY_SET()
+        r.NewOutline()
+        for x, y in pts:
+            r.Append(mm(OX + x), mm(OY + y))
+        rest.BooleanSubtract(r)
+    for i in range(rest.OutlineCount()):
+        o = rest.Outline(i)
+        zone(board, pcbnew.In2_Cu, nets["+3V3"],
+             [(pcbnew.ToMM(o.CPoint(k).x) - OX, pcbnew.ToMM(o.CPoint(k).y) - OY)
+              for k in range(o.PointCount())], prio=0, name=f"+3V3_In2_{i}", solid=True)
     for k, (net, pts) in enumerate(IN2_REGIONS.items(), 1):
-        zone(board, pcbnew.In2_Cu, nets[net], pts, prio=k)
+        zone(board, pcbnew.In2_Cu, nets[net], pts, prio=k, solid=True)
     board.Save(OUT)
     patch_stackup(OUT)
     write_project()

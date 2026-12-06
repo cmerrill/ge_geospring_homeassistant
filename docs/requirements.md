@@ -134,7 +134,7 @@ Connected to the heater with a standard straight Ethernet patch cable
 | P-3 | Prefer JLC Basic parts; keep Extended parts as few as practical. |
 | P-4 | Every part in stock at LCSC with ≥ 100 pcs at order time; note an alternate for each IC. |
 | P-5 | Board ≥ 10 × 10 mm (Economic minimum). No panel or rails needed. |
-| P-6 | PCB: 2-layer, 1.6 mm, FR-4, HASL lead-free or ENIG, green or black. 4-layer only if needed. |
+| P-6 | PCB: **4-layer** (user decision, 2026-12-06), JLC standard stackup JLC04161H-7628, 1.6 mm, FR-4, HASL lead-free or ENIG, green or black. In1 solid GND; In2 power planes (+3V3, VSYS, VBUS, VIN_APP, 5V_BUS). JLC Economic PCBA accepts 2/4/6 layers with standard stackup (jlcpcb.com PCBA capabilities, checked 2026-12-06). Was: 2-layer, 4-layer only if needed. |
 | P-7 | RJ45 jack: SMT preferred. If THT, JLC hand-solder (adds per-joint and $3.58 labor). |
 | P-8 | Quantity: JLC minimums (5 PCBs, 2 assembled). Buy ME BOM items for 2 units. |
 

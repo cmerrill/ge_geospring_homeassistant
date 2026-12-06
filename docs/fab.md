@@ -7,13 +7,26 @@ Rebuild with `"C:/Program Files/KiCad/10.0/bin/python.exe" -I tools/fab.py`.
 
 | File | Use at JLCPCB |
 |---|---|
-| `geospring_adapter_gerbers.zip` | PCB order: 2 layers, 56 × 44 mm, 1.6 mm, HASL lead-free or ENIG, any mask colour |
+| `geospring_adapter_gerbers.zip` | PCB order: **4 layers**, 44 × 34 mm, 1.6 mm, stackup **JLC04161H-7628**, HASL lead-free or ENIG, any mask colour. Via covering: tented (no via-in-pad) |
 | `bom_jlc.csv` | PCBA BOM (31 lines, 63 parts) |
 | `cpl_jlc.csv` | PCBA placement (63 parts, top side) |
 | `hand_assembly.csv` | J1 RJ45 (C385834): solder by hand after PCBA |
 | `check.txt` | Output of the checks in section 2 |
 
 PCBA settings: **Economic**, top side, quantity 2 (P-8 minimum is 2).
+JLC Economic PCBA accepts 2/4/6-layer boards with the standard stackup,
+0.8–1.6 mm, single-sided placement (jlcpcb.com PCBA capabilities, checked
+2026-12-06). Fiducials and edge rails are not needed for Economic.
+
+**Tooling holes.** Economic PCBA needs tooling holes. The board has two:
+TH1 (1.6, 1.7) and TH2 (31.0, 16.9), Ø1.152 mm NPTH, mask +0.148 mm, with a
+0.5 mm copper keep-out on all layers. If JLC asks, answer that the tooling
+holes are already on the board. Do not let JLC add its own.
+
+**J1 option.** JLC lists Economic PCBA as "single-sided placement
+(SMT/Thru-hole)", and THT parts are soldered by wave/selective or hand
+soldering. So JLC can fit J1 in the same order. The default stays hand
+assembly (below), because it keeps the order SMT-only and cheap.
 Buy one J1 (LCSC C385834) with the order, or add it to the LCSC cart.
 
 ## 2. Checks done by `tools/fab.py`
@@ -21,11 +34,12 @@ Buy one J1 (LCSC C385834) with the order, or add it to the LCSC cart.
 | Check | Result |
 |---|---|
 | DRC with schematic parity | 0 violations, 0 unconnected, 0 parity issues |
-| Gerber set | 8 layers + PTH/NPTH drill + drill maps + job file |
-| Drill | PTH: 0.3 mm vias, 0.8 mm USB-C shell, 0.914 mm RJ45 pins. NPTH: 3 × 2.2 mm (M2), 2 × 3.4 mm (RJ45 pegs), 2 × 0.6 mm (USB-C pegs) |
+| Gerber set | 10 layers (F.Cu, In1.Cu, In2.Cu, B.Cu, paste, silk, mask, edge) + PTH/NPTH drill + drill maps + job file |
+| Drill | PTH: 0.3 mm vias, USB-C shell, 0.914 mm RJ45 pins. NPTH: 3 × 3.3 mm (M3), 2 × 1.152 mm (tooling), 2 × 3.4 mm (RJ45 pegs), 2 × 0.6 mm (USB-C pegs) |
+| Tooling holes | 2 × TH, Ø1.152 NPTH (count and diameter checked) |
 | BOM refs = CPL refs | Match (63) |
 | LCSC id on every BOM line | Yes |
-| Excluded | DNP: C25–C27, D8, Q1, R21–R24, U9, U10 (GEA2). Not on BOM: TP1–TP4, H1–H3. Hand: J1 |
+| Excluded | DNP: C25–C27, D8, Q1, R21–R24, U9, U10 (GEA2). Not on BOM: TP1–TP4 (bottom pads), H1–H3, TH1–TH2. Hand: J1 |
 
 ## 3. Rotation and polarity review
 
