@@ -93,7 +93,7 @@ ol{margin:0;padding-left:22px}li{margin-bottom:8px}
    <a href="#phase-5">Phase 5 · schematic</a>
    <a href="#phase-4">Phase 4 · block diagram ✓</a>
   </nav>
-  <div class="ask"><b>Decisions needed:</b> (1) pick the antenna (the module is W.FL / MHF III, not U.FL); (2) approve the schematic, board, enclosure and fab package below, or send changes. You place the JLCPCB order.</div>
+  <div class="ask"><b>Decisions needed:</b> approve the schematic, board, enclosure and fab package below, or send changes. You place the JLCPCB order.</div>
  </div>
 </header>
 
@@ -102,10 +102,11 @@ ol{margin:0;padding-left:22px}li{margin-bottom:8px}
   <div class="panel">
    <h2>Needs your attention</h2>
    <ol>
-    <li><b>Antenna connector (decision).</b> The ESP32-C6-MINI-1U has a 3rd-generation W.FL / MHF III / AMMC receptacle, not U.FL. The approved Molex 146153 has an MHF1 (U.FL) plug, so it does not mate. Proposed: an FPC antenna with a W.FL / MHF III plug (Espressif's certified antenna is TFPD08H10060011, ≤ 2.33 dBi). Fallback: keep the Molex and add an MHF III-to-U.FL adapter jumper. See docs/me-bom.md note A.</li>
+    <li><b>Antenna: option (a) chosen.</b> FPC with a W.FL / MHF III plug, no adapter. Default: Kyocera AVX 1003893FT in the MHF III variant (DigiKey/Mouser; the stock U.FL variants do not mate). Preferred if obtainable: Espressif-certified TFPD08H10060011 (no public drawing). Ribs fit a 40 × 8 mm FPC. You buy it separately (docs/me-bom.md note A).</li>
     <li><b>Routing is automatic.</b> DRC is clean, but nobody has hand-polished it. In1 is now solid GND under every signal; plane taps are short 0.2 mm stubs. Look at the copper and plane views below.</li>
     <li><b>JLC preview.</b> Before paying, check D4/D5 polarity and IC rotations in JLC's placement preview. The CPL needs no rotation offsets by design (all ICs use JLC's own footprints).</li>
-    <li><b>Enclosure fit is modelled, not printed.</b> The hinge lip, screw pilot holes (Ø2.5 mm) and clearances need a test print. Buy 2 × M3×6 and 1 × M3×12 thread-forming screws for plastic (docs/me-bom.md).</li>
+    <li><b>Enclosure fit is modelled, not printed.</b> The hinge lip, screw pilot holes (Ø2.5 mm) and clearances need a test print. Buy 2 × M3×6 and 1 × M3×12 thread-forming screws for plastic (docs/me-bom.md). USB-C overmold clearance is 0.29 mm per side: very thick overmolds may not fit.</li>
+    <li><b>USB impedance is not controlled by JLC.</b> The pair is designed for 90 Ω (0.33 / 0.20 mm over In1); expect ±10–15 %. Fine for USB full speed.</li>
    </ol>
   </div>
   <div class="panel">
@@ -116,15 +117,18 @@ ol{margin:0;padding-left:22px}li{margin-bottom:8px}
      <tr><td><span class="tag chg">2 → 4 layers</span></td><td>Your request. In1 solid GND; In2 split power planes (+3V3, VSYS, VBUS, VIN_APP, 5V_BUS). Requirement P-6 updated.</td></tr>
      <tr><td><span class="tag chg">Board 56×44 → 44×34 mm</span></td><td>Your request: dense blocks, free use of vias, silk not used for placement. −39 % area. Vendor reference layouts followed per block (docs/pcb-plan.md §3).</td></tr>
      <tr><td><span class="tag chg">JLC tooling holes</span></td><td>Economic PCBA needs them. TH1/TH2, Ø1.152 mm NPTH; fab.py checks them.</td></tr>
-     <tr><td><span class="tag chg">Enclosure 61×61×23 → 49×51×20 mm</span></td><td>Your request. Board held by 2 × M3 screws; lid by a back hinge lip and 1 × M3 screw.</td></tr>
+     <tr><td><span class="tag chg">Enclosure 61×61×23 → 49×51×23 mm</span></td><td>Your request. Board held by 2 × M3 screws; lid by a back hinge lip and 1 × M3 screw. Height set by the 12.7 mm RJ45.</td></tr>
+     <tr><td><span class="tag chg">3D model audit</span></td><td>You spotted J1 sunk 3.2 mm into the board. tools/audit_3d.py checked every model against its datasheet height; J1, J2, D1–D3, D6–D8, L1, U2, U5 offsets fixed. The fit check now flags any part sunk into the PCB.</td></tr>
+     <tr><td><span class="tag chg">USB as a 90 Ω pair</span></td><td>Your request. 0.33 / 0.20 mm, coupled section on B.Cu over an In2 GND strip, 4 signal vias as 2 symmetric pairs with GND return vias, 0 skew on the coupled section. DRC rules in geospring_adapter.kicad_dru.</td></tr>
+     <tr><td><span class="tag chg">Cables, lead-ins, print check</span></td><td>Your requests. Mated RJ45 (with boot) and USB-C overmold envelopes: 0 overlap. Every hole has a lead-in (table in docs/enclosure.md §5). FDM check: no supports needed, no thin walls.</td></tr>
      <tr><td><span class="tag chg">ESP32 NC pins → no_connect</span></td><td>The seven stacked NC pins formed one net, and the router joined them. Now each is its own unconnected pin. 0 differences against the Phase 5 netlist baseline otherwise.</td></tr>
      <tr><td><span class="tag chg">U6 footprint → JLC SOT-23-6</span></td><td>KiCad's SOT-23-6 is 180° from JLC's reference. JLC's own footprint removes the CPL rotation offset. Same pins and nets.</td></tr>
      <tr><td><span class="tag chg">USB-C flush with edge</span></td><td>The receptacle face sat 1.2 mm inside the board edge. Moved so the plug reaches it through the enclosure wall.</td></tr>
      <tr><td><span class="tag chg">USB-C footprint silk</span></td><td>Three silk lines ran off the board edge. Removed from the project copy.</td></tr>
-     <tr><td><span class="tag chg">ME BOM antenna</span></td><td>See item 1 on the left.</td></tr>
+     <tr><td><span class="tag chg">Antenna decided</span></td><td>Option (a); see item 1 on the left.</td></tr>
     </tbody>
    </table>
-   <p class="foot" style="margin-top:10px">EE and ME agents worked in parallel through docs/ee-me-interface.md. Commits: ed1bb5b, a384872 (PCB); 825d133, 3305b21, 8f5bb8b (enclosure). 2-layer draft kept as tag rev-A-2layer-draft.</p>
+   <p class="foot" style="margin-top:10px">EE and ME agents worked in parallel through docs/ee-me-interface.md. Commits: ed1bb5b, a384872, 49ef899 (PCB); 825d133, 3305b21, 8f5bb8b, 9f2ef5d (enclosure). 2-layer draft kept as tag rev-A-2layer-draft.</p>
   </div>
  </div>
 </section>
@@ -135,7 +139,7 @@ ol{margin:0;padding-left:22px}li{margin-bottom:8px}
   <div class="stats">
    <div class="stat"><b>44 × 34</b><span>mm, 4 layers, 1.6 mm</span></div>
    <div class="stat"><b>0 / 0 / 0</b><span>DRC violations / unconnected / parity</span></div>
-   <div class="stat"><b>151</b><span>vias (0.6 / 0.3 mm), 45 GND stitching</span></div>
+   <div class="stat"><b>147</b><span>vias (0.6 / 0.3 mm), 52 GND</span></div>
    <div class="stat"><b>0.2 / 0.5</b><span>mm signal / power tracks</span></div>
    <div class="stat"><b>3 × M3</b><span>holes + 2 JLC tooling holes</span></div>
   </div>
@@ -172,8 +176,10 @@ ol{margin:0;padding-left:22px}li{margin-bottom:8px}
     <tbody>
      <tr><td>Clearance</td><td class="n">0.15 mm (power 0.2 mm)</td></tr>
      <tr><td>Power</td><td>In2 planes carry the current; stubs 0.5 mm (VIN_APP, VBUS, VSYS, SW, RJ_P1/P3), 0.4 mm (3V3, 5V_BUS, GND)</td></tr>
-     <tr><td>USB D+/D−</td><td>Routed as a pair; full speed, no impedance control</td></tr>
+     <tr><td>USB D+/D−</td><td>90 Ω diff pair: 0.33 mm / 0.20 mm gap, 4 vias (2 symmetric pairs + GND return vias), coupled skew 0. Not impedance-controlled by JLC</td></tr>
      <tr><td>GND</td><td>Solid In1; pours on F/B with a 2.5 mm stitching grid</td></tr>
+     <tr><td>Vias</td><td>All 147 tented both sides (fab.py checks board, vias and mask Gerbers)</td></tr>
+     <tr><td>Silk refdes</td><td>68 of 75 top parts, 0.5–0.7 mm text; 7 omitted for space (D4, R7, R10, R15, C8, C20, R22)</td></tr>
      <tr><td>Edge clearance</td><td class="n">copper 0.3 mm; pads ≥ 0.5 mm (not J1/J2)</td></tr>
     </tbody>
    </table>
@@ -186,15 +192,16 @@ ol{margin:0;padding-left:22px}li{margin-bottom:8px}
  <div class="wrap">
   <p class="phase">Phase 8 · housing</p>
   <div class="stats">
-   <div class="stat"><b>49 × 51 × 20</b><span>mm outside (was 61 × 61 × 23)</span></div>
+   <div class="stat"><b>49 × 51 × 23</b><span>mm outside (was 61 × 61 × 23)</span></div>
    <div class="stat"><b>3 × M3</b><span>screws: 2 hold the board, 1 closes the lid</span></div>
    <div class="stat"><b>11 mm</b><span>antenna bay behind the board</span></div>
-   <div class="stat"><b>0</b><span>board parts touching the shell</span></div>
+   <div class="stat"><b>0</b><span>overlaps: board, screws, mated plugs</span></div>
+   <div class="stat"><b>0</b><span>supports needed (FDM check)</span></div>
   </div>
   <div class="panel">
    <div class="tabs" role="tablist" id="mechtabs"></div>
    <div class="sheet" style="background:#fff"><a id="mechlink" target="_blank" rel="noopener"><img id="mechimg" alt=""></a></div>
-   <p class="foot" style="margin-top:10px"><b>Board retention:</b> two M3×6 thread-forming screws through H1/H2 into base bosses (Ø2.5 mm pilot). The board stays fixed with the lid off; two ribs in the bay take plug push. <b>Closure:</b> a plastic lip on the lid skirt hooks under a groove at the back (hook, then swing down); one M3×12 from the base bottom through H3 into a lid post holds the front. No metal within 10 mm of the antenna (nearest screw 10.4 mm). The screw head is recessed and outside the 17 mm Command-strip recess. Snap hooks were rejected: a 0.9 mm hook needs a ≥ 9 mm arm for ≤ 2 % PETG strain. Fit check: 0 overlaps for board, screws, base and lid; 8° free hinge swing (6° needed); negative control finds hits. Option: heat-set insert at H3 (<code>--insert</code>). Source: <code>mech/enclosure.py</code>; print files in <code>mech/out/</code>.</p>
+   <p class="foot" style="margin-top:10px"><b>Board retention:</b> two M3×6 thread-forming screws through H1/H2 into base bosses (Ø2.5 mm pilot). The board stays fixed with the lid off; two ribs in the bay take plug push. <b>Closure:</b> a plastic lip on the lid skirt hooks under a groove at the back (hook, then swing down); one M3×12 from the base bottom through H3 into a lid post holds the front. No metal within 10 mm of the antenna (nearest screw 10.4 mm). The screw head is recessed and clear of the Command-strip area (V-grooves, pull tab sideways). Snap hooks were rejected: a 0.9 mm hook needs a ≥ 9 mm arm for ≤ 2 % PETG strain. Fit check: 0 overlaps for board, screws, base and lid; 8° free hinge swing (6° needed); negative control finds hits. Plugs: RJ45 + latch 0.90 mm, boot 4.9 mm, snagless boot 2.0 mm, USB-C overmold 0.29 mm clearance; the RJ45 latch stays outside the wall for your thumb. Lead-ins on every hole. Print: base floor-down, lid roof-down, no supports; PETG, 0.2 mm, 4 perimeters. Option: heat-set insert at H3 (<code>--insert</code>). Source: <code>mech/enclosure.py</code>; print files in <code>mech/out/</code>.</p>
   </div>
  </div>
 </section>
@@ -500,8 +507,8 @@ const tabs=document.getElementById("tabs"),img=document.getElementById("sheetimg
 const show=i=>{img.src=sheets[i][1];img.alt="Schematic sheet: "+sheets[i][0];lnk.href=sheets[i][1];[...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",i===j))};
 sheets.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.role="tab";b.textContent=s[0];b.onclick=()=>show(i);tabs.appendChild(b)});show(0);
 const gal=(tid,iid,lid,items)=>{const tb=document.getElementById(tid),im=document.getElementById(iid),ln=document.getElementById(lid);const sh=i=>{im.src=items[i][1];im.alt=items[i][0];ln.href=items[i][1];[...tb.children].forEach((b,j)=>b.setAttribute("aria-selected",i===j))};items.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.role="tab";b.textContent=s[0];b.onclick=()=>sh(i);tb.appendChild(b)});sh(0)};
-gal("pcbtabs","pcbimg","pcblink",[["3D top","pcb/3d_top.png"],["3D angle","pcb/3d_iso.png"],["Top copper + silk","pcb/top.svg"],["Bottom copper (mirrored)","pcb/bottom.svg"],["In1 GND plane","pcb/in1_gnd.svg"],["In2 power planes","pcb/in2_power.svg"],["3D bottom","pcb/3d_bottom.png"]]);
-gal("mechtabs","mechimg","mechlink",[["Closed, front","mech/closed_front.png"],["Exploded with board","mech/exploded.png"],["Section: lid screw + hinge","mech/section_h3_hinge.png"],["Hinge detail","mech/section_hinge_detail.png"],["Section: board screw","mech/section_h1_board_screw.png"],["Base with board","mech/base_with_board.png"],["Lid inside","mech/lid_inside.png"],["Closed, back","mech/closed_back.png"],["Base bottom","mech/base_bottom.png"]]);
+gal("pcbtabs","pcbimg","pcblink",[["3D top","pcb/3d_top.png"],["3D angle","pcb/3d_iso.png"],["3D front","pcb/3d_front.png"],["Top copper + silk","pcb/top.svg"],["Bottom copper (X-ray from top)","pcb/bottom.svg"],["In1 GND plane","pcb/in1_gnd.svg"],["In2 power planes","pcb/in2_power.svg"],["3D bottom","pcb/3d_bottom.png"]]);
+gal("mechtabs","mechimg","mechlink",[["Closed, front","mech/closed_front.png"],["Exploded with board","mech/exploded.png"],["Cables plugged in","mech/cables_plugged.png"],["Section: RJ45 plug","mech/section_rj45_plug.png"],["Section: lid screw + hinge","mech/section_h3_hinge.png"],["Hinge detail","mech/section_hinge_detail.png"],["Section: board screw","mech/section_h1_board_screw.png"],["Lead-in: pinhole","mech/section_leadin_pinhole.png"],["Lead-in: H3","mech/section_leadin_h3.png"],["Lead-in: H1","mech/section_leadin_h1.png"],["Print overhangs","mech/print_overhangs.png"],["Base with board","mech/base_with_board.png"],["Lid inside","mech/lid_inside.png"],["Closed, back","mech/closed_back.png"],["Base bottom","mech/base_bottom.png"]]);
 document.querySelectorAll(".stack").forEach(t=>{const h=[...t.querySelectorAll("thead th")].map(x=>x.textContent);t.querySelectorAll("tbody tr").forEach(tr=>[...tr.cells].forEach((c,i)=>c.dataset.l=h[i]||""))});
 }
 </script>
