@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "GeoSpring HA Adapter")
-		(date "2026-12-05")
+		(date "2026-12-06")
 		(rev "A")
 		(company "GeoSpring HA Adapter")
 		(comment 1 "Top level")
@@ -18,39 +18,47 @@
 		(effects
 			(font
 				(size 4 4)
-				(bold yes)
 			)
 			(justify left bottom)
 		)
-		(uuid "ad9c101b-67e5-5e92-a47e-6caa0a257112")
+		(uuid "1440ae57-3da3-5993-aa45-bb9c616314f1")
 	)
 	(text "GE GEA3 (RJ45) to ESP32-C6 for Home Assistant. GEA2 parts are DNP in rev A."
 		(exclude_from_sim no)
-		(at 30 40 0)
+		(at 30 37 0)
 		(effects
 			(font
 				(size 2 2)
-				(bold yes)
 			)
 			(justify left bottom)
 		)
-		(uuid "ee289a96-d8ac-5f17-93d8-8f7302fa9b07")
+		(uuid "70ea102b-2698-5da0-bb01-d1bce53a6884")
 	)
-	(text "Nets cross sheets by global labels. See docs/design-calcs.md for values."
+	(text "Power: USB-C or appliance (RJ45 pins 1/3) -> TPS2121 mux -> VSYS -> 3V3 buck, 5V_BUS LDO."
 		(exclude_from_sim no)
-		(at 30 46 0)
+		(at 30 44 0)
 		(effects
 			(font
 				(size 1.6 1.6)
-				(bold yes)
 			)
 			(justify left bottom)
 		)
-		(uuid "4d406776-af09-59d1-9b9f-aeaf168b945b")
+		(uuid "cbf5a8b3-614a-5dbe-9558-dafbeb50763d")
+	)
+	(text "Netlist source: tools/sch_parts.py. Values: docs/design-calcs.md."
+		(exclude_from_sim no)
+		(at 30 51 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "310bf750-a3de-5c7f-a5b6-96346c00a9a5")
 	)
 	(sheet
-		(at 30 60)
-		(size 45 25)
+		(at 30 70)
+		(size 60 25)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -63,9 +71,9 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "19c9d04b-18c7-575a-a37a-324298bc9df7")
-		(property "Sheetname" "Power"
-			(at 30 59.3 0)
+		(uuid "73e702ca-c42e-5de0-a54d-4d0f1eb0c040")
+		(property "Sheetname" "Appliance input and power mux"
+			(at 30 69.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -73,8 +81,8 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "power.kicad_sch"
-			(at 30 85.6 0)
+		(property "Sheetfile" "input.kicad_sch"
+			(at 30 95.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -91,8 +99,8 @@
 		)
 	)
 	(sheet
-		(at 90 60)
-		(size 45 25)
+		(at 110 70)
+		(size 60 25)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -105,9 +113,9 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "55baf8f3-6957-5972-833f-b73787acc48b")
-		(property "Sheetname" "MCU"
-			(at 90 59.3 0)
+		(uuid "58dc989c-4f61-551d-9907-8c27acdd0387")
+		(property "Sheetname" "Regulators"
+			(at 110 69.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -115,8 +123,8 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "mcu.kicad_sch"
-			(at 90 85.6 0)
+		(property "Sheetfile" "regulators.kicad_sch"
+			(at 110 95.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -133,8 +141,8 @@
 		)
 	)
 	(sheet
-		(at 150 60)
-		(size 45 25)
+		(at 190 70)
+		(size 60 25)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -147,9 +155,9 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "65ea767e-5f55-52f8-a88f-7a08ef3ed0b3")
-		(property "Sheetname" "USB and UI"
-			(at 150 59.3 0)
+		(uuid "55baf8f3-6957-5972-833f-b73787acc48b")
+		(property "Sheetname" "MCU"
+			(at 190 69.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -157,8 +165,8 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "usb_ui.kicad_sch"
-			(at 150 85.6 0)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 190 95.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -175,8 +183,8 @@
 		)
 	)
 	(sheet
-		(at 210 60)
-		(size 45 25)
+		(at 30 120)
+		(size 60 25)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -189,9 +197,9 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "bb64e535-554a-5b09-8495-1322ab210320")
-		(property "Sheetname" "Appliance bus"
-			(at 210 59.3 0)
+		(uuid "aa2dbaa8-8bd6-59e8-9242-28ac9faa1ed1")
+		(property "Sheetname" "USB-C"
+			(at 30 119.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -199,8 +207,8 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "bus.kicad_sch"
-			(at 210 85.6 0)
+		(property "Sheetfile" "usb.kicad_sch"
+			(at 30 145.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -212,6 +220,90 @@
 			(project "geospring_adapter"
 				(path "/ee5fd624-0233-55d5-9146-0235d474a316"
 					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 110 120)
+		(size 60 25)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "8dc45af0-bae1-516e-9ae6-b18bc9acccd5")
+		(property "Sheetname" "Appliance port and GEA3"
+			(at 110 119.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "gea3.kicad_sch"
+			(at 110 145.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "geospring_adapter"
+				(path "/ee5fd624-0233-55d5-9146-0235d474a316"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 190 120)
+		(size 60 25)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "26ebefff-cc2a-57e0-9442-68d643b9155e")
+		(property "Sheetname" "GEA2 (DNP)"
+			(at 190 119.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "gea2.kicad_sch"
+			(at 190 145.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "geospring_adapter"
+				(path "/ee5fd624-0233-55d5-9146-0235d474a316"
+					(page "7")
 				)
 			)
 		)

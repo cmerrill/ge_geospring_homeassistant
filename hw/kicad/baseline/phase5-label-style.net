@@ -1,0 +1,9108 @@
+(export
+	(version "E")
+	(design
+		(source "C:\\Users\\chris\\Documents\\code_projects\\ge_water_heater_homeassistant\\hw\\kicad\\geospring_adapter.kicad_sch")
+		(date "2026-12-05T21:32:36")
+		(tool "Eeschema 10.0.8")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "GeoSpring HA Adapter")
+				(company "GeoSpring HA Adapter")
+				(rev "A")
+				(date "2026-12-05")
+				(source "geospring_adapter.kicad_sch")
+				(comment
+					(number "1")
+					(value "Top level")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "2")
+			(name "/Power/")
+			(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			(title_block
+				(title "GeoSpring HA Adapter")
+				(company "GeoSpring HA Adapter")
+				(rev "A")
+				(date "2026-12-05")
+				(source "power.kicad_sch")
+				(comment
+					(number "1")
+					(value "Power")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "3")
+			(name "/MCU/")
+			(tstamps "/55baf8f3-6957-5972-833f-b73787acc48b/")
+			(title_block
+				(title "GeoSpring HA Adapter")
+				(company "GeoSpring HA Adapter")
+				(rev "A")
+				(date "2026-12-05")
+				(source "mcu.kicad_sch")
+				(comment
+					(number "1")
+					(value "MCU")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "4")
+			(name "/USB and UI/")
+			(tstamps "/65ea767e-5f55-52f8-a88f-7a08ef3ed0b3/")
+			(title_block
+				(title "GeoSpring HA Adapter")
+				(company "GeoSpring HA Adapter")
+				(rev "A")
+				(date "2026-12-05")
+				(source "usb_ui.kicad_sch")
+				(comment
+					(number "1")
+					(value "USB and UI")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "5")
+			(name "/Appliance bus/")
+			(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			(title_block
+				(title "GeoSpring HA Adapter")
+				(company "GeoSpring HA Adapter")
+				(rev "A")
+				(date "2026-12-05")
+				(source "bus.kicad_sch")
+				(comment
+					(number "1")
+					(value "Appliance bus")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "10uF 25V")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C15850")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C15850")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "0e325f8f-870c-5b42-971c-42791861f17e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "100nF 50V")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C307331")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C307331")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "aacf27aa-66ea-5e68-830e-8474f4a33749")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "100nF 16V")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C1525")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C1525")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "5529ed7b-c4df-57b7-8e47-5b97f75866ce")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C4")
+			(value "100nF 16V")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C1525")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C1525")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "a6538b31-4ddf-54a8-b51e-6fc6e14865b7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C5")
+			(value "10uF 25V")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C15850")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C15850")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "24ef3187-e364-5ec7-a6f9-02dad69071c7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C6")
+			(value "10uF 25V")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C15850")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C15850")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "423cf825-46f7-5301-8dee-74cbd6e7acde")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C7")
+			(value "100nF 50V")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C307331")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C307331")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "811dacfe-bd8a-540d-96af-c21323d7715a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C8")
+			(value "100nF 16V")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C1525")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C1525")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "c84754a1-0ff3-56f5-9478-70d1c47ddb01")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C9")
+			(value "10nF 50V")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C15195")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C15195")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "0aa11f21-0458-545e-abc0-dce572a569b2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C10")
+			(value "22uF 25V")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C45783")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C45783")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "331bdaac-831a-5cc2-ad2e-cebd64c99611")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C11")
+			(value "22uF 25V")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C45783")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C45783")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "cdd1bcf4-f8db-5ecb-bb1f-c8c174c06946")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C12")
+			(value "1uF 25V")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C52923")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C52923")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "30d7dec4-5e46-5b11-8f3b-3ca86fda5f76")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C13")
+			(value "10uF 25V")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C15850")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C15850")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "1cecc799-75d4-500a-a541-bf204696b034")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C14")
+			(value "100nF 16V")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C1525")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C1525")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "ad45f1b9-feef-55ea-82b4-b6b6a64431f7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "B5819W")
+			(footprint "JLC-MCP:SOD-123_L2.7-W1.6-LS3.7-RD-1")
+			(fields
+				(field
+					(name "LCSC") "C8598")
+				(field
+					(name "Footprint") "JLC-MCP:SOD-123_L2.7-W1.6-LS3.7-RD-1")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "JLC-MCP-Diodes")
+				(part "B5819W_C8598")
+				(description "1A 40V 600mV@1A 9A Independent SOD-123 Schottky Diodes ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C8598")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C8598")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "923bbe7a-0c02-522f-a641-f959281bb6b8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D2")
+			(value "B5819W")
+			(footprint "JLC-MCP:SOD-123_L2.7-W1.6-LS3.7-RD-1")
+			(fields
+				(field
+					(name "LCSC") "C8598")
+				(field
+					(name "Footprint") "JLC-MCP:SOD-123_L2.7-W1.6-LS3.7-RD-1")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "JLC-MCP-Diodes")
+				(part "B5819W_C8598")
+				(description "1A 40V 600mV@1A 9A Independent SOD-123 Schottky Diodes ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C8598")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C8598")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "1c16ee96-7209-53dc-bef6-2ed41ec1bca9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D3")
+			(value "SMF15A")
+			(footprint "JLC-MCP:SOD-123F_L2.8-W1.8-LS3.7-RD")
+			(fields
+				(field
+					(name "LCSC") "C123802")
+				(field
+					(name "Footprint") "JLC-MCP:SOD-123F_L2.8-W1.8-LS3.7-RD")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "JLC-MCP-Diodes")
+				(part "SMF15A_C123802")
+				(description "15V 18.5V 1uA 200W@10/1000us 24.4V 8.2A@10/1000us TVS Unidirectional SOD-123FL ESD and Surge Protection (TVS/ESD) ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C123802")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C123802")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "e2e17c23-55c8-534d-b4e1-4c56b0f91235")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L1")
+			(value "2.2uH")
+			(footprint "JLC-MCP:IND-SMD_L2.5-W2.0_MHCHL2520")
+			(fields
+				(field
+					(name "LCSC") "C5832372")
+				(field
+					(name "Footprint") "JLC-MCP:IND-SMD_L2.5-W2.0_MHCHL2520")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "JLC-MCP-Inductors")
+				(part "FTC252012S2R2MBCA")
+				(description "2.2uH 3.8A 3A 55mΩ Consumer grade ±20% 1008 Molding Power Inductors ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C5832372")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C5832372")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "165315c5-015f-528d-a0db-94dee1b6e127")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25741")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25741")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "2a0c2279-6d51-54b6-bc73-f21c1d608c9c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "22k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25768")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25768")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "3f10ef64-5a28-5973-bb70-29dba3beb593")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "47k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25792")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25792")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "f10a25fe-ff28-578c-bc73-0fa4186d1edf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "15k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25756")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25756")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "64aa1949-1dd6-5e3e-9ddf-b9d14c29e49b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "33k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25779")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25779")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "91de3abf-b362-5a88-8699-0d9bd74f962a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R6")
+			(value "2.2k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25879")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25879")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "0ed88ce1-3e91-5383-bc21-783dc170f14f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R7")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25741")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25741")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "ddcb8adc-87c8-57ea-9edb-c8efb8e9ba75")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R8")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25744")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25744")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "c5e7eb11-85dc-5ba3-b699-32d17c1e3e3a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R9")
+			(value "47k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25792")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25792")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "06f9581b-4f98-54c1-8c91-86f2836ebf62")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R10")
+			(value "15k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25756")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25756")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "76ee2db6-eaa7-5ec4-b7fa-19500d0305d0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "TPS2121RUXR")
+			(footprint "JLC-MCP:VQFN-HR-12_L2.5-W2.0-P0.50-BL")
+			(fields
+				(field
+					(name "LCSC") "C485916")
+				(field
+					(name "Footprint") "JLC-MCP:VQFN-HR-12_L2.5-W2.0-P0.50-BL")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "JLC-MCP-Misc")
+				(part "TPS2121RUXR")
+				(description "2.8V~22V 200uA 56mΩ VQFN-HR-12(2x2.5) ORing Controllers ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C485916")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C485916")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "5a87ec47-48a0-5a67-9f36-9cc36a3d9e37")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U2")
+			(value "TPS62933DRLR")
+			(footprint "JLC-MCP:SOT-583-8_L2.1-W1.2-P0.50-LS1.6-BR")
+			(fields
+				(field
+					(name "LCSC") "C3200405")
+				(field
+					(name "Footprint") "JLC-MCP:SOT-583-8_L2.1-W1.2-P0.50-LS1.6-BR")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "JLC-MCP-Power")
+				(part "TPS62933DRLR")
+				(description "@(TJ) 1 12uA 2.2MHz 3.8V~30V 3A 800mV~22V Adjustable Buck Buck Built-in Yes SOT-583 DC-DC Converters ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C3200405")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C3200405")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "600fbbdc-f045-5166-9973-9979e18260a5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U3")
+			(value "HT7550-1")
+			(footprint "JLC-MCP:SOT-89_L4.5-W2.5-P1.50-LS4.2-BR")
+			(fields
+				(field
+					(name "LCSC") "C347189")
+				(field
+					(name "Footprint") "JLC-MCP:SOT-89_L4.5-W2.5-P1.50-LS4.2-BR")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "JLC-MCP-Power")
+				(part "HT7550-1_C347189")
+				(description "1 100mA 100mV@(1mA) 30V 3uA 5V Fixed Positive SOT-89 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C347189")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C347189")
+			)
+			(sheetpath
+				(names "/Power/")
+				(tstamps "/19c9d04b-18c7-575a-a37a-324298bc9df7/")
+			)
+			(tstamps "251e0218-016e-57a0-8814-ff137f496a8c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C15")
+			(value "22uF 25V")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C45783")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C45783")
+			)
+			(property
+				(name "Sheetname")
+				(value "MCU")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/MCU/")
+				(tstamps "/55baf8f3-6957-5972-833f-b73787acc48b/")
+			)
+			(tstamps "bcb3409b-8fb4-59df-8071-2b9bf932aa68")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C16")
+			(value "10uF 25V")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C15850")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C15850")
+			)
+			(property
+				(name "Sheetname")
+				(value "MCU")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/MCU/")
+				(tstamps "/55baf8f3-6957-5972-833f-b73787acc48b/")
+			)
+			(tstamps "fb6beb0f-da26-5948-bdcb-fd3322acaeaf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C17")
+			(value "100nF 16V")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C1525")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C1525")
+			)
+			(property
+				(name "Sheetname")
+				(value "MCU")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/MCU/")
+				(tstamps "/55baf8f3-6957-5972-833f-b73787acc48b/")
+			)
+			(tstamps "8d9514f3-b39c-50da-a823-4a36b6159228")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C18")
+			(value "1uF 25V")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C52923")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C52923")
+			)
+			(property
+				(name "Sheetname")
+				(value "MCU")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/MCU/")
+				(tstamps "/55baf8f3-6957-5972-833f-b73787acc48b/")
+			)
+			(tstamps "c3c65288-6d14-5570-b948-9b26e0bb65c7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R11")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25744")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25744")
+			)
+			(property
+				(name "Sheetname")
+				(value "MCU")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/MCU/")
+				(tstamps "/55baf8f3-6957-5972-833f-b73787acc48b/")
+			)
+			(tstamps "eaea9959-8453-59d5-ad8f-d7e7f6b93916")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R12")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25744")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25744")
+			)
+			(property
+				(name "Sheetname")
+				(value "MCU")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/MCU/")
+				(tstamps "/55baf8f3-6957-5972-833f-b73787acc48b/")
+			)
+			(tstamps "b8c0dc93-b327-5494-bd34-fa484d0f991b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U4")
+			(value "ESP32-C6-MINI-1U-H4")
+			(footprint "JLC-MCP:WIFIM-SMD_61P-L13.2-W12.5-P0.80")
+			(fields
+				(field
+					(name "LCSC") "C20627095")
+				(field
+					(name "Footprint") "JLC-MCP:WIFIM-SMD_61P-L13.2-W12.5-P0.80")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "JLC-MCP-MCUs")
+				(part "ESP32-C6-MINI-1U-H4")
+				(description "-105.5dBm -40℃~+105℃ 2.4GHz 20.5dBm 382mA 3V~3.6V 73mA ESP32-C6FH4 Integrated Bluetooth function、Integrated Zigbee function、Support USB interface UART、SDIO、SPI、I2C、GPIO、USB SMD,13.2x12.5mm WiFi Modules ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C20627095")
+			)
+			(property
+				(name "Sheetname")
+				(value "MCU")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C20627095")
+			)
+			(sheetpath
+				(names "/MCU/")
+				(tstamps "/55baf8f3-6957-5972-833f-b73787acc48b/")
+			)
+			(tstamps "3964d1a3-b7bd-5354-b1f8-0d62d733cdb3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "24")
+						)
+						(pin
+							(num "25")
+						)
+						(pin
+							(num "26")
+						)
+						(pin
+							(num "27")
+						)
+						(pin
+							(num "28")
+						)
+						(pin
+							(num "29")
+						)
+						(pin
+							(num "30")
+						)
+						(pin
+							(num "31")
+						)
+						(pin
+							(num "61")
+						)
+						(pin
+							(num "60")
+						)
+						(pin
+							(num "59")
+						)
+						(pin
+							(num "58")
+						)
+						(pin
+							(num "57")
+						)
+						(pin
+							(num "56")
+						)
+						(pin
+							(num "55")
+						)
+						(pin
+							(num "54")
+						)
+						(pin
+							(num "53")
+						)
+						(pin
+							(num "52")
+						)
+						(pin
+							(num "51")
+						)
+						(pin
+							(num "50")
+						)
+						(pin
+							(num "49")
+						)
+						(pin
+							(num "48")
+						)
+						(pin
+							(num "47")
+						)
+						(pin
+							(num "46")
+						)
+						(pin
+							(num "45")
+						)
+						(pin
+							(num "44")
+						)
+						(pin
+							(num "43")
+						)
+						(pin
+							(num "42")
+						)
+						(pin
+							(num "41")
+						)
+						(pin
+							(num "40")
+						)
+						(pin
+							(num "39")
+						)
+						(pin
+							(num "38")
+						)
+						(pin
+							(num "37")
+						)
+						(pin
+							(num "36")
+						)
+						(pin
+							(num "35")
+						)
+						(pin
+							(num "34")
+						)
+						(pin
+							(num "33")
+						)
+						(pin
+							(num "32")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C19")
+			(value "10uF 25V")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C15850")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C15850")
+			)
+			(property
+				(name "Sheetname")
+				(value "USB and UI")
+			)
+			(property
+				(name "Sheetfile")
+				(value "usb_ui.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/USB and UI/")
+				(tstamps "/65ea767e-5f55-52f8-a88f-7a08ef3ed0b3/")
+			)
+			(tstamps "666381ac-bd49-502d-8622-5294e075cac0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C20")
+			(value "100nF 16V")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C1525")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C1525")
+			)
+			(property
+				(name "Sheetname")
+				(value "USB and UI")
+			)
+			(property
+				(name "Sheetfile")
+				(value "usb_ui.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/USB and UI/")
+				(tstamps "/65ea767e-5f55-52f8-a88f-7a08ef3ed0b3/")
+			)
+			(tstamps "da9a1768-27e7-5f04-8e99-c4d50709692a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D4")
+			(value "Red")
+			(footprint "LED_SMD:LED_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C2286")
+				(field
+					(name "Footprint") "LED_SMD:LED_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "LED")
+				(description "Light emitting diode")
+			)
+			(property
+				(name "LCSC")
+				(value "C2286")
+			)
+			(property
+				(name "Sheetname")
+				(value "USB and UI")
+			)
+			(property
+				(name "Sheetfile")
+				(value "usb_ui.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "LED diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "LED* LED_SMD:* LED_THT:*")
+			)
+			(sheetpath
+				(names "/USB and UI/")
+				(tstamps "/65ea767e-5f55-52f8-a88f-7a08ef3ed0b3/")
+			)
+			(tstamps "b7e09c5b-ce35-55be-b317-8bd7a874451d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D5")
+			(value "Green")
+			(footprint "LED_SMD:LED_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C12624")
+				(field
+					(name "Footprint") "LED_SMD:LED_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "LED")
+				(description "Light emitting diode")
+			)
+			(property
+				(name "LCSC")
+				(value "C12624")
+			)
+			(property
+				(name "Sheetname")
+				(value "USB and UI")
+			)
+			(property
+				(name "Sheetfile")
+				(value "usb_ui.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "LED diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "LED* LED_SMD:* LED_THT:*")
+			)
+			(sheetpath
+				(names "/USB and UI/")
+				(tstamps "/65ea767e-5f55-52f8-a88f-7a08ef3ed0b3/")
+			)
+			(tstamps "f90a78f2-494e-52a9-a7db-23ef356ffcaa")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "TYPE-C-31-M-12")
+			(footprint "JLC-MCP:USB-C_SMD-TYPE-C-31-M-12_1")
+			(fields
+				(field
+					(name "LCSC") "C165948")
+				(field
+					(name "Footprint") "JLC-MCP:USB-C_SMD-TYPE-C-31-M-12_1")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "JLC-MCP-Connectors")
+				(part "TYPE-C-31-M-12")
+				(description "1 10,000 cycles 16P 20V 5A 7.35mm Female Surface Mount, Right Angle Type-C SMD USB Connectors ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C165948")
+			)
+			(property
+				(name "Sheetname")
+				(value "USB and UI")
+			)
+			(property
+				(name "Sheetfile")
+				(value "usb_ui.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C165948")
+			)
+			(sheetpath
+				(names "/USB and UI/")
+				(tstamps "/65ea767e-5f55-52f8-a88f-7a08ef3ed0b3/")
+			)
+			(tstamps "c89ea3a6-1671-50c4-98dd-8c60482e388c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "A1B12")
+						)
+						(pin
+							(num "A4B9")
+						)
+						(pin
+							(num "B8")
+						)
+						(pin
+							(num "A5")
+						)
+						(pin
+							(num "B7")
+						)
+						(pin
+							(num "A6")
+						)
+						(pin
+							(num "A7")
+						)
+						(pin
+							(num "B6")
+						)
+						(pin
+							(num "A8")
+						)
+						(pin
+							(num "B5")
+						)
+						(pin
+							(num "B4A9")
+						)
+						(pin
+							(num "B1A12")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R13")
+			(value "5.1k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25905")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25905")
+			)
+			(property
+				(name "Sheetname")
+				(value "USB and UI")
+			)
+			(property
+				(name "Sheetfile")
+				(value "usb_ui.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/USB and UI/")
+				(tstamps "/65ea767e-5f55-52f8-a88f-7a08ef3ed0b3/")
+			)
+			(tstamps "1dbff236-943f-58f8-8ebe-b9a2ae5daff9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R14")
+			(value "5.1k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25905")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25905")
+			)
+			(property
+				(name "Sheetname")
+				(value "USB and UI")
+			)
+			(property
+				(name "Sheetfile")
+				(value "usb_ui.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/USB and UI/")
+				(tstamps "/65ea767e-5f55-52f8-a88f-7a08ef3ed0b3/")
+			)
+			(tstamps "d416a351-c936-5180-8ee6-2d6044acccdc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R15")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C11702")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C11702")
+			)
+			(property
+				(name "Sheetname")
+				(value "USB and UI")
+			)
+			(property
+				(name "Sheetfile")
+				(value "usb_ui.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/USB and UI/")
+				(tstamps "/65ea767e-5f55-52f8-a88f-7a08ef3ed0b3/")
+			)
+			(tstamps "4525220c-d060-5bf6-acab-f7fba1a5e4e0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R16")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C11702")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C11702")
+			)
+			(property
+				(name "Sheetname")
+				(value "USB and UI")
+			)
+			(property
+				(name "Sheetfile")
+				(value "usb_ui.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/USB and UI/")
+				(tstamps "/65ea767e-5f55-52f8-a88f-7a08ef3ed0b3/")
+			)
+			(tstamps "7ead4500-4637-5014-8def-a7e82eb73b37")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW1")
+			(value "RESET")
+			(footprint "JLC-MCP:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5")
+			(fields
+				(field
+					(name "LCSC") "C318884")
+				(field
+					(name "Footprint") "JLC-MCP:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "JLC-MCP-ICs")
+				(part "TS-1187A-B-A-B")
+				(description "1.5mm 1.6N 100,000 cycles 12V 5.1mm 5.1mm 50mA Gold No Round Button SPST Surface Mount,Vertical Without Bracket SMD-4P,5.1x5.1mm Tactile Switches ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C318884")
+			)
+			(property
+				(name "Sheetname")
+				(value "USB and UI")
+			)
+			(property
+				(name "Sheetfile")
+				(value "usb_ui.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C318884")
+			)
+			(sheetpath
+				(names "/USB and UI/")
+				(tstamps "/65ea767e-5f55-52f8-a88f-7a08ef3ed0b3/")
+			)
+			(tstamps "97298fea-4eb4-54e5-b3a3-ce58de80e6a6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW2")
+			(value "BOOT")
+			(footprint "JLC-MCP:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5")
+			(fields
+				(field
+					(name "LCSC") "C318884")
+				(field
+					(name "Footprint") "JLC-MCP:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "JLC-MCP-ICs")
+				(part "TS-1187A-B-A-B")
+				(description "1.5mm 1.6N 100,000 cycles 12V 5.1mm 5.1mm 50mA Gold No Round Button SPST Surface Mount,Vertical Without Bracket SMD-4P,5.1x5.1mm Tactile Switches ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C318884")
+			)
+			(property
+				(name "Sheetname")
+				(value "USB and UI")
+			)
+			(property
+				(name "Sheetfile")
+				(value "usb_ui.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C318884")
+			)
+			(sheetpath
+				(names "/USB and UI/")
+				(tstamps "/65ea767e-5f55-52f8-a88f-7a08ef3ed0b3/")
+			)
+			(tstamps "f3874d81-6b22-543d-a3b5-603dfad17464")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP1")
+			(value "U0TXD")
+			(footprint "TestPoint:TestPoint_Pad_D1.0mm")
+			(fields
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.0mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "USB and UI")
+			)
+			(property
+				(name "Sheetfile")
+				(value "usb_ui.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/USB and UI/")
+				(tstamps "/65ea767e-5f55-52f8-a88f-7a08ef3ed0b3/")
+			)
+			(tstamps "259de662-13c4-5ba5-bd2d-49cc300f1b0f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP2")
+			(value "U0RXD")
+			(footprint "TestPoint:TestPoint_Pad_D1.0mm")
+			(fields
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.0mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "USB and UI")
+			)
+			(property
+				(name "Sheetfile")
+				(value "usb_ui.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/USB and UI/")
+				(tstamps "/65ea767e-5f55-52f8-a88f-7a08ef3ed0b3/")
+			)
+			(tstamps "82f683a3-b66a-5c66-8c7e-c52a4ef83e24")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP3")
+			(value "3V3")
+			(footprint "TestPoint:TestPoint_Pad_D1.0mm")
+			(fields
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.0mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "USB and UI")
+			)
+			(property
+				(name "Sheetfile")
+				(value "usb_ui.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/USB and UI/")
+				(tstamps "/65ea767e-5f55-52f8-a88f-7a08ef3ed0b3/")
+			)
+			(tstamps "62d93753-968d-5746-90b8-521bd670a8a0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP4")
+			(value "GND")
+			(footprint "TestPoint:TestPoint_Pad_D1.0mm")
+			(fields
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.0mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "USB and UI")
+			)
+			(property
+				(name "Sheetfile")
+				(value "usb_ui.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/USB and UI/")
+				(tstamps "/65ea767e-5f55-52f8-a88f-7a08ef3ed0b3/")
+			)
+			(tstamps "a49689a3-5b79-5928-bb87-e068cb99f125")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U5")
+			(value "USBLC6-2SC6")
+			(footprint "JLC-MCP:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL")
+			(fields
+				(field
+					(name "LCSC") "C2687116")
+				(field
+					(name "Footprint") "JLC-MCP:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "JLC-MCP-Diodes")
+				(part "USBLC6-2SC6_C2687116")
+				(description "0.35pF、0.8pF 100nA 150W@8/20us 15V 2 5V 6A@8/20us 6V ESD SOT-23-6 ESD and Surge Protection (TVS/ESD) ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C2687116")
+			)
+			(property
+				(name "Sheetname")
+				(value "USB and UI")
+			)
+			(property
+				(name "Sheetfile")
+				(value "usb_ui.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C2687116")
+			)
+			(sheetpath
+				(names "/USB and UI/")
+				(tstamps "/65ea767e-5f55-52f8-a88f-7a08ef3ed0b3/")
+			)
+			(tstamps "be712601-6a5e-5357-a4b7-c8d7e723559e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C21")
+			(value "100nF 16V")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C1525")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C1525")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "9f78ceb9-7c80-5a66-bb85-e5e73beac6c5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C22")
+			(value "100nF 16V")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C1525")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C1525")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "9ccd0dae-91bd-558f-94c2-e37b70c07a0c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C23")
+			(value "100nF 16V")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C1525")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C1525")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "ff1c1052-7e56-5e75-a129-fcd46f1477bc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C24")
+			(value "100nF 16V")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C1525")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C1525")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "bbb5a5bb-459a-592a-b335-8d325fa8cfc2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C25")
+			(value "100nF 16V")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C1525")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C1525")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "5e432e15-c2e6-55db-9554-feb0a1b8c10e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C26")
+			(value "100pF 50V")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C1546")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C1546")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "356b2b5e-07da-5651-a02a-5ebfaf5e54ce")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C27")
+			(value "100nF 16V")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C1525")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C1525")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "29e8b2c5-b236-5f0d-8cfa-657e70376af3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D6")
+			(value "BAV99")
+			(footprint "JLC-MCP:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR")
+			(fields
+				(field
+					(name "LCSC") "C2500")
+				(field
+					(name "Footprint") "JLC-MCP:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "JLC-MCP-Diodes")
+				(part "BAV99_215")
+				(description "1 Pair Series Connection 1.25V@150mA 100V 125mA 250mW 4A 4ns 500nA@80V SOT-23 Switching Diodes ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C2500")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C2500")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "6d3c6bc1-5fc5-599c-91b7-2e2d50192ada")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D7")
+			(value "BAV99")
+			(footprint "JLC-MCP:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR")
+			(fields
+				(field
+					(name "LCSC") "C2500")
+				(field
+					(name "Footprint") "JLC-MCP:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "JLC-MCP-Diodes")
+				(part "BAV99_215")
+				(description "1 Pair Series Connection 1.25V@150mA 100V 125mA 250mW 4A 4ns 500nA@80V SOT-23 Switching Diodes ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C2500")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C2500")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "c9395c54-17a2-5510-954d-cf3061defcbd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D8")
+			(value "BAV99")
+			(footprint "JLC-MCP:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR")
+			(fields
+				(field
+					(name "LCSC") "C2500")
+				(field
+					(name "Footprint") "JLC-MCP:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "JLC-MCP-Diodes")
+				(part "BAV99_215")
+				(description "1 Pair Series Connection 1.25V@150mA 100V 125mA 250mW 4A 4ns 500nA@80V SOT-23 Switching Diodes ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C2500")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C2500")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "aab654ec-0cb5-56f6-85c9-717ffaaf966e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "RJ45")
+			(footprint "JLC-MCP:RJ45-TH_R-RJ45R08P-A004")
+			(fields
+				(field
+					(name "LCSC") "C385834")
+				(field
+					(name "Footprint") "JLC-MCP:RJ45-TH_R-RJ45R08P-A004")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "JLC-MCP-Connectors")
+				(part "R-RJ45R08P-A004")
+				(description "1 12.6mm 15.1mm 15.9mm Gold Harpoon Contact (Plastic) Non-LED Non-PoE Phosphor Bronze RJ45 Jack Right Angle Unshielded Push-Pull Ethernet Connectors / Modular Connectors (RJ45 RJ11) ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C385834")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C385834")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "a9baaefc-58b8-5198-8f4f-be3d36758120")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q1")
+			(value "DTA143X")
+			(footprint "JLC-MCP:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR")
+			(description "PNP with bias resistors. Pin 2 is the emitter (to 5V_BUS).")
+			(fields
+				(field
+					(name "LCSC") "C2910198")
+				(field
+					(name "Footprint") "JLC-MCP:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "PNP with bias resistors. Pin 2 is the emitter (to 5V_BUS).")
+			)
+			(libsource
+				(lib "JLC-MCP-Transistors")
+				(part "DTA143XCA")
+				(description "1 PNP Pre-Biased 100mA 2.5V@20mA,0.3V 2.6 200mW 250MHz 30 300mV 300mV@0.1mA,5V 300mV@10mA,0.5mA 6.11kΩ PNP SOT-23 Digital Transistors ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C2910198")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C2910198")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "c70ddfd7-d554-5e25-9ce8-41a35769a81c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R17")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25744")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25744")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "85351e53-3e27-55b9-be83-5519682d02f6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R18")
+			(value "100Ω")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25076")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25076")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "1c3b9c8e-e5ac-57b1-a972-d1a2ecb122bb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R19")
+			(value "100Ω")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25076")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25076")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "3133acb9-4d20-5816-b306-9b97a5adb36f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R20")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25744")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25744")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "cc0d9eb0-91f8-56e0-a2ec-305083534ac8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R21")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25744")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25744")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "8354ac12-a031-5d35-8f3e-c24b409dcb5e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R22")
+			(value "22k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25768")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25768")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "1470a991-d9da-5e65-8eaa-86c40f5ec966")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R23")
+			(value "120Ω")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25079")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25079")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "29c6ee63-5b83-5537-8043-95633876bb68")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R24")
+			(value "47k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25792")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25792")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "32f56379-7570-5794-b4d3-5f33b13770da")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U6")
+			(value "SRV05-4")
+			(footprint "Package_TO_SOT_SMD:SOT-23-6")
+			(fields
+				(field
+					(name "LCSC") "C85364")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Power_Protection")
+				(part "SRV05-4")
+				(description "ESD Protection Diodes with Low Clamping Voltage, SOT-23-6")
+			)
+			(property
+				(name "LCSC")
+				(value "C85364")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "ESD protection diodes")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOT?23*")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "71565773-0665-5eeb-a1dd-e0923bba22c1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U7")
+			(value "SN74LVC1T45")
+			(footprint "JLC-MCP:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR")
+			(fields
+				(field
+					(name "LCSC") "C7843")
+				(field
+					(name "Footprint") "JLC-MCP:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "JLC-MCP-Interface")
+				(part "SN74LVC1T45DBVR")
+				(description "1 1 1.65V~5.5V 1.65V~5.5V 420Mbps Bidirectional Tri-State SOT-23-6 Translators, Level Shifters ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C7843")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C7843")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "7b4f3b37-d497-562f-9750-994cf4c37d4d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U8")
+			(value "SN74LVC1T45")
+			(footprint "JLC-MCP:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR")
+			(fields
+				(field
+					(name "LCSC") "C7843")
+				(field
+					(name "Footprint") "JLC-MCP:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "JLC-MCP-Interface")
+				(part "SN74LVC1T45DBVR")
+				(description "1 1 1.65V~5.5V 1.65V~5.5V 420Mbps Bidirectional Tri-State SOT-23-6 Translators, Level Shifters ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C7843")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C7843")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "e7c1f021-62f1-5381-af90-83cd408a15bd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U9")
+			(value "SN74LVC1G07")
+			(footprint "JLC-MCP:SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR")
+			(fields
+				(field
+					(name "LCSC") "C7829")
+				(field
+					(name "Footprint") "JLC-MCP:SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "JLC-MCP-Interface")
+				(part "SN74LVC1G07DBVR")
+				(description "1 1 1.65V~5.5V 10uA 32mA 4.2ns@3.3V,50pF 74LVC Open-drain Power-off isolation、Level shifting Unidirectional SOT-23-5 Buffers, Drivers, Receivers, Transceivers ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C7829")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C7829")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "b88eb22e-7bd3-5f5a-8856-cfdb432b1fb6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U10")
+			(value "SN74LVC1G14")
+			(footprint "JLC-MCP:SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR")
+			(fields
+				(field
+					(name "LCSC") "C7835")
+				(field
+					(name "Footprint") "JLC-MCP:SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "JLC-MCP-Misc")
+				(part "SN74LVC1G14DBVR")
+				(description "1 1 1.16V~3.33V 1.65V~5.5V 10uA 2.3V 32mA 32mA 390mV~1.87V 550mV 6.5ns@2.5V,50pF 74LVC Schmitt trigger 电源关断保护、噪声抑制功能 SOT-23-5 Inverters ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C7835")
+			)
+			(property
+				(name "Sheetname")
+				(value "Appliance bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "bus.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C7835")
+			)
+			(sheetpath
+				(names "/Appliance bus/")
+				(tstamps "/bb64e535-554a-5b09-8495-1322ab210320/")
+			)
+			(tstamps "7542f6d1-00c9-5a1c-a003-066c4e67a2fa")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "Connector")
+			(part "TestPoint")
+			(description "test point")
+			(footprints
+				(fp "Pin*")
+				(fp "Test*")
+			)
+			(fields
+				(field
+					(name "Reference") "TP")
+				(field
+					(name "Value") "TestPoint")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "test point")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C")
+			(description "Unpolarized capacitor")
+			(footprints
+				(fp "C_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "LED")
+			(description "Light emitting diode")
+			(footprints
+				(fp "LED*")
+				(fp "LED_SMD:*")
+				(fp "LED_THT:*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "LED")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Light emitting diode")
+				(field
+					(name "Sim.Pins") "1=K 2=A")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "R")
+			(description "Resistor")
+			(footprints
+				(fp "R_*")
+			)
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "JLC-MCP-Connectors")
+			(part "R-RJ45R08P-A004")
+			(description "1 12.6mm 15.1mm 15.9mm Gold Harpoon Contact (Plastic) Non-LED Non-PoE Phosphor Bronze RJ45 Jack Right Angle Unshielded Push-Pull Ethernet Connectors / Modular Connectors (RJ45 RJ11) ROHS")
+			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_2101272133_Ckmtw-Shenzhen-Cankemeng-R-RJ45R08P-A004_C385834.pdf")
+			(fields
+				(field
+					(name "Reference") "RJ")
+				(field
+					(name "Value") "R-RJ45R08P-A004")
+				(field
+					(name "Footprint") "JLC-MCP:RJ45-TH_R-RJ45R08P-A004")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2101272133_Ckmtw-Shenzhen-Cankemeng-R-RJ45R08P-A004_C385834.pdf")
+				(field
+					(name "Description") "1 12.6mm 15.1mm 15.9mm Gold Harpoon Contact (Plastic) Non-LED Non-PoE Phosphor Bronze RJ45 Jack Right Angle Unshielded Push-Pull Ethernet Connectors / Modular Connectors (RJ45 RJ11) ROHS")
+				(field
+					(name "Product Page") "https://lcsc.com/product-detail/New-Arrivals_Shenzhen-Cankemeng-R-RJ45R08P-A004_C385834.html")
+				(field
+					(name "LCSC") "C385834")
+				(field
+					(name "Manufacturer") "Ckmtw(灿科盟)")
+				(field
+					(name "Stock") "1234")
+				(field
+					(name "Price") "0.1289USD")
+				(field
+					(name "Process") "SMT")
+				(field
+					(name "Minimum Qty") "1")
+				(field
+					(name "Attrition Qty") "0")
+				(field
+					(name "Class") "Extended Part")
+				(field
+					(name "Part") "R-RJ45R08P-A004")
+				(field
+					(name "Operating Temperature") "0℃~+70℃")
+				(field
+					(name "PoE") "Non-PoE")
+				(field
+					(name "LED") "Non-LED")
+				(field
+					(name "Shielding") "Unshielded")
+				(field
+					(name "Mounting Type") "Right Angle")
+				(field
+					(name "Number of Ports") "1")
+				(field
+					(name "Length") "15.9mm")
+				(field
+					(name "Contact Plating") "Gold")
+				(field
+					(name "Connector Type") "RJ45 Jack")
+				(field
+					(name "Contact Material") "Phosphor Bronze")
+				(field
+					(name "Supplementary Features") "Harpoon Contact (Plastic)")
+				(field
+					(name "Height") "12.6mm")
+				(field
+					(name "Width") "15.1mm")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "6")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "7")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "8")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "JLC-MCP-Connectors")
+			(part "TYPE-C-31-M-12")
+			(description "1 10,000 cycles 16P 20V 5A 7.35mm Female Surface Mount, Right Angle Type-C SMD USB Connectors ROHS")
+			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_2205251630_Korean-Hroparts-Elec-TYPE-C-31-M-12_C165948.pdf")
+			(fields
+				(field
+					(name "Reference") "USBC")
+				(field
+					(name "Value") "TYPE-C-31-M-12")
+				(field
+					(name "Footprint") "JLC-MCP:USB-C_SMD-TYPE-C-31-M-12_1")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2205251630_Korean-Hroparts-Elec-TYPE-C-31-M-12_C165948.pdf")
+				(field
+					(name "Description") "1 10,000 cycles 16P 20V 5A 7.35mm Female Surface Mount, Right Angle Type-C SMD USB Connectors ROHS")
+				(field
+					(name "Product Page") "https://lcsc.com/product-detail/USB-Type-C_Korean-Hroparts-Elec-TYPE-C-31-M-12_C165948.html")
+				(field
+					(name "LCSC") "C165948")
+				(field
+					(name "Manufacturer") "韩国韩荣")
+				(field
+					(name "Stock") "3121")
+				(field
+					(name "Price") "0.3127USD")
+				(field
+					(name "Process") "SMT")
+				(field
+					(name "Minimum Qty") "1")
+				(field
+					(name "Attrition Qty") "0")
+				(field
+					(name "Class") "Extended Part")
+				(field
+					(name "Part") "TYPE-C-31-M-12")
+				(field
+					(name "Operating Temperature") "-30℃~+80℃")
+				(field
+					(name "Number of Ports") "1")
+				(field
+					(name "Length") "7.35mm")
+				(field
+					(name "Current Rating-Power") "5A")
+				(field
+					(name "Voltage Rating") "20V")
+				(field
+					(name "Connector Type") "Type-C")
+				(field
+					(name "Number of Contacts") "16P")
+				(field
+					(name "Gender") "Female")
+				(field
+					(name "Connect-Disconnect Life") "10,000 cycles")
+				(field
+					(name "Mounting Type") "Surface Mount, Right Angle")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "EH")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "EH")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "EH")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "EH")
+					(type "passive")
+				)
+				(pin
+					(num "A1B12")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "A4B9")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "A5")
+					(name "CC1")
+					(type "passive")
+				)
+				(pin
+					(num "A6")
+					(name "DP1")
+					(type "passive")
+				)
+				(pin
+					(num "A7")
+					(name "DN1")
+					(type "passive")
+				)
+				(pin
+					(num "A8")
+					(name "SBU1")
+					(type "passive")
+				)
+				(pin
+					(num "B1A12")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "B4A9")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "B5")
+					(name "CC2")
+					(type "passive")
+				)
+				(pin
+					(num "B6")
+					(name "DP2")
+					(type "passive")
+				)
+				(pin
+					(num "B7")
+					(name "DN2")
+					(type "passive")
+				)
+				(pin
+					(num "B8")
+					(name "SBU2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "JLC-MCP-Diodes")
+			(part "B5819W_C8598")
+			(description "1A 40V 600mV@1A 9A Independent SOD-123 Schottky Diodes ROHS")
+			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Jiangsu-Changjing-Electronics-Technology-Co---Ltd--B5819W-SL_C8598.pdf")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "B5819W_C8598")
+				(field
+					(name "Footprint") "JLC-MCP:SOD-123_L2.7-W1.6-LS3.7-RD-1")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Jiangsu-Changjing-Electronics-Technology-Co---Ltd--B5819W-SL_C8598.pdf")
+				(field
+					(name "Description") "1A 40V 600mV@1A 9A Independent SOD-123 Schottky Diodes ROHS")
+				(field
+					(name "Product Page") "https://lcsc.com/product-detail/Schottky-Barrier-Diodes-SBD_B5819W-SL_C8598.html")
+				(field
+					(name "LCSC") "C8598")
+				(field
+					(name "Manufacturer") "CJ(江苏长电/长晶)")
+				(field
+					(name "Stock") "125124")
+				(field
+					(name "Price") "0.0304USD")
+				(field
+					(name "Process") "SMT")
+				(field
+					(name "Minimum Qty") "10")
+				(field
+					(name "Attrition Qty") "0")
+				(field
+					(name "Class") "Basic Part")
+				(field
+					(name "Part") "B5819W SL")
+				(field
+					(name "Voltage - Forward(Vf@If)") "600mV@1A")
+				(field
+					(name "Power Dissipation") "500mW")
+				(field
+					(name "Non-Repetitive Peak Forward Surge Current") "9A")
+				(field
+					(name "Voltage - DC Reverse(Vr)") "40V")
+				(field
+					(name "Diode Configuration") "Standalone")
+				(field
+					(name "Current - Rectified") "1A")
+				(field
+					(name "Reverse Leakage Current (Ir)") "1mA@40V")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "-")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "+")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "JLC-MCP-Diodes")
+			(part "BAV99_215")
+			(description "1 Pair Series Connection 1.25V@150mA 100V 125mA 250mW 4A 4ns 500nA@80V SOT-23 Switching Diodes ROHS")
+			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_2407250951_Nexperia-BAV99-215_C2500.pdf")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "BAV99,215")
+				(field
+					(name "Footprint") "JLC-MCP:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2407250951_Nexperia-BAV99-215_C2500.pdf")
+				(field
+					(name "Description") "1 Pair Series Connection 1.25V@150mA 100V 125mA 250mW 4A 4ns 500nA@80V SOT-23 Switching Diodes ROHS")
+				(field
+					(name "Product Page") "https://lcsc.com/product-detail/Switching-Diode_NXP_BAV99_BAV99_C2500.html")
+				(field
+					(name "LCSC") "C2500")
+				(field
+					(name "Manufacturer") "Nexperia(安世)")
+				(field
+					(name "Stock") "2864060")
+				(field
+					(name "Price") "0.0122USD")
+				(field
+					(name "Process") "SMT")
+				(field
+					(name "Minimum Qty") "20")
+				(field
+					(name "Attrition Qty") "0")
+				(field
+					(name "Class") "Basic Part")
+				(field
+					(name "Part") "BAV99,215")
+				(field
+					(name "Voltage - Forward(Vf@If)") "1.25V@150mA")
+				(field
+					(name "Non-Repetitive Peak Forward Surge Current") "4A")
+				(field
+					(name "Voltage - DC Reverse(Vr)") "100V")
+				(field
+					(name "Reverse Recovery Time (trr)") "4ns")
+				(field
+					(name "Diode Configuration") "1 Pair Series Connection")
+				(field
+					(name "Current - Rectified") "125mA")
+				(field
+					(name "Pd - Power Dissipation") "250mW")
+				(field
+					(name "Reverse Leakage Current (Ir)") "500nA@80V")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "3")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "JLC-MCP-Diodes")
+			(part "SMF15A_C123802")
+			(description "15V 18.5V 1uA 200W@10/1000us 24.4V 8.2A@10/1000us TVS Unidirectional SOD-123FL ESD and Surge Protection (TVS/ESD) ROHS")
+			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_2401290945_MDD-Microdiode-Semiconductor-SMF15A_C123802.pdf")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "SMF15A_C123802")
+				(field
+					(name "Footprint") "JLC-MCP:SOD-123F_L2.8-W1.8-LS3.7-RD")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2401290945_MDD-Microdiode-Semiconductor-SMF15A_C123802.pdf")
+				(field
+					(name "Description") "15V 18.5V 1uA 200W@10/1000us 24.4V 8.2A@10/1000us TVS Unidirectional SOD-123FL ESD and Surge Protection (TVS/ESD) ROHS")
+				(field
+					(name "Product Page") "https://lcsc.com/product-detail/TVS_Jiangsu-Yutai-Elec-SMF15A_C123802.html")
+				(field
+					(name "LCSC") "C123802")
+				(field
+					(name "Manufacturer") "MDD(辰达半导体)")
+				(field
+					(name "Stock") "2000")
+				(field
+					(name "Price") "0.0359USD")
+				(field
+					(name "Process") "SMT")
+				(field
+					(name "Minimum Qty") "10")
+				(field
+					(name "Attrition Qty") "0")
+				(field
+					(name "Class") "Extended Part")
+				(field
+					(name "Part") "SMF15A")
+				(field
+					(name "Operating Temperature") "-55℃~+150℃")
+				(field
+					(name "Type") "TVS")
+				(field
+					(name "Peak Pulse Power Dissipation (Ppp)") "200W@10/1000us")
+				(field
+					(name "Number of Channels") "Single-channel")
+				(field
+					(name "Clamping Voltage") "24.4V")
+				(field
+					(name "Polarity") "Unidirectional")
+				(field
+					(name "Peak Pulse Current (Ipp)") "8.2A@10/1000us")
+				(field
+					(name "Voltage - Breakdown") "18.5V")
+				(field
+					(name "Reverse Stand-Off Voltage (Vrwm)") "15V")
+				(field
+					(name "Reverse Leakage Current (Ir)") "1uA")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "C")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "JLC-MCP-Diodes")
+			(part "USBLC6-2SC6_C2687116")
+			(description "0.35pF、0.8pF 100nA 150W@8/20us 15V 2 5V 6A@8/20us 6V ESD SOT-23-6 ESD and Surge Protection (TVS/ESD) ROHS")
+			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_2311091738_UMW-Youtai-Semiconductor-Co---Ltd--USBLC6-2SC6_C2687116.pdf")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "USBLC6-2SC6_C2687116")
+				(field
+					(name "Footprint") "JLC-MCP:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2311091738_UMW-Youtai-Semiconductor-Co---Ltd--USBLC6-2SC6_C2687116.pdf")
+				(field
+					(name "Description") "0.35pF、0.8pF 100nA 150W@8/20us 15V 2 5V 6A@8/20us 6V ESD SOT-23-6 ESD and Surge Protection (TVS/ESD) ROHS")
+				(field
+					(name "LCSC") "C2687116")
+				(field
+					(name "Manufacturer") "UMW(友台半导体)")
+				(field
+					(name "Process") "SMT")
+				(field
+					(name "Attrition Qty") "0")
+				(field
+					(name "Class") "Extended Part")
+				(field
+					(name "Part") "USBLC6-2SC6")
+				(field
+					(name "Operating Temperature") "-55℃~+125℃")
+				(field
+					(name "Type") "ESD")
+				(field
+					(name "Junction Capacitance") "0.35pF、0.8pF")
+				(field
+					(name "Peak Pulse Power Dissipation (Ppp)") "150W@8/20us")
+				(field
+					(name "Number of Channels") "2")
+				(field
+					(name "level of protection") "IEC 61000-4-2、IEC 61000-4-5、IEC 61000-4-4")
+				(field
+					(name "Clamping Voltage") "15V")
+				(field
+					(name "Peak Pulse Current (Ipp)") "6A@8/20us")
+				(field
+					(name "Voltage - Breakdown") "6V")
+				(field
+					(name "Reverse Stand-Off Voltage (Vrwm)") "5V")
+				(field
+					(name "Reverse Leakage Current (Ir)") "100nA")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "I/O1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "I/O2")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "I/O2")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "I/O1")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "JLC-MCP-ICs")
+			(part "TS-1187A-B-A-B")
+			(description "1.5mm 1.6N 100,000 cycles 12V 5.1mm 5.1mm 50mA Gold No Round Button SPST Surface Mount,Vertical Without Bracket SMD-4P,5.1x5.1mm Tactile Switches ROHS")
+			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf")
+			(fields
+				(field
+					(name "Reference") "SW")
+				(field
+					(name "Value") "TS-1187A-B-A-B")
+				(field
+					(name "Footprint") "JLC-MCP:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf")
+				(field
+					(name "Description") "1.5mm 1.6N 100,000 cycles 12V 5.1mm 5.1mm 50mA Gold No Round Button SPST Surface Mount,Vertical Without Bracket SMD-4P,5.1x5.1mm Tactile Switches ROHS")
+				(field
+					(name "Product Page") "https://lcsc.com/product-detail/Tactile-Switches_XKB-Enterprise-TS-1187-B-A-A_C318884.html")
+				(field
+					(name "LCSC") "C318884")
+				(field
+					(name "Manufacturer") "XKB Connection(中国星坤)")
+				(field
+					(name "Stock") "32480")
+				(field
+					(name "Price") "0.021USD")
+				(field
+					(name "Process") "SMT")
+				(field
+					(name "Minimum Qty") "20")
+				(field
+					(name "Attrition Qty") "0")
+				(field
+					(name "Class") "Basic Part")
+				(field
+					(name "Part") "TS-1187A-B-A-B")
+				(field
+					(name "Operating Temperature") "-30℃~+85℃")
+				(field
+					(name "Contact Current") "50mA")
+				(field
+					(name "Voltage Rating") "12V")
+				(field
+					(name "Actuator Style") "Round Button")
+				(field
+					(name "with Bracket") "Without Bracket")
+				(field
+					(name "Switch Height") "1.5mm")
+				(field
+					(name "Circuit") "SPST")
+				(field
+					(name "Mounting Type") "Surface Mount,Vertical")
+				(field
+					(name "Actuator/Cap Color") "Gold")
+				(field
+					(name "Operating Force") "1.6N")
+				(field
+					(name "Length") "5.1mm")
+				(field
+					(name "Life") "100,000 cycles")
+				(field
+					(name "With Lamp") "No")
+				(field
+					(name "Width") "5.1mm")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "B")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "C")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "D")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "JLC-MCP-Inductors")
+			(part "FTC252012S2R2MBCA")
+			(description "2.2uH 3.8A 3A 55mΩ Consumer grade ±20% 1008 Molding Power Inductors ROHS")
+			(docs "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2306021632_cjiang--Changjiang-Microelectronics-Tech-FTC252012S2R2MBCA_C5832372.pdf")
+			(fields
+				(field
+					(name "Reference") "L")
+				(field
+					(name "Value") "FTC252012S2R2MBCA")
+				(field
+					(name "Footprint") "JLC-MCP:IND-SMD_L2.5-W2.0_MHCHL2520")
+				(field
+					(name "Datasheet") "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2306021632_cjiang--Changjiang-Microelectronics-Tech-FTC252012S2R2MBCA_C5832372.pdf")
+				(field
+					(name "Description") "2.2uH 3.8A 3A 55mΩ Consumer grade ±20% 1008 Molding Power Inductors ROHS")
+				(field
+					(name "LCSC") "C5832372")
+				(field
+					(name "Manufacturer") "cjiang(长江微电)")
+				(field
+					(name "Process") "THT")
+				(field
+					(name "Attrition Qty") "0")
+				(field
+					(name "Class") "Extended Part")
+				(field
+					(name "Part") "FTC252012S2R2MBCA")
+				(field
+					(name "Current - Saturation(Isat)") "3.8A")
+				(field
+					(name "Inductance") "2.2uH")
+				(field
+					(name "Current Rating") "3A")
+				(field
+					(name "Tolerance") "±20%")
+				(field
+					(name "Application Grade") "Consumer grade")
+				(field
+					(name "DC Resistance(DCR)") "55mΩ")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "JLC-MCP-Interface")
+			(part "SN74LVC1G07DBVR")
+			(description "1 1 1.65V~5.5V 10uA 32mA 4.2ns@3.3V,50pF 74LVC Open-drain Power-off isolation、Level shifting Unidirectional SOT-23-5 Buffers, Drivers, Receivers, Transceivers ROHS")
+			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_1809251740_Texas-Instruments-SN74LVC1G07DBVR_C7829.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "SN74LVC1G07DBVR")
+				(field
+					(name "Footprint") "JLC-MCP:SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_1809251740_Texas-Instruments-SN74LVC1G07DBVR_C7829.pdf")
+				(field
+					(name "Description") "1 1 1.65V~5.5V 10uA 32mA 4.2ns@3.3V,50pF 74LVC Open-drain Power-off isolation、Level shifting Unidirectional SOT-23-5 Buffers, Drivers, Receivers, Transceivers ROHS")
+				(field
+					(name "Product Page") "https://lcsc.com/product-detail/74-Series_TI_SN74LVC1G07DBVR_SN74LVC1G07DBVR_C7829.html")
+				(field
+					(name "LCSC") "C7829")
+				(field
+					(name "Manufacturer") "TI(德州仪器)")
+				(field
+					(name "Stock") "29118")
+				(field
+					(name "Price") "0.0666USD")
+				(field
+					(name "Process") "SMT")
+				(field
+					(name "Minimum Qty") "5")
+				(field
+					(name "Attrition Qty") "0")
+				(field
+					(name "Class") "Extended Part")
+				(field
+					(name "Part") "SN74LVC1G07DBVR")
+				(field
+					(name "Operating Temperature") "-40℃~+125℃")
+				(field
+					(name "Propagation Delay") "4.2ns@3.3V,50pF")
+				(field
+					(name "Number of Bits per Element") "1")
+				(field
+					(name "Voltage - Supply") "1.65V~5.5V")
+				(field
+					(name "Channel Type") "Unidirectional")
+				(field
+					(name "Quiescent Current") "10uA")
+				(field
+					(name "Features") "Power-off isolation、Level shifting")
+				(field
+					(name "Number of Elements") "1")
+				(field
+					(name "Logic Family") "74LVC")
+				(field
+					(name "output type") "Open-drain")
+				(field
+					(name "Current - Output Low(IOL)") "32mA")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "N.C.")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "4")
+					(name "Y")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "JLC-MCP-Interface")
+			(part "SN74LVC1T45DBVR")
+			(description "1 1 1.65V~5.5V 1.65V~5.5V 420Mbps Bidirectional Tri-State SOT-23-6 Translators, Level Shifters ROHS")
+			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_1810151711_Texas-Instruments-SN74LVC1T45DBVR_C7843.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "SN74LVC1T45DBVR")
+				(field
+					(name "Footprint") "JLC-MCP:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_1810151711_Texas-Instruments-SN74LVC1T45DBVR_C7843.pdf")
+				(field
+					(name "Description") "1 1 1.65V~5.5V 1.65V~5.5V 420Mbps Bidirectional Tri-State SOT-23-6 Translators, Level Shifters ROHS")
+				(field
+					(name "Product Page") "https://lcsc.com/product-detail/74-Series_TI_SN74LVC1T45DBVR_SN74LVC1T45DBVR_C7843.html")
+				(field
+					(name "LCSC") "C7843")
+				(field
+					(name "Manufacturer") "TI(德州仪器)")
+				(field
+					(name "Stock") "14255")
+				(field
+					(name "Price") "0.296USD")
+				(field
+					(name "Process") "SMT")
+				(field
+					(name "Minimum Qty") "1")
+				(field
+					(name "Attrition Qty") "0")
+				(field
+					(name "Class") "Extended Part")
+				(field
+					(name "Part") "SN74LVC1T45DBVR")
+				(field
+					(name "Operating Temperature") "-40℃~+85℃")
+				(field
+					(name "Output Type") "Tri-State")
+				(field
+					(name "Translator Type") "Level translator")
+				(field
+					(name "Voltage - Supply(VCCA)") "1.65V~5.5V")
+				(field
+					(name "Data Rate") "420Mbps")
+				(field
+					(name "Voltage - Supply(VCCB)") "1.65V~5.5V")
+				(field
+					(name "Channel Type") "Bidirectional")
+				(field
+					(name "Number of Elements") "1")
+				(field
+					(name "Features") "Power-off protection、Output enable high-impedance")
+				(field
+					(name "Number of Circuits") "1")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VCCA")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "B")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "DIR")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "VCCB")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "JLC-MCP-MCUs")
+			(part "ESP32-C6-MINI-1U-H4")
+			(description "-105.5dBm -40℃~+105℃ 2.4GHz 20.5dBm 382mA 3V~3.6V 73mA ESP32-C6FH4 Integrated Bluetooth function、Integrated Zigbee function、Support USB interface UART、SDIO、SPI、I2C、GPIO、USB SMD,13.2x12.5mm WiFi Modules ROHS")
+			(docs "https://www.lcsc.com/datasheet/C20627095.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "ESP32-C6-MINI-1U-H4")
+				(field
+					(name "Footprint") "JLC-MCP:WIFIM-SMD_61P-L13.2-W12.5-P0.80")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/C20627095.pdf")
+				(field
+					(name "Description") "-105.5dBm -40℃~+105℃ 2.4GHz 20.5dBm 382mA 3V~3.6V 73mA ESP32-C6FH4 Integrated Bluetooth function、Integrated Zigbee function、Support USB interface UART、SDIO、SPI、I2C、GPIO、USB SMD,13.2x12.5mm WiFi Modules ROHS")
+				(field
+					(name "LCSC") "C20627095")
+				(field
+					(name "Manufacturer") "ESPRESSIF(乐鑫)")
+				(field
+					(name "Process") "SMT")
+				(field
+					(name "Attrition Qty") "0")
+				(field
+					(name "Class") "Extended Part")
+				(field
+					(name "Part") "ESP32-C6-MINI-1U-H4")
+				(field
+					(name "Operating Temperature") "-40℃~+105℃")
+				(field
+					(name "Sensitivity") "-105.5dBm")
+				(field
+					(name "Output Power") "20.5dBm")
+				(field
+					(name "Voltage - Supply") "3V~3.6V")
+				(field
+					(name "Frequency") "2.4GHz")
+				(field
+					(name "Features") "Integrated Bluetooth function、Integrated Zigbee function、Support USB interface")
+				(field
+					(name "Utilized IC / Part") "ESP32-C6FH4")
+				(field
+					(name "Interface Type") "UART、SDIO、SPI、I2C、GPIO、USB")
+				(field
+					(name "Receive  Current") "73mA")
+				(field
+					(name "Send  Current") "382mA")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "3V3")
+					(type "power_in")
+				)
+				(pin
+					(num "4")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "IO2")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "IO3")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "EN")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "IO4")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "IO5")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "12")
+					(name "IO0")
+					(type "passive")
+				)
+				(pin
+					(num "13")
+					(name "IO1")
+					(type "passive")
+				)
+				(pin
+					(num "14")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "15")
+					(name "IO6")
+					(type "passive")
+				)
+				(pin
+					(num "16")
+					(name "IO7")
+					(type "passive")
+				)
+				(pin
+					(num "17")
+					(name "IO12")
+					(type "passive")
+				)
+				(pin
+					(num "18")
+					(name "IO13")
+					(type "passive")
+				)
+				(pin
+					(num "19")
+					(name "IO14")
+					(type "passive")
+				)
+				(pin
+					(num "20")
+					(name "IO15")
+					(type "passive")
+				)
+				(pin
+					(num "21")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "22")
+					(name "IO8")
+					(type "passive")
+				)
+				(pin
+					(num "23")
+					(name "IO9")
+					(type "passive")
+				)
+				(pin
+					(num "24")
+					(name "IO18")
+					(type "passive")
+				)
+				(pin
+					(num "25")
+					(name "IO19")
+					(type "passive")
+				)
+				(pin
+					(num "26")
+					(name "IO20")
+					(type "passive")
+				)
+				(pin
+					(num "27")
+					(name "IO21")
+					(type "passive")
+				)
+				(pin
+					(num "28")
+					(name "IO22")
+					(type "passive")
+				)
+				(pin
+					(num "29")
+					(name "IO23")
+					(type "passive")
+				)
+				(pin
+					(num "30")
+					(name "RXD0")
+					(type "passive")
+				)
+				(pin
+					(num "31")
+					(name "TXD0")
+					(type "passive")
+				)
+				(pin
+					(num "32")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "33")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "34")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "35")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "36")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "37")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "38")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "39")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "40")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "41")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "42")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "43")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "44")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "45")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "46")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "47")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "48")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "49")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "50")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "51")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "52")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "53")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "54")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "55")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "56")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "57")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "58")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "59")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "60")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "61")
+					(name "GND")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "JLC-MCP-Misc")
+			(part "SN74LVC1G14DBVR")
+			(description "1 1 1.16V~3.33V 1.65V~5.5V 10uA 2.3V 32mA 32mA 390mV~1.87V 550mV 6.5ns@2.5V,50pF 74LVC Schmitt trigger 电源关断保护、噪声抑制功能 SOT-23-5 Inverters ROHS")
+			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_1809251717_Texas-Instruments-SN74LVC1G14DBVR_C7835.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "SN74LVC1G14DBVR")
+				(field
+					(name "Footprint") "JLC-MCP:SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_1809251717_Texas-Instruments-SN74LVC1G14DBVR_C7835.pdf")
+				(field
+					(name "Description") "1 1 1.16V~3.33V 1.65V~5.5V 10uA 2.3V 32mA 32mA 390mV~1.87V 550mV 6.5ns@2.5V,50pF 74LVC Schmitt trigger 电源关断保护、噪声抑制功能 SOT-23-5 Inverters ROHS")
+				(field
+					(name "Product Page") "https://lcsc.com/product-detail/74-Series_TI_SN74LVC1G14DBVR_SN74LVC1G14DBVR_C7835.html")
+				(field
+					(name "LCSC") "C7835")
+				(field
+					(name "Manufacturer") "TI(德州仪器)")
+				(field
+					(name "Stock") "413642")
+				(field
+					(name "Price") "0.0602USD")
+				(field
+					(name "Process") "SMT")
+				(field
+					(name "Minimum Qty") "5")
+				(field
+					(name "Attrition Qty") "0")
+				(field
+					(name "Class") "Extended Part")
+				(field
+					(name "Part") "SN74LVC1G14DBVR")
+				(field
+					(name "Output Logic Level - Low") "550mV")
+				(field
+					(name "Operating Temperature") "-40℃~+85℃")
+				(field
+					(name "Propagation Delay") "6.5ns@2.5V,50pF")
+				(field
+					(name "Input Type") "Schmitt trigger")
+				(field
+					(name "Output Logic Level - High") "2.3V")
+				(field
+					(name "Current - Output High(IOH)") "32mA")
+				(field
+					(name "Quiescent Current(Iq)") "10uA")
+				(field
+					(name "Series") "74LVC")
+				(field
+					(name "Input Logic Level - High") "1.16V~3.33V")
+				(field
+					(name "Voltage - Supply") "1.65V~5.5V")
+				(field
+					(name "Input Logic Level -Low") "390mV~1.87V")
+				(field
+					(name "Features") "Power shutdown protection、Noise suppression function")
+				(field
+					(name "Number of Circuits") "1")
+				(field
+					(name "output type") "Push-pull")
+				(field
+					(name "Current - Output Low(IOL)") "32mA")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "N.C")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "4")
+					(name "Y")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "JLC-MCP-Misc")
+			(part "TPS2121RUXR")
+			(description "2.8V~22V 200uA 56mΩ VQFN-HR-12(2x2.5) ORing Controllers ROHS")
+			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_2410121944_Texas-Instruments-TPS2121RUXR_C485916.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TPS2121RUXR")
+				(field
+					(name "Footprint") "JLC-MCP:VQFN-HR-12_L2.5-W2.0-P0.50-BL")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2410121944_Texas-Instruments-TPS2121RUXR_C485916.pdf")
+				(field
+					(name "Description") "2.8V~22V 200uA 56mΩ VQFN-HR-12(2x2.5) ORing Controllers ROHS")
+				(field
+					(name "Product Page") "https://lcsc.com/product-detail/New-Arrivals_Texas-Instruments-Texas-Instruments-TPS2121RUXR_C485916.html")
+				(field
+					(name "LCSC") "C485916")
+				(field
+					(name "Manufacturer") "TI(德州仪器)")
+				(field
+					(name "Stock") "46")
+				(field
+					(name "Price") "2.295455USD")
+				(field
+					(name "Process") "SMT")
+				(field
+					(name "Minimum Qty") "1")
+				(field
+					(name "Attrition Qty") "0")
+				(field
+					(name "Class") "Extended Part")
+				(field
+					(name "Part") "TPS2121RUXR")
+				(field
+					(name "Operating Temperature") "-40℃~+125℃")
+				(field
+					(name "Number of Channels") "2")
+				(field
+					(name "FET Type") "Integrated FET")
+				(field
+					(name "Input Voltage (Vin)") "2.8V~22V")
+				(field
+					(name "Quiescent Current") "200uA")
+				(field
+					(name "Features") "Reverse current blocking、Overvoltage lockout、Under-voltage lockout、Over temperature protection、Short-Circuit  Protection")
+				(field
+					(name "RDS(on)") "56mΩ")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "OUT")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "IN2")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "CP2")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "OV2")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "OV1")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "PR1")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "IN1")
+					(type "power_in")
+				)
+				(pin
+					(num "8")
+					(name "OUT")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "ST")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "ILM")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "SS")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "GND")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "JLC-MCP-Power")
+			(part "HT7550-1_C347189")
+			(description "1 100mA 100mV@(1mA) 30V 3uA 5V Fixed Positive SOT-89 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS")
+			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_2406121609_UMW-Youtai-Semiconductor-Co---Ltd--HT7550-1_C347189.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "HT7550-1_C347189")
+				(field
+					(name "Footprint") "JLC-MCP:SOT-89_L4.5-W2.5-P1.50-LS4.2-BR")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2406121609_UMW-Youtai-Semiconductor-Co---Ltd--HT7550-1_C347189.pdf")
+				(field
+					(name "Description") "1 100mA 100mV@(1mA) 30V 3uA 5V Fixed Positive SOT-89 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS")
+				(field
+					(name "Product Page") "https://lcsc.com/product-detail/Others_Youtai-Semiconductor-Co-Ltd-HT7550-1_C347189.html")
+				(field
+					(name "LCSC") "C347189")
+				(field
+					(name "Manufacturer") "UMW(友台半导体)")
+				(field
+					(name "Stock") "0")
+				(field
+					(name "Price") "0.049USD")
+				(field
+					(name "Process") "SMT")
+				(field
+					(name "Minimum Qty") "10")
+				(field
+					(name "Attrition Qty") "0")
+				(field
+					(name "Class") "Extended Part")
+				(field
+					(name "Part") "HT7550-1")
+				(field
+					(name "Operating Temperature") "-25℃~+70℃")
+				(field
+					(name "standby current") "3uA")
+				(field
+					(name "Voltage - Supply") "30V")
+				(field
+					(name "Output Type") "Fixed")
+				(field
+					(name "Output Current") "100mA")
+				(field
+					(name "Output Configuration") "Positive")
+				(field
+					(name "Output Voltage") "5V")
+				(field
+					(name "Voltage Dropout") "100mV@(1mA)")
+				(field
+					(name "Number of Outputs") "1")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "VIN")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "VOUT")
+					(type "power_out")
+				)
+			)
+		)
+		(libpart
+			(lib "JLC-MCP-Power")
+			(part "TPS62933DRLR")
+			(description "@(TJ) 1 12uA 2.2MHz 3.8V~30V 3A 800mV~22V Adjustable Buck Buck Built-in Yes SOT-583 DC-DC Converters ROHS")
+			(docs "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2302220500_Texas-Instruments-TPS62933DRLR_C3200405.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TPS62933DRLR")
+				(field
+					(name "Footprint") "JLC-MCP:SOT-583-8_L2.1-W1.2-P0.50-LS1.6-BR")
+				(field
+					(name "Datasheet") "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2302220500_Texas-Instruments-TPS62933DRLR_C3200405.pdf")
+				(field
+					(name "Description") "@(TJ) 1 12uA 2.2MHz 3.8V~30V 3A 800mV~22V Adjustable Buck Buck Built-in Yes SOT-583 DC-DC Converters ROHS")
+				(field
+					(name "LCSC") "C3200405")
+				(field
+					(name "Manufacturer") "TI(德州仪器)")
+				(field
+					(name "Process") "SMT")
+				(field
+					(name "Attrition Qty") "0")
+				(field
+					(name "Class") "Extended Part")
+				(field
+					(name "Part") "TPS62933DRLR")
+				(field
+					(name "Operating Temperature") "-40℃~+150℃@(TJ)")
+				(field
+					(name "Function") "Step-down type")
+				(field
+					(name "Synchronous Rectifier") "Yes")
+				(field
+					(name "Frequency - Switching") "2.2MHz")
+				(field
+					(name "Voltage - Supply") "3.8V~30V")
+				(field
+					(name "Output Type") "Adjustable")
+				(field
+					(name "Output Current") "3A")
+				(field
+					(name "Quiescent Current") "12uA")
+				(field
+					(name "Features") "Overcurrent Protection、Light load efficient mode、Operating status indication、Cycle-by-cycle current limiting、EMI optimization (spread spectrum)")
+				(field
+					(name "Switch tube (built-in/external)") "Built-in")
+				(field
+					(name "Topology") "Buck")
+				(field
+					(name "Output Voltage") "800mV~22V")
+				(field
+					(name "Number of Outputs") "1")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "RT")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "EN")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "VIN")
+					(type "power_in")
+				)
+				(pin
+					(num "4")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "SW")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "BST")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "SS")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "FB")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "JLC-MCP-Transistors")
+			(part "DTA143XCA")
+			(description "1 PNP Pre-Biased 100mA 2.5V@20mA,0.3V 2.6 200mW 250MHz 30 300mV 300mV@0.1mA,5V 300mV@10mA,0.5mA 6.11kΩ PNP SOT-23 Digital Transistors ROHS")
+			(docs "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2111241030_Jiangsu-Changjing-Electronics-Technology-Co---Ltd--DTA143XCA_C2910198.pdf")
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "DTA143XCA")
+				(field
+					(name "Footprint") "JLC-MCP:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR")
+				(field
+					(name "Datasheet") "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2111241030_Jiangsu-Changjing-Electronics-Technology-Co---Ltd--DTA143XCA_C2910198.pdf")
+				(field
+					(name "Description") "1 PNP Pre-Biased 100mA 2.5V@20mA,0.3V 2.6 200mW 250MHz 30 300mV 300mV@0.1mA,5V 300mV@10mA,0.5mA 6.11kΩ PNP SOT-23 Digital Transistors ROHS")
+				(field
+					(name "LCSC") "C2910198")
+				(field
+					(name "Manufacturer") "CJ(江苏长电/长晶)")
+				(field
+					(name "Process") "SMT")
+				(field
+					(name "Attrition Qty") "0")
+				(field
+					(name "Class") "Extended Part")
+				(field
+					(name "Part") "DTA143XCA")
+				(field
+					(name "Operating Temperature") "-55℃~+150℃")
+				(field
+					(name "Input Voltage (VI(on)@Ic,Vce)") "2.5V@20mA,0.3V")
+				(field
+					(name "Output Voltage(VO(on))") "300mV@10mA,0.5mA")
+				(field
+					(name "Transition frequency(fT)") "250MHz")
+				(field
+					(name "Voltage - Input(Max)(VI(off))") "300mV@0.1mA,5V")
+				(field
+					(name "Resistor Ratio") "2.6")
+				(field
+					(name "Number") "1 PNP Pre-Biased")
+				(field
+					(name "DC Current Gain") "30")
+				(field
+					(name "Current - Collector(Ic)") "100mA")
+				(field
+					(name "type") "PNP")
+				(field
+					(name "Input Resistor") "6.11kΩ")
+				(field
+					(name "Pd - Power Dissipation") "200mW")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "IN")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "OUT")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Power_Protection")
+			(part "SRV05-4")
+			(description "ESD Protection Diodes with Low Clamping Voltage, SOT-23-6")
+			(docs "http://www.onsemi.com/pub/Collateral/SRV05-4-D.PDF")
+			(footprints
+				(fp "SOT?23*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "SRV05-4")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
+				(field
+					(name "Datasheet") "http://www.onsemi.com/pub/Collateral/SRV05-4-D.PDF")
+				(field
+					(name "Description") "ESD Protection Diodes with Low Clamping Voltage, SOT-23-6")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "IO1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "VN")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "IO2")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "IO3")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "VP")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "IO4")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "Connector")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector.kicad_sym")
+		)
+		(library
+			(logical "Device")
+			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
+		)
+		(library
+			(logical "JLC-MCP-Connectors")
+			(uri "libraries\\symbols\\JLC-MCP-Connectors.kicad_sym")
+		)
+		(library
+			(logical "JLC-MCP-Diodes")
+			(uri "libraries\\symbols\\JLC-MCP-Diodes.kicad_sym")
+		)
+		(library
+			(logical "JLC-MCP-ICs")
+			(uri "libraries\\symbols\\JLC-MCP-ICs.kicad_sym")
+		)
+		(library
+			(logical "JLC-MCP-Inductors")
+			(uri "libraries\\symbols\\JLC-MCP-Inductors.kicad_sym")
+		)
+		(library
+			(logical "JLC-MCP-Interface")
+			(uri "libraries\\symbols\\JLC-MCP-Interface.kicad_sym")
+		)
+		(library
+			(logical "JLC-MCP-MCUs")
+			(uri "libraries\\symbols\\JLC-MCP-MCUs.kicad_sym")
+		)
+		(library
+			(logical "JLC-MCP-Misc")
+			(uri "libraries\\symbols\\JLC-MCP-Misc.kicad_sym")
+		)
+		(library
+			(logical "JLC-MCP-Power")
+			(uri "libraries\\symbols\\JLC-MCP-Power.kicad_sym")
+		)
+		(library
+			(logical "JLC-MCP-Transistors")
+			(uri "libraries\\symbols\\JLC-MCP-Transistors.kicad_sym")
+		)
+		(library
+			(logical "Power_Protection")
+			(uri "${KICAD10_SYMBOL_DIR}/Power_Protection.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "+3V3")
+			(class "Default")
+			(node
+				(ref "C10")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C15")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C16")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C17")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C21")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C23")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C25")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C27")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R12")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R17")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R21")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "5")
+				(pinfunction "VCC_5")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "3")
+				(pinfunction "3V3_3")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U7")
+				(pin "1")
+				(pinfunction "VCCA_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U7")
+				(pin "5")
+				(pinfunction "DIR_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "1")
+				(pinfunction "VCCA_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U9")
+				(pin "5")
+				(pinfunction "VCC_5")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "2")
+			(name "5V_BUS")
+			(class "Default")
+			(node
+				(ref "C13")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C14")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C22")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C24")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D6")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D7")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D8")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R20")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "3")
+				(pinfunction "VOUT_3")
+				(pintype "power_out")
+			)
+			(node
+				(ref "U6")
+				(pin "5")
+				(pinfunction "VP_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "6")
+				(pinfunction "VCCB_6")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U8")
+				(pin "6")
+				(pinfunction "VCCB_6")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "3")
+			(name "BOOT")
+			(class "Default")
+			(node
+				(ref "SW2")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW2")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "23")
+				(pinfunction "IO9_23")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "BST")
+			(class "Default")
+			(node
+				(ref "C8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "6")
+				(pinfunction "BST_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "BUCK_SS")
+			(class "Default")
+			(node
+				(ref "C9")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "7")
+				(pinfunction "SS_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "CC1")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "A5")
+				(pinfunction "CC1_A5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R13")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "CC2")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "B5")
+				(pinfunction "CC2_B5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R14")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
+			(name "EN")
+			(class "Default")
+			(node
+				(ref "C18")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW1")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW1")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "8")
+				(pinfunction "EN_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "FB")
+			(class "Default")
+			(node
+				(ref "R10")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "8")
+				(pinfunction "FB_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "GEA2_BUS")
+			(class "Default")
+			(node
+				(ref "D8")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "3")
+				(pinfunction "OUT_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R22")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R23")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R24")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "GEA2_DRV")
+			(class "Default")
+			(node
+				(ref "Q1")
+				(pin "1")
+				(pinfunction "IN_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U9")
+				(pin "4")
+				(pinfunction "Y_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "12")
+			(name "GEA2_J")
+			(class "Default")
+			(node
+				(ref "C26")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "7")
+				(pinfunction "7_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "R23")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "4")
+				(pinfunction "IO3_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "13")
+			(name "GEA2_RX")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "4")
+				(pinfunction "Y_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "28")
+				(pinfunction "IO22_28")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "GEA2_RX_IN")
+			(class "Default")
+			(node
+				(ref "R24")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "GEA2_TX")
+			(class "Default")
+			(node
+				(ref "R21")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "27")
+				(pinfunction "IO21_27")
+				(pintype "passive")
+			)
+			(node
+				(ref "U9")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "16")
+			(name "GEA3_RX")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "26")
+				(pinfunction "IO20_26")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "3")
+				(pinfunction "A_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "GEA3_RX_5V")
+			(class "Default")
+			(node
+				(ref "D7")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R19")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R20")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "4")
+				(pinfunction "B_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
+			(name "GEA3_RX_J")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "4")
+				(pinfunction "4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R19")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "1")
+				(pinfunction "IO1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "19")
+			(name "GEA3_TX")
+			(class "Default")
+			(node
+				(ref "R17")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "25")
+				(pinfunction "IO19_25")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "3")
+				(pinfunction "A_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "20")
+			(name "GEA3_TX_5V")
+			(class "Default")
+			(node
+				(ref "D6")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R18")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "4")
+				(pinfunction "B_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "21")
+			(name "GEA3_TX_J")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "5")
+				(pinfunction "5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R18")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "3")
+				(pinfunction "IO2_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "22")
+			(name "GND")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C13")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C14")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C15")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C16")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C17")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C18")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C19")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C20")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C21")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C22")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C23")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C24")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C25")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C26")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C27")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D3")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D4")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D5")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D6")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D7")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D8")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "8")
+				(pinfunction "8_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "EH_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "EH_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "3")
+				(pinfunction "EH_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "4")
+				(pinfunction "EH_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "A1B12")
+				(pinfunction "GND_A1B12")
+				(pintype "power_in")
+			)
+			(node
+				(ref "J2")
+				(pin "B1A12")
+				(pinfunction "GND_B1A12")
+				(pintype "power_in")
+			)
+			(node
+				(ref "R10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R13")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R14")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R22")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW1")
+				(pin "3")
+				(pinfunction "C_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW1")
+				(pin "4")
+				(pinfunction "D_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW2")
+				(pin "3")
+				(pinfunction "C_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW2")
+				(pin "4")
+				(pinfunction "D_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP4")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "12")
+				(pinfunction "GND_12")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "CP2_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "OV1_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "3")
+				(pinfunction "GND_3")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U2")
+				(pin "1")
+				(pinfunction "RT_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "11")
+				(pinfunction "GND_11")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "14")
+				(pinfunction "GND_14")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "36")
+				(pinfunction "GND_36")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "37")
+				(pinfunction "GND_37")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "38")
+				(pinfunction "GND_38")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "39")
+				(pinfunction "GND_39")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "40")
+				(pinfunction "GND_40")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "41")
+				(pinfunction "GND_41")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "42")
+				(pinfunction "GND_42")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "43")
+				(pinfunction "GND_43")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "44")
+				(pinfunction "GND_44")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "45")
+				(pinfunction "GND_45")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "46")
+				(pinfunction "GND_46")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "47")
+				(pinfunction "GND_47")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "48")
+				(pinfunction "GND_48")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "49")
+				(pinfunction "GND_49")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "50")
+				(pinfunction "GND_50")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "51")
+				(pinfunction "GND_51")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "52")
+				(pinfunction "GND_52")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "53")
+				(pinfunction "GND_53")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "54")
+				(pinfunction "GND_54")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "55")
+				(pinfunction "GND_55")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "56")
+				(pinfunction "GND_56")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "57")
+				(pinfunction "GND_57")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "58")
+				(pinfunction "GND_58")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "59")
+				(pinfunction "GND_59")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "60")
+				(pinfunction "GND_60")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "61")
+				(pinfunction "GND_61")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U5")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U6")
+				(pin "2")
+				(pinfunction "VN_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U8")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U8")
+				(pin "5")
+				(pinfunction "DIR_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U9")
+				(pin "3")
+				(pinfunction "GND_3")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "23")
+			(name "ILM")
+			(class "Default")
+			(node
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "10")
+				(pinfunction "ILM_10")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "24")
+			(name "IO8")
+			(class "Default")
+			(node
+				(ref "R12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "22")
+				(pinfunction "IO8_22")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "25")
+			(name "LED_BUS")
+			(class "Default")
+			(node
+				(ref "R16")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "6")
+				(pinfunction "IO3_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "26")
+			(name "LED_G_A")
+			(class "Default")
+			(node
+				(ref "D5")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R16")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "27")
+			(name "LED_R_A")
+			(class "Default")
+			(node
+				(ref "D4")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R15")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "28")
+			(name "LED_STATUS")
+			(class "Default")
+			(node
+				(ref "R15")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "5")
+				(pinfunction "IO2_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "29")
+			(name "MUX_SS")
+			(class "Default")
+			(node
+				(ref "C4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "11")
+				(pinfunction "SS_11")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "30")
+			(name "OV2")
+			(class "Default")
+			(node
+				(ref "R5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "OV2_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "31")
+			(name "PR1")
+			(class "Default")
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "PR1_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "32")
+			(name "PWR_SRC")
+			(class "Default")
+			(node
+				(ref "R8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "9")
+				(pinfunction "ST_9")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "13")
+				(pinfunction "IO1_13")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "33")
+			(name "RJ_P1")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "2")
+				(pinfunction "+_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "34")
+			(name "RJ_P3")
+			(class "Default")
+			(node
+				(ref "D2")
+				(pin "2")
+				(pinfunction "+_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "35")
+			(name "SW")
+			(class "Default")
+			(node
+				(ref "C8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "L1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "5")
+				(pinfunction "SW_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "36")
+			(name "U0RXD")
+			(class "Default")
+			(node
+				(ref "TP2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "30")
+				(pinfunction "RXD0_30")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "37")
+			(name "U0TXD")
+			(class "Default")
+			(node
+				(ref "TP1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "31")
+				(pinfunction "TXD0_31")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "38")
+			(name "USB_DN")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "A7")
+				(pinfunction "DN1_A7")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "B7")
+				(pinfunction "DN2_B7")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "17")
+				(pinfunction "IO12_17")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "1")
+				(pinfunction "I/O1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "6")
+				(pinfunction "I/O1_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "39")
+			(name "USB_DP")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "A6")
+				(pinfunction "DP1_A6")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "B6")
+				(pinfunction "DP2_B6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "18")
+				(pinfunction "IO13_18")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "3")
+				(pinfunction "I/O2_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "4")
+				(pinfunction "I/O2_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "40")
+			(name "VBUS")
+			(class "Default")
+			(node
+				(ref "C19")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C20")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "A4B9")
+				(pinfunction "VBUS_A4B9")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "B4A9")
+				(pinfunction "VBUS_B4A9")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "7")
+				(pinfunction "IN1_7")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U5")
+				(pin "5")
+				(pinfunction "VBUS_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "41")
+			(name "VIN_APP")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "1")
+				(pinfunction "-_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D2")
+				(pin "1")
+				(pinfunction "-_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D3")
+				(pin "1")
+				(pinfunction "C_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "IN2_2")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "42")
+			(name "VIN_SENSE")
+			(class "Default")
+			(node
+				(ref "C3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "12")
+				(pinfunction "IO0_12")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "43")
+			(name "VSYS")
+			(class "Default")
+			(node
+				(ref "C12")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "OUT_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "8")
+				(pinfunction "OUT_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "3")
+				(pinfunction "VIN_3")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "2")
+				(pinfunction "VIN_2")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "44")
+			(name "unconnected-(J1-Pad2)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "45")
+			(name "unconnected-(J1-Pad6)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "6")
+				(pinfunction "6_6")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "46")
+			(name "unconnected-(J2-SBU1-PadA8)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "A8")
+				(pinfunction "SBU1_A8")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "47")
+			(name "unconnected-(J2-SBU2-PadB8)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "B8")
+				(pinfunction "SBU2_B8")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "48")
+			(name "unconnected-(U2-EN-Pad2)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "2")
+				(pinfunction "EN_2")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "49")
+			(name "unconnected-(U4-IO4-Pad9)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "9")
+				(pinfunction "IO4_9")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "50")
+			(name "unconnected-(U4-IO5-Pad10)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "10")
+				(pinfunction "IO5_10")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "51")
+			(name "unconnected-(U4-IO6-Pad15)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "15")
+				(pinfunction "IO6_15")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "52")
+			(name "unconnected-(U4-IO7-Pad16)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "16")
+				(pinfunction "IO7_16")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "53")
+			(name "unconnected-(U4-IO14-Pad19)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "19")
+				(pinfunction "IO14_19")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "54")
+			(name "unconnected-(U4-IO15-Pad20)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "20")
+				(pinfunction "IO15_20")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "55")
+			(name "unconnected-(U4-IO18-Pad24)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "24")
+				(pinfunction "IO18_24")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "56")
+			(name "unconnected-(U4-IO23-Pad29)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "29")
+				(pinfunction "IO23_29")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "57")
+			(name "unconnected-(U4-NC-Pad4)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "4")
+				(pinfunction "NC_4")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "58")
+			(name "unconnected-(U4-NC-Pad7)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "7")
+				(pinfunction "NC_7")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "59")
+			(name "unconnected-(U4-NC-Pad21)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "21")
+				(pinfunction "NC_21")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "60")
+			(name "unconnected-(U4-NC-Pad32)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "32")
+				(pinfunction "NC_32")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "61")
+			(name "unconnected-(U4-NC-Pad33)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "33")
+				(pinfunction "NC_33")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "62")
+			(name "unconnected-(U4-NC-Pad34)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "34")
+				(pinfunction "NC_34")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "63")
+			(name "unconnected-(U4-NC-Pad35)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "35")
+				(pinfunction "NC_35")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "64")
+			(name "unconnected-(U6-IO4-Pad6)")
+			(class "Default")
+			(node
+				(ref "U6")
+				(pin "6")
+				(pinfunction "IO4_6")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "65")
+			(name "unconnected-(U9-N.C.-Pad1)")
+			(class "Default")
+			(node
+				(ref "U9")
+				(pin "1")
+				(pinfunction "N.C._1")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "66")
+			(name "unconnected-(U10-N.C-Pad1)")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "1")
+				(pinfunction "N.C_1")
+				(pintype "passive+no_connect")
+			)
+		)
+	)
+)
