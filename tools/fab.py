@@ -6,10 +6,10 @@ Writes fab/rev-A/:
   geospring_adapter_gerbers.zip   Gerbers + Excellon drill (4 layers)
   bom_jlc.csv                     JLC BOM (Economic PCBA, top side SMT)
   cpl_jlc.csv                     JLC pick-and-place
-  hand_assembly.csv               Parts not assembled by JLC
+  hand_assembly.csv               Parts not assembled by JLC (none in rev A)
   check.txt                       Results of the checks below
 Checks: BOM refs == CPL refs; every BOM line has an LCSC id; no DNP, test
-pad or THT part in BOM/CPL; DRC clean with schematic parity; JLC tooling
+pad or hand-fit part in BOM/CPL; DRC clean with schematic parity; JLC tooling
 holes present (count and diameter); 4 copper layers in the Gerber set;
 every via tented front and back (board setting, per-via state, and no
 F.Mask/B.Mask Gerber flash at any via).
@@ -34,7 +34,9 @@ OUT = os.path.join(ROOT, "fab", "rev-A")
 LAYERS = "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts"
 TOOLING_D = 1.152   # JLC Economic PCBA tooling hole (NPTH)
 TOOLING_MIN = 2
-HAND = {"J1": "RJ45 C385834, THT. Hand-solder after PCBA (Economic PCBA is SMT only)."}
+# Parts the user fits by hand. Empty: JLC fits J1 (RJ45 C385834, THT) in the
+# Economic PCBA order (THT is soldered by wave, selective or hand at JLC).
+HAND = {}
 
 # CPL rotation offsets by footprint library. JLC-MCP footprints are JLC's own
 # (EasyEDA) footprints, so they need none. KiCad R/C 0402 are symmetric.
@@ -184,7 +186,7 @@ def bom(log):
         w.writerows(hand)
     refs = {r for _, (rs, _v) in lines for r in rs}
     log.append(f"BOM: {len(lines)} lines, {len(refs)} parts; hand assembly: "
-               f"{', '.join(h[0] for h in hand)}")
+               f"{', '.join(h[0] for h in hand) or 'none'}")
     dnp = sorted((r for r, p in BY_REF.items() if p.dnp), key=refkey)
     log.append(f"DNP (not in BOM/CPL): {', '.join(dnp)}")
     return refs
