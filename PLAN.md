@@ -202,7 +202,7 @@ Phase 1 notes:
 - Export a 3D STEP of the board for the enclosure.
 - Render top/bottom PNGs for review.
 
-### Phase 8 — Housing design `[R]`
+### Phase 8 — Housing design `[R]` (drafted, see docs/enclosure.md)
 
 - CadQuery script in `mech/`, parameters from the board STEP.
 - Two-part snap or screw shell, 3D-printable without supports where possible.
@@ -280,3 +280,7 @@ Phase 1 notes:
 - 2026-12-05 — Phases 6–7 drafted: 56 × 44 mm 2-layer board, connectors on
   the bottom edge, autorouted with KiCadRoutingTools, DRC 0/0/0. ESP32 NC
   pins changed to no_connect type (no connectivity change otherwise).
+- 2026-12-05 — Phase 8 drafted: 61 × 61 × 23 mm two-part snap enclosure,
+  antenna bay 13 mm behind the board, pinholes and LED guides, Command-strip
+  recess. Fit check: 0 overlaps with the board STEP. USB-C moved flush with
+  the board edge (rerouted, DRC still clean).

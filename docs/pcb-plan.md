@@ -29,8 +29,8 @@ Rebuild it with `bash tools/route_pcb.sh` (placement → autoroute → DRC).
 ```
 
 - **Connectors.** USB-C (J2) and RJ45 (J1) sit on the bottom edge, so both
-  cables leave the same side. The RJ45 mouth is flush with the edge. The
-  USB-C shell overhangs the edge by about 0.6 mm.
+  cables leave the same side. The RJ45 mouth and the USB-C
+  receptacle face are flush with the edge.
 - **Module.** U4 is at the top centre. Its bus pins (IO19–IO22) face right,
   USB pins face down and 3V3 faces left. The blocks follow that pin-out.
 - **Antenna connector.** It is on the top face of the module, at its
@@ -64,7 +64,7 @@ Rebuild it with `bash tools/route_pcb.sh` (placement → autoroute → DRC).
 - `kicad-cli pcb drc --schematic-parity`: **0 violations, 0 unconnected,
   0 parity issues**.
 - Renders: `docs/review/pcb/` (top, bottom, 3D top, 3D bottom, 3D iso).
-- STEP for the enclosure: `hw/kicad/geospring_adapter.step`.
+- STEP for the enclosure check: `build/board.step` (not in git; `kicad-cli pcb export step --subst-models -o build/board.step hw/kicad/geospring_adapter.kicad_pcb`).
 
 ## 5. Changes made during layout
 

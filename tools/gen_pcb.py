@@ -36,7 +36,7 @@ CORNER = 1.5                   # outline corner radius
 # ref: (x, y, rot). Blocks follow docs/pcb.md.
 PLACE = {
     # --- connectors, bottom edge (cables exit the same way) ---
-    "J2": (11.0, 39.25, 0),     # USB-C, shell front ~0.6 mm past the edge
+    "J2": (11.0, 40.4, 0),      # USB-C, receptacle face flush with the edge
     "J1": (45.5, 34.99, 0),     # RJ45, mouth flush with the bottom edge
     # --- module, top centre; antenna connector on its top face ---
     "U4": (27.0, 9.5, 0),

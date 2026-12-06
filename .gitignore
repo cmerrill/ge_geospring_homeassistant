@@ -21,3 +21,4 @@ tools/ext/
 hw/kicad/erc.rpt
 build/
 hw/kicad/drc.rpt
+mech/out/assembly.step
