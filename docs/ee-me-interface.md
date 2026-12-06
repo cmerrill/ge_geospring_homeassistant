@@ -151,5 +151,5 @@ For all holes:
 - Antenna: Molex 146153 (35 × 9 mm FPC dipole, ground-plane independent). It sticks to the inside of the lid back wall.
 - The bay is 11 mm deep behind the board back edge (R-5: ≥ 10 mm from the PCB ground). The fit check measures 11.7 mm from the PCB to the FPC.
 - SW1 and SW2 have pinholes again (U-3, U-4). Keep them at their P2 positions.
-- Cable: from the antenna's −X end (u ≈ 1.5), down and forward across the bay to the W.FL plug at (6.6, 2.6). The plug cable leaves toward the back edge. Keep the strip u 0–8, v 0–4 free of parts over 4 mm tall.
+- Cable: drops off the antenna bottom edge at u ≈ 21 (feed, ± 3 mm), one 4 mm bend, then straight across the bay to the W.FL plug at (6.6, 2.6). It crosses the back edge at u ≈ 9–11, ≈ 2.7 mm above the PCB top. The fit check finds no part under it; do not add parts over 2 mm tall in u 6–12, v 0–3.
 - Metal: `enclosure.py --check` reports each screw's distance to the antenna. H1 10.6 mm, H2 24.4 mm, H3 40.2 mm (≥ 10 mm).

@@ -110,13 +110,19 @@ GROOVE_X = 0.45                 # extra groove depth for the swing
 # top edge butts against the roof; the +X edge against one locating rib. The
 # -X end (solder area, cable) stays open. The cable is the antenna's own
 # 1.13 mm coax or a W.FL / MHF III pigtail soldered on in its place (note A).
-ANT_L, ANT_W = 35.0, 9.0        # radiating flex (datasheet: without solder area)
-ANT_SOLDER = 4.0                # solder area at the -X end (assumed; check the part)
+ANT_L, ANT_W = 35.0, 9.0        # flex size (datasheet)
 ANT_T = 0.2                     # flex 0.1 + 3M 9077 adhesive
 ANT_X1 = 18.5                   # +X edge (against the rib)
-ANT_X0 = ANT_X1 - ANT_L - ANT_SOLDER   # -X end of the solder area
-ANT_JOINT = (2.0, 3.0, 1.6)     # solder joint: from the -X end, size, height
-ANT_CABLE = 1.13                # cable diameter (an 0.81 mm pigtail also fits)
+ANT_X0 = ANT_X1 - ANT_L         # -X edge
+# Feed (from the LCSC product photo, about +-3 mm): two solder pads on the
+# flex face, about 44 % along the length from one end, at the long edge. The
+# cable lies on the face and leaves that long edge at 90 deg, in the flex
+# plane. Mount the flex with the pads near -X and the cable edge DOWN: the
+# cable then drops off the bottom edge into the bay.
+ANT_FEED = 15.5                 # feed centre from the -X edge
+ANT_JOINT = (3.0, 5.0, 1.6)     # solder joint: width (x), height (z) up from the bottom edge, depth
+ANT_CABLE = 0.81                # cable: the soldered-on AMMC pigtail (me-bom note A)
+CABLE_R_MIN = 4.0               # min bend radius, about 5 x the cable OD
 BAY = 11.0                      # antenna bay behind the board (R-5: >= 10 mm)
 METAL_MIN = {"H1": 10.0, "H2": 10.0, "H3": 10.0}   # R-6
 RIB_T, RIB_D, RIB_GAP = 1.0, 1.0, 0.3   # +X locating rib: width, depth, gap to the FPC
@@ -478,17 +484,19 @@ def hinge_zones(part):
     return [("hinge skirt + lip", (-X_OUT, X_OUT, y0, Y_OUT_B + 1, z0, Z_SPLIT + 0.5))]
 
 
+_FX = ANT_X0 + ANT_FEED                     # feed x
+_CY = Y_IN_B - ANT_T - ANT_CABLE / 2         # cable axis on the flex face
+
+
 def antenna():
-    """FPC antenna on the back wall: (flat FPC, solder joint, cable stub)."""
+    """FPC antenna on the back wall: (flat FPC, solder joint, cable on the
+    face from the joint down to the bottom edge)."""
     fpc = box(ANT_X0, ANT_X1, Y_IN_B - ANT_T, Y_IN_B, ANT_Z0, ANT_Z1)
-    jx, js, jh = ANT_JOINT
-    zm = (ANT_Z0 + ANT_Z1) / 2
-    joint = box(ANT_X0 + jx - js / 2, ANT_X0 + jx + js / 2, Y_IN_B - jh, Y_IN_B - 0.01,
-                zm - js / 2, zm + js / 2)
-    cd = ANT_CABLE
-    cable = (cq.Workplane("YZ").workplane(offset=ANT_X0 - 0.5)
-             .center(Y_IN_B - ANT_T - cd / 2, zm).circle(cd / 2)
-             .extrude(jx + 0.5))
+    jw, jz, jd = ANT_JOINT
+    joint = box(_FX - jw / 2, _FX + jw / 2, Y_IN_B - jd, Y_IN_B - 0.01,
+                ANT_Z0, ANT_Z0 + jz)
+    cable = (cq.Workplane("XY").workplane(offset=ANT_Z0 - 0.01).center(_FX, _CY)
+             .circle(ANT_CABLE / 2).extrude(jz))
     return fpc, joint, cable
 
 
@@ -499,33 +507,70 @@ def antenna_zone():
 
 
 # W.FL / MHF III receptacle on the module (ee-me-interface section 4) and a
-# cable route from the antenna's -X end: down and forward across the bay to
-# the plug, which the cable leaves toward the back.
+# cable route: off the flex bottom edge, one arc of radius CABLE_R_MIN in a
+# vertical plane (from straight down to the plug direction), then a straight
+# run to the plug. A right-angle W.FL plug turns freely about its mating
+# axis, so its cable can leave toward the antenna feed.
 WFL = (6.6, 2.6)
-_ZM = (ANT_Z0 + ANT_Z1) / 2
-CABLE_ROUTE = [  # (x, y, z) in the enclosure frame
-    (ANT_X0 - 0.5, Y_IN_B - ANT_T - ANT_CABLE / 2, _ZM),
-    (ANT_X0 - 0.3, Y_IN_B - 4.0, _ZM - 2.5),
-    (bx(WFL[0]) - 4.0, BH / 2 + 3.0, Z_PCB_TOP + 5.5),
-    (bx(WFL[0]) - 3.0, by(WFL[1]) + 0.5, Z_PCB_TOP + 4.5),
-    (bx(WFL[0]), by(WFL[1]), Z_PCB_TOP + 3.5),
-]
+Z_PLUG = Z_PCB_TOP + 3.5                    # cable axis at the plug
+_P0 = cq.Vector(_FX, _CY, ANT_Z0)          # cable leaves the flex edge here
+_PT = cq.Vector(bx(WFL[0]), by(WFL[1]), Z_PLUG)
+
+
+def _route_geometry(r=CABLE_R_MIN):
+    """Arc + line in the vertical plane through _P0 and _PT. Returns the
+    plane, (start, arc mid, tangent point, end) in plane coordinates
+    (s along the horizontal, z relative to _P0)."""
+    dh = cq.Vector(_PT.x - _P0.x, _PT.y - _P0.y, 0)
+    h = dh.normalized()
+    plane = cq.Plane(origin=_P0, xDir=h, normal=h.cross(cq.Vector(0, 0, 1)))
+    tx, tz = dh.Length, _PT.z - _P0.z
+    cx, cz = r, 0.0                         # arc centre: starts at (0, 0) heading down
+    vx, vz = tx - cx, tz - cz
+    d = math.hypot(vx, vz)
+    base, off = math.atan2(vz, vx), math.acos(r / d)
+    best = None
+    for th in (base + off, base - off):
+        th %= 2 * math.pi
+        px, pz = cx + r * math.cos(th), cz + r * math.sin(th)
+        ux, uz = -math.sin(th), math.cos(th)     # counter-clockwise travel
+        if (tx - px) * ux + (tz - pz) * uz > 0 and math.pi < th <= 2 * math.pi:
+            best = th
+    th = best
+    tm = (math.pi + th) / 2
+    return plane, (0.0, 0.0), (cx + r * math.cos(tm), cz + r * math.sin(tm)), \
+        (cx + r * math.cos(th), cz + r * math.sin(th)), (tx, tz)
+
+
+def _cable_path():
+    """[arc, line] edges of the cable route, in the enclosure frame."""
+    plane, p0, pm, pt, pe = _route_geometry()
+    w = [plane.toWorldCoords(q) for q in (p0, pm, pt, pe)]
+    return [cq.Edge.makeThreePointArc(w[0], w[1], w[2]), cq.Edge.makeLine(w[2], w[3])]
 
 
 def cable_length():
-    """Length of the cable route (antenna exit to the W.FL plug), mm."""
-    pts = [cq.Vector(*p) for p in CABLE_ROUTE]
-    return cq.Workplane().spline(pts, includeCurrent=False).val().Length()
+    """Length of the cable route (antenna edge to the W.FL plug), mm."""
+    return sum(e.Length() for e in _cable_path())
+
+
+def cable_min_radius():
+    """Bend radius of the route: the arc radius (the rest is straight), mm."""
+    return _cable_path()[0].radius()
+
+
+def cable_exit_angle():
+    """Slope of the straight run into the plug, degrees from horizontal."""
+    _, _, _, pt, pe = _route_geometry()
+    return math.degrees(math.atan2(pe[1] - pt[1], pe[0] - pt[0]))
 
 
 def cable_route(d=ANT_CABLE + 0.4):
-    """Swept tube along CABLE_ROUTE (cable diameter + 0.4 mm)."""
-    pts = [cq.Vector(*p) for p in CABLE_ROUTE]
-    path = cq.Workplane().spline(pts, includeCurrent=False)
-    t0 = (pts[1] - pts[0]).normalized()
-    prof = cq.Workplane(cq.Plane(origin=pts[0], xDir=t0.cross(cq.Vector(0, 0, 1)).normalized()
-                                 if abs(t0.z) < 0.9 else cq.Vector(1, 0, 0), normal=t0)).circle(d / 2)
-    return prof.sweep(path)
+    """Swept tube along the cable route (cable diameter + 0.4 mm)."""
+    path = cq.Wire.assembleEdges(_cable_path())
+    prof = cq.Workplane(cq.Plane(origin=_P0, xDir=cq.Vector(1, 0, 0),
+                                 normal=cq.Vector(0, 0, -1))).circle(d / 2)
+    return prof.sweep(cq.Workplane().add(path))
 
 
 def board_solids(dz=0.0):
@@ -657,11 +702,16 @@ def check(base, lid):
           f"base {hb0:.3f} mm3")
     cr = cable_route().val()
     hc = overlaps([cr], b) + overlaps([cr], l)
-    tall = [s for s in parts if s.BoundingBox().zmax > Z_PCB_TOP + 4.0]
-    hb = overlaps(tall, cr)
-    ok &= not hc and not hb
-    print(f"  cable route antenna -> W.FL (tube {ANT_CABLE + 0.4:.2f} mm): base/lid "
-          f"{len(hc)} hits, parts > 4 mm tall {len(hb)} hits; length {cable_length():.0f} mm")
+    hb = overlaps(parts, cr)
+    rmin = cable_min_radius()
+    ok &= not hc and not hb and rmin >= CABLE_R_MIN
+    print(f"  cable route antenna edge -> W.FL (tube {ANT_CABLE + 0.4:.2f} mm): base/lid "
+          f"{len(hc)} hits, board parts {len(hb)} hits {hb[:3]}; length {cable_length():.0f} mm")
+    print(f"  cable min bend radius {rmin:.1f} mm (>= {CABLE_R_MIN:g} mm)",
+          "OK" if rmin >= CABLE_R_MIN else "FAIL")
+    print(f"  straight run into the plug: {cable_exit_angle():.0f} deg up from horizontal")
+    print(f"  feed x {_FX:.1f} (from the photo, +-3 mm); cable drops off the bottom "
+          f"edge at z {ANT_Z0:.1f}, {ANT_Z0 - Z_PCB_TOP:.1f} mm above the PCB top")
 
     print("\n[5] hinge sweep (lid swung open about the lip, front up)")
     free = 0

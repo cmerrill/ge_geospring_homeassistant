@@ -149,16 +149,24 @@ needed.
   edge (R-5: ≥ 10 mm from the PCB ground).
   - The top edge butts against the roof. The +X end butts against one
     locating rib (1.0 wide, 1.0 deep, 0.3 mm from the FPC).
-  - The −X end (4 mm solder area, assumed) and the bottom edge stay open, so
-    the cable can leave either way.
-  - The FPC spans x −20.5…18.5 and z 11.8…20.8. The lid wall starts above
+  - The −X end and the bottom edge stay open.
+  - The FPC spans x −16.5…18.5 and z 11.8…20.8. The lid wall starts above
     the lap ring at z 9.5.
-- **Antenna cable (R-7).** Ø1.13 mm (Molex) or Ø0.81 mm (W.FL pigtail). The
-  W.FL plug is at board (6.6, 2.6). The route from the −X end down and
-  forward to the plug is 17 mm long.
-  - The fit check sweeps a Ø1.53 mm tube along this route: no hit on the
-    base, the lid or parts over 4 mm tall.
-  - Keep every bend radius ≥ 5 mm (≈ 4.5 × cable OD).
+  - Feed (from the LCSC product photo, ± 3 mm): two solder pads on the flex
+    face, ≈ 44 % along the length from one end, at a long edge. The cable
+    leaves that long edge at 90°, in the flex plane. Mount the flex with the
+    pads toward −X and the cable edge **down**. The feed is then at x ≈ −1.
+- **Antenna cable (R-7).** Ø0.81 mm AMMC pigtail (me-bom note A). The W.FL
+  plug is at board (6.6, 2.6).
+  - Route: the cable drops off the flex bottom edge (4.4 mm above the PCB
+    top). It bends forward in one 4 mm-radius arc, then runs straight to
+    the plug, 11° up from horizontal. Length 22 mm from the flex edge.
+  - The right-angle plug turns freely as it mates. Turn its cable toward
+    the antenna feed (back and right).
+  - The fit check sweeps a Ø1.21 mm tube along this route: no hit on the
+    base, the lid or any board part. It also passes for the feed anywhere
+    from 3 mm left to 4 mm right of the estimate (route 20–25 mm).
+  - Keep every bend radius ≥ 4 mm (≈ 5 × cable OD).
   - Coil any extra cable once in the bay, loop Ø ≥ 12 mm. The bay is
     44.8 × 11 mm and ≥ 18 mm high.
   - Nothing in the lid crosses the bay between the board edge and the back
@@ -275,8 +283,8 @@ Fixes made for printing:
 
 1. Optional: press light-pipe stubs into the LED holes of the lid.
 2. Stick the FPC antenna to the inside of the lid back wall. Push its top
-   edge against the roof and its +X end against the rib. The solder end and
-   the cable are at the −X end (the USB side).
+   edge against the roof and its +X end against the rib. The solder pads
+   are left of centre (toward the USB side) and the cable hangs down.
 3. Put the board on the base bosses. The connectors go into the front
    openings.
 4. Drive 2 × M3 × 6 into H1 and H2 until the heads seat.
@@ -306,7 +314,8 @@ it.
 3. Roof clearance over the tallest part, and the minimum lid-to-part gap.
 4. Antenna: distance from each screw to the FPC (≥ 10 mm), PCB to FPC
    (≥ 10 mm, R-5), FPC, joint and cable vs board, base and lid, and the
-   cable route tube vs base, lid and tall parts, with its length.
+   cable route tube vs base, lid and all board parts, its length and its
+   bend radius (≥ 4 mm).
 5. Hinge sweep: lid vs base at 1–15° of swing. It needs ≥ 6° free swing.
 6. Negative control: the board moved 1.5 mm up. The check must find hits.
 7. Cable plugs, fully mated: overlap with base and lid, and clearance.
@@ -325,11 +334,11 @@ antenna Molex 146153, 45° hinge):
 | [2] Thread engagement | 4.4 mm (H1, H2), 7.6 mm (H3). H3 head 0.5 mm below the back face |
 | [3] Roof over J1 (tallest, 12.7 mm) | 0.75 mm. Minimum lid-to-part gap 0.20 mm |
 | [3] H3 post to PCB | 0.13 mm |
-| [4] Screw to antenna | H1 10.6 mm, H2 24.4 mm, H3 40.2 mm (≥ 10) |
-| [4] PCB to antenna | 11.7 mm (R-5: ≥ 10 mm) |
-| [4] Antenna position | x −20.5…18.5 (inner wall ±22.4), z 11.8…20.8 (lid wall from z 9.5) |
+| [4] Screw to antenna | H1 10.6 mm, H2 25.5 mm, H3 38.8 mm (≥ 10) |
+| [4] PCB to antenna (incl. joint and cable) | 10.4 mm (R-5: ≥ 10 mm) |
+| [4] Antenna position | x −16.5…18.5 (inner wall ±22.4), z 11.8…20.8 (lid wall from z 9.5). Feed x −1.0 |
 | [4] Antenna vs parts | FPC, joint, cable: 0 hits on board, base and lid |
-| [4] Cable route (Ø1.53 tube) | 0 hits on base, lid and parts over 4 mm tall. Length 17 mm |
+| [4] Cable route (Ø1.21 tube) | 0 hits on base, lid and board parts. Length 22 mm, bend radius 4.0 mm, 11° into the plug |
 | [5] Hinge free swing | 8° (needs 6°) |
 | [6] Negative control (board +1.5 mm) | 5 hits found: the check works |
 | [7] RJ45 plug + latch | 0 overlap, 0.90 mm clearance. Seats fully. Sticks out 4.8 mm: latch tail outside, thumb access OK |
@@ -352,9 +361,9 @@ Renders in `docs/review/mech/`:
 - Test-print the hinge. Tune `HFIT`, `LIP` and `GROOVE_X` if the lid is
   stiff or loose.
 - Check the pilot hole size with the actual screws and filament.
-- The Molex 146153 solder area (4 mm at the −X end) is assumed. The
-  sales drawing was not found. Check the real part: the −X end and the
-  bottom edge are open, so a different cable exit still fits.
+- The Molex 146153 feed position is from a product photo (± 3 mm). The
+  sales drawing was not found. Check the real part. The route passes for
+  a feed 3 mm left to 4 mm right of the estimate.
 - If a W.FL pigtail replaces the antenna's own cable (me-bom note A), check
   RSSI at bring-up (A-5).
 - The RJ45 latch side is from the STEP shape (latch down). Check it on the

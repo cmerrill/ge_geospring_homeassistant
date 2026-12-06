@@ -5,7 +5,7 @@ Status: **draft** (rev A, 4-layer board). Three M3 screws: two hold the board, o
 
 | # | Item | Part (proposed) | Qty/unit | Source | Notes |
 |---|---|---|---|---|---|
-| 1 | 2.4 GHz FPC antenna, adhesive, U.FL (MHF1) plug, plus a W.FL / MHF III pigtail (option (a), see note A) | **Molex 146153-0050**: FPC 35 × 9 × 0.1 mm (without solder area), balanced dipole, ground-plane independent, Ø1.13 mm cable 50 mm, 3M 9077 adhesive. 2.4–2.5 / 5.15–5.85 / 5.925–7.125 GHz; at 2.4 GHz 3.2 dBi peak, > 78 % efficiency. Pigtail: **Amphenol RF A-2PA-081-100B2**, AMMC to AMMC, Ø0.81 mm, 100 mm. Cut in half: two 50 mm pigtails (2 units) | 1 antenna + ½ jumper | Antenna: LCSC C916292 (≈ $2.64, 82 in stock 2026-12-06), Farnell / element14 3107399. Jumper: DigiKey A-2PA-081-100B2 (in stock 2026-12-06) | See note A. Datasheet: `datasheets/Molex_146153_MOLEX-146153.pdf` (git-ignored) |
+| 1 | 2.4 GHz FPC antenna, adhesive, U.FL (MHF1) plug, plus a W.FL / MHF III pigtail (option (a), see note A) | **Molex 146153-0050**: FPC 35 × 9 × 0.1 mm, cable off a long edge at 90°, balanced dipole, ground-plane independent, Ø1.13 mm cable 50 mm, 3M 9077 adhesive. 2.4–2.5 / 5.15–5.85 / 5.925–7.125 GHz; at 2.4 GHz 3.2 dBi peak, > 78 % efficiency. Pigtail: **Amphenol RF A-2PA-081-100B2**, AMMC to AMMC, Ø0.81 mm, 100 mm. Cut in half: two 50 mm pigtails (2 units) | 1 antenna + ½ jumper | Antenna: LCSC C916292 (≈ $2.64, 82 in stock 2026-12-06), Farnell / element14 3107399. Jumper: DigiKey A-2PA-081-100B2 (in stock 2026-12-06) | See note A. Datasheet: `datasheets/Molex_146153_MOLEX-146153.pdf` (git-ignored) |
 | 2 | Enclosure, 2 parts | 3D printed (PETG or ASA) | 1 set | Self-printed | CadQuery source in `mech/` |
 | 3 | Adhesive mount | 3M Command strip, small (≈ 16 mm wide) | 1 | Retail | Lies on the flat base face, between two V-grooves (17 mm between the inner edges). Pull tab points sideways |
 | 4 | Patch cable to heater | Cat5e/Cat6 straight, 0.3–1 m | 1 | Retail | T568A or T568B, not crossover |
@@ -26,7 +26,8 @@ an adhesive FPC on the inside of the lid back wall, 11 mm behind the PCB.
   I-PEX MHF III and Amphenol AMMC as compatible. Hirose W.FL jumpers are
   obsolete at DigiKey (2026-12-06), so use Amphenol A-2PA-081-100B2
   (AMMC both ends, Ø0.81 mm, 100 mm, active). Cut it in half: one 50 mm
-  pigtail per unit. The cable route is 17 mm, so 50 mm leaves slack.
+  pigtail per unit. The cable route is 22 mm from the flex edge, plus
+  ≈ 5 mm on the flex face, so 50 mm leaves slack.
 - Solder: remove the Molex cable from the feed pads. Strip the pigtail and
   solder the centre and the braid to the same pads. Keep the unshielded
   part ≤ 2 mm. Coil any extra length in the bay.

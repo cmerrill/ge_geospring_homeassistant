@@ -191,12 +191,13 @@ def main():
          "lid_antenna.png", (0, -90, 110), focal=(0, enc.Y_IN_B - 6, zm), zoom=1.3,
          notes=["Lid inside (turned over) with the antenna (orange) on the back wall",
                 "Molex 146153: 35 x 9 mm flex, top edge on the roof, +X edge on the rib",
-                "Solder area and cable at the -X end (right here: the lid is turned over)"])
+                "Solder pads left of centre, cable drops off the bottom edge (lid turned over)"])
     shot([actor(f_base, SHELL), actor(f_board, GREEN), actor(f_scr, METAL),
           actor(f_lid, LID, opacity=0.25), actor(f_ant, ANTC), actor(f_cab, CABLE)],
          "antenna_in_lid.png", (-110, -90, 140), focal=(-6, 18, 12), zoom=1.3,
          notes=["Closed, lid transparent: antenna on the back wall, 11 mm behind the PCB",
-                f"Cable route to the W.FL plug: {enc.cable_length():.0f} mm (dia {enc.ANT_CABLE} mm)"])
+                f"Cable: off the bottom edge, 4 mm bend, straight to the W.FL plug: "
+                f"{enc.cable_length():.0f} mm (dia {enc.ANT_CABLE} mm)"])
     xa = (enc.ANT_X0 + enc.ANT_X1) / 2
     section_view(base, lid, board, ant, xa, "section_antenna.png",
                  ["Section through the antenna (dark line on the back wall)",
