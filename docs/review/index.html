@@ -83,19 +83,149 @@ ol{margin:0;padding-left:22px}li{margin-bottom:8px}
 <body>
 <header class="band">
  <div class="wrap">
-  <h1>GeoSpring adapter: schematic ready for approval</h1>
-  <p class="lede">Rev A of the RJ45 → Home Assistant adapter for the PH40S10BPY. Phase 5 turns the approved block diagram into a four-sheet KiCad 10 schematic with every value calculated, ERC clean and the netlist checked pin by pin.</p>
+  <h1>GeoSpring adapter: rev A drafted through fab outputs</h1>
+  <p class="lede">Rev A of the RJ45 → Home Assistant adapter for the PH40S10BPY. Overnight, the cleaned schematic went through PCB planning, layout and routing (DRC clean), the 3D-printed enclosure (fit-checked against the board) and the JLCPCB fab package. Nothing has been ordered.</p>
   <nav class="nav" aria-label="Review phases">
+   <a href="#attention" class="on">Needs your attention</a>
+   <a href="#phase-6">Phases 6–7 · PCB</a>
+   <a href="#phase-8">Phase 8 · housing</a>
+   <a href="#phase-9">Phase 9 · fab outputs</a>
+   <a href="#phase-5">Phase 5 · schematic</a>
    <a href="#phase-4">Phase 4 · block diagram ✓</a>
-   <a href="#phase-5" class="on">Phase 5 · schematic</a>
-   <a class="todo">Phase 6 · PCB plan</a>
-   <a class="todo">Phase 7 · layout</a>
-   <a class="todo">Phase 8 · housing</a>
-   <a class="todo">Phase 9 · fab outputs</a>
   </nav>
-  <div class="ask"><b>Decision needed:</b> approve the schematic (values, GPIO use, DNP set and the accepted risks below) so PCB planning can start.</div>
+  <div class="ask"><b>Decisions needed:</b> (1) pick the antenna (the module is W.FL / MHF III, not U.FL); (2) approve the schematic, board, enclosure and fab package below, or send changes. You place the JLCPCB order.</div>
  </div>
 </header>
+
+<section class="band" id="attention" style="padding-top:0">
+ <div class="wrap grid2">
+  <div class="panel">
+   <h2>Needs your attention</h2>
+   <ol>
+    <li><b>Antenna connector (decision).</b> The ESP32-C6-MINI-1U has a 3rd-generation W.FL / MHF III / AMMC receptacle, not U.FL. The approved Molex 146153 has an MHF1 (U.FL) plug, so it does not mate. Proposed: an FPC antenna with a W.FL / MHF III plug (Espressif's certified antenna is TFPD08H10060011, ≤ 2.33 dBi). Fallback: keep the Molex and add an MHF III-to-U.FL adapter jumper. See docs/me-bom.md note A.</li>
+    <li><b>Routing is automatic.</b> DRC is clean, but nobody has hand-polished it. Several slow signals cross the bottom GND plane. Look at the copper views below.</li>
+    <li><b>JLC preview.</b> Before paying, check D4/D5 polarity and IC rotations in JLC's placement preview. The CPL needs no rotation offsets by design (all ICs use JLC's own footprints).</li>
+    <li><b>Enclosure fit is modelled, not printed.</b> Snap bumps and clearances need a test print.</li>
+   </ol>
+  </div>
+  <div class="panel">
+   <h2>Changes made overnight</h2>
+   <table class="stack">
+    <thead><tr><th>Change</th><th>Why</th></tr></thead>
+    <tbody>
+     <tr><td><span class="tag chg">ESP32 NC pins → no_connect</span></td><td>The seven stacked NC pins formed one net, and the router joined them. Now each is its own unconnected pin. 0 differences against the Phase 5 netlist baseline otherwise.</td></tr>
+     <tr><td><span class="tag chg">U6 footprint → JLC SOT-23-6</span></td><td>KiCad's SOT-23-6 is 180° from JLC's reference. JLC's own footprint removes the CPL rotation offset. Same pins and nets.</td></tr>
+     <tr><td><span class="tag chg">USB-C flush with edge</span></td><td>The receptacle face sat 1.2 mm inside the board edge. Moved so the plug reaches it through the enclosure wall.</td></tr>
+     <tr><td><span class="tag chg">USB-C footprint silk</span></td><td>Three silk lines ran off the board edge. Removed from the project copy.</td></tr>
+     <tr><td><span class="tag chg">ME BOM antenna</span></td><td>See item 1 on the left.</td></tr>
+    </tbody>
+   </table>
+   <p class="foot" style="margin-top:10px">Commits: 02c4420 (Phases 6–7), ce3ac93 (Phase 8), 91a87f7 (Phase 9).</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="phase-6" style="padding-top:0">
+ <div class="wrap">
+  <p class="phase">Phases 6–7 · PCB plan, layout, routing</p>
+  <div class="stats">
+   <div class="stat"><b>56 × 44</b><span>mm, 2 layers, 1.6 mm</span></div>
+   <div class="stat"><b>0 / 0 / 0</b><span>DRC violations / unconnected / parity</span></div>
+   <div class="stat"><b>98</b><span>vias (0.6 / 0.3 mm)</span></div>
+   <div class="stat"><b>0.2 / 0.5</b><span>mm signal / power tracks</span></div>
+   <div class="stat"><b>3 × M2</b><span>holes, plastic pins only</span></div>
+  </div>
+  <div class="panel">
+   <div class="tabs" role="tablist" id="pcbtabs"></div>
+   <div class="sheet"><a id="pcblink" target="_blank" rel="noopener"><img id="pcbimg" alt=""></a></div>
+   <p class="foot" style="margin-top:10px">Cables leave the bottom edge (USB-C left, RJ45 right). The module sits top centre; its bus pins face right, USB pins down and 3V3 left, so the blocks follow that pin-out. The antenna connector is the gold disc at the module's top-left corner. GEA2 parts (right column) are placed and routed but DNP. Generated by <code>tools/gen_pcb.py</code> and <code>tools/route_pcb.sh</code> (KiCadRoutingTools).</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap grid2">
+  <div class="panel">
+   <h2>Placement by block</h2>
+   <table class="stack">
+    <thead><tr><th>Block</th><th>Where</th></tr></thead>
+    <tbody>
+     <tr><td>3V3 buck U2, L1, C6–C11</td><td>Left column. C7 (100 nF) and C6 (10 µF) sit at the VIN/GND pins; SW node is short.</td></tr>
+     <tr><td>5V_BUS LDO U3</td><td>Left column, below the buck.</td></tr>
+     <tr><td>USB ESD U5, CC resistors</td><td>Directly above J2.</td></tr>
+     <tr><td>Input D1–D3, C1/C2; mux U1</td><td>Between the connectors, mux above the diodes.</td></tr>
+     <tr><td>GEA3 U7, U8, D6, D7, ESD U6</td><td>Right of the module, above the RJ45.</td></tr>
+     <tr><td>GEA2 (DNP)</td><td>Far-right column.</td></tr>
+     <tr><td>RESET, LEDs / BOOT, test pads</td><td>Top-left / top-right, under the lid pinholes.</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="panel">
+   <h2>Rules</h2>
+   <table class="stack">
+    <thead><tr><th>Rule</th><th>Value</th></tr></thead>
+    <tbody>
+     <tr><td>Clearance</td><td class="n">0.15 mm (power 0.2 mm)</td></tr>
+     <tr><td>Power tracks</td><td>VIN_APP, VBUS, VSYS, SW, RJ_P1/P3 0.5 mm; 3V3 0.4 mm; 5V_BUS 0.3 mm</td></tr>
+     <tr><td>USB D+/D−</td><td>Routed as a pair; full speed, no impedance control</td></tr>
+     <tr><td>GND</td><td>Pour on both layers; SMD pads solid, THT pads with thermals</td></tr>
+     <tr><td>Edge clearance</td><td class="n">0.3 mm</td></tr>
+    </tbody>
+   </table>
+   <p class="foot" style="margin-top:10px">Full plan in docs/pcb-plan.md.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="phase-8" style="padding-top:0">
+ <div class="wrap">
+  <p class="phase">Phase 8 · housing</p>
+  <div class="stats">
+   <div class="stat"><b>61 × 61 × 23</b><span>mm outside</span></div>
+   <div class="stat"><b>2</b><span>printed parts, snap fit, no screws</span></div>
+   <div class="stat"><b>13 mm</b><span>antenna bay behind the board</span></div>
+   <div class="stat"><b>0</b><span>board parts touching the shell</span></div>
+  </div>
+  <div class="panel">
+   <div class="tabs" role="tablist" id="mechtabs"></div>
+   <div class="sheet" style="background:#fff"><a id="mechlink" target="_blank" rel="noopener"><img id="mechimg" alt=""></a></div>
+   <p class="foot" style="margin-top:10px">Base holds the board on 4 mm standoffs with plastic pins through the M2 holes; lid posts clamp it. The FPC antenna sticks to the inside of the back wall between two ribs, 13 mm from the board ground (R-5). RESET/BOOT are pinholes with guide tubes; the LEDs have a two-cell light guide. The back has a 48 × 20 mm Command-strip recess. Fit check: every board solid from the KiCad STEP is intersected with both halves (a 1 mm offset test does report hits). Source: <code>mech/enclosure.py</code>; print files in <code>mech/out/</code>.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="phase-9" style="padding-top:0">
+ <div class="wrap grid2">
+  <div class="panel">
+   <p class="phase">Phase 9 · fab outputs</p>
+   <h2>JLCPCB package (fab/rev-A)</h2>
+   <table class="stack">
+    <thead><tr><th>File</th><th>Content</th></tr></thead>
+    <tbody>
+     <tr><td>geospring_adapter_gerbers.zip</td><td>8 layers, PTH + NPTH drill, drill maps, job file</td></tr>
+     <tr><td>bom_jlc.csv</td><td>31 lines, 63 parts, all with LCSC ids</td></tr>
+     <tr><td>cpl_jlc.csv</td><td>63 placements, top side</td></tr>
+     <tr><td>hand_assembly.csv</td><td>J1 RJ45 (THT, Economic PCBA is SMT only)</td></tr>
+    </tbody>
+   </table>
+   <p class="foot" style="margin-top:10px">Order: Economic PCBA, top side, qty 2. Buy J1 (C385834) with it. Details in docs/fab.md.</p>
+  </div>
+  <div class="panel">
+   <h2>Checks</h2>
+   <table class="stack">
+    <thead><tr><th>Check</th><th>Result</th></tr></thead>
+    <tbody>
+     <tr><td>DRC + schematic parity</td><td><span class="tag fit">pass</span> 0 / 0 / 0</td></tr>
+     <tr><td>BOM refs = CPL refs</td><td><span class="tag fit">pass</span> 63 = 63</td></tr>
+     <tr><td>DNP excluded</td><td><span class="tag fit">pass</span> 11 GEA2 parts; TP1–TP4 and holes off BOM</td></tr>
+     <tr><td>Rotations</td><td><span class="tag fit">pass</span> All ICs on JLC footprints (offset 0). LEDs: JLC's C2286 and C12624 references both put the cathode left, as KiCad's LED_0603 does</td></tr>
+     <tr><td>HT7550 SOT-89 tab</td><td><span class="tag fit">pass</span> Tab = pin 2 = VIN, as in the datasheet</td></tr>
+     <tr><td>JLC 3D preview</td><td><span class="tag chg">you</span> Check at order time</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
 
 <section class="band" id="phase-5" style="padding-top:0">
  <div class="wrap">
@@ -133,7 +263,7 @@ ol{margin:0;padding-left:22px}li{margin-bottom:8px}
      <tr><td><span class="tag chg">Current limit 1.24 A</span></td><td>The TPS2121 cannot go below ≈ 1.2 A (R<sub>ILM</sub> max 100 k). The block diagram's 0.6 A is not reachable. Still within USB-C and diode ratings.</td></tr>
      <tr><td><span class="tag chg">OV2 cut-off 17 V</span></td><td>Disconnects the appliance input above 17 V, below the TPS2121 24 V abs max.</td></tr>
      <tr><td><span class="tag chg">USB priority at 4.38 V</span></td><td>PR1 divider from VBUS; CP2 tied low so PR1 alone decides.</td></tr>
-     <tr><td><span class="tag chg">KiCad std symbols</span></td><td>SRV05-4 and the 0603 LEDs come from KiCad's own libraries (EasyEDA download failed). Footprints checked again in Phase 9.</td></tr>
+     <tr><td><span class="tag chg">KiCad std symbols</span></td><td>SRV05-4 and the 0603 LEDs come from KiCad's own libraries (EasyEDA download failed). Phase 9: U6 now uses JLC's SOT-23-6 footprint; LED footprints checked.</td></tr>
      <tr><td><span class="tag chg">EasyEDA pin types fixed</span></td><td>Imported symbols had all pins "unspecified". Now passive / power-in / power-out, so ERC checks drivers.</td></tr>
     </tbody>
    </table>
@@ -160,7 +290,7 @@ ol{margin:0;padding-left:22px}li{margin-bottom:8px}
     <li><b>Back-power (I-2):</b> clamp diodes could feed 5V_BUS from a driven bus line. Not possible in use, because the cable also powers the board.</li>
     <li><b>5V_BUS on USB ≈ 4.8 V</b> (LDO dropout). Fine for the LVC1T45 B side and the heater's 5 V logic input.</li>
     <li><b>Phase 6/7:</b> buck hot loop (C6/C7–U2–L1–C10/C11) tight on top layer; U.FL and module keep-out at the board edge; RJ45 and USB-C on edges.</li>
-    <li><b>Phase 9:</b> check LED polarity on the KT-0603 footprint, SOT-89 tab for HT7550, and CPL rotations.</li>
+    <li><b>Phase 9:</b> LED polarity, SOT-89 tab and CPL rotations — done, see the Phase 9 checks above.</li>
    </ol>
   </div>
  </div>
@@ -341,7 +471,7 @@ ol{margin:0;padding-left:22px}li{margin-bottom:8px}
    <li>SN74LVC1T45 B-side thresholds with 5V_BUS ≈ 4.8 V on USB power.</li>
    <li>Cut Extended parts (≈ $3.07 each) where it costs no reliability; smaller brands allowed.</li>
   </ol>
-  <p class="foot" style="margin-top:14px">Sources: docs/block-diagram.md, docs/parts.md, ESP32-C6-MINI-1U datasheet v1.5, FirstBuild HA Adapter v1.0 schematic. Generated 2026-12-05.</p>
+  <p class="foot" style="margin-top:14px">Sources: docs/block-diagram.md, docs/parts.md, ESP32-C6-MINI-1U datasheet v1.5, FirstBuild HA Adapter v1.0 schematic. Generated 2026-12-05; Phases 6–9 added overnight.</p>
  </div>
 </section>
 
@@ -363,6 +493,9 @@ const sheets=[["Input + mux","sch/input.svg"],["Regulators","sch/regulators.svg"
 const tabs=document.getElementById("tabs"),img=document.getElementById("sheetimg"),lnk=document.getElementById("sheetlink");
 const show=i=>{img.src=sheets[i][1];img.alt="Schematic sheet: "+sheets[i][0];lnk.href=sheets[i][1];[...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",i===j))};
 sheets.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.role="tab";b.textContent=s[0];b.onclick=()=>show(i);tabs.appendChild(b)});show(0);
+const gal=(tid,iid,lid,items)=>{const tb=document.getElementById(tid),im=document.getElementById(iid),ln=document.getElementById(lid);const sh=i=>{im.src=items[i][1];im.alt=items[i][0];ln.href=items[i][1];[...tb.children].forEach((b,j)=>b.setAttribute("aria-selected",i===j))};items.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.role="tab";b.textContent=s[0];b.onclick=()=>sh(i);tb.appendChild(b)});sh(0)};
+gal("pcbtabs","pcbimg","pcblink",[["3D top","pcb/3d_top.png"],["3D angle","pcb/3d_iso.png"],["Top copper + silk","pcb/top.svg"],["Bottom copper (mirrored)","pcb/bottom.svg"],["3D bottom","pcb/3d_bottom.png"]]);
+gal("mechtabs","mechimg","mechlink",[["Closed, front","mech/closed_front.png"],["Exploded with board","mech/exploded.png"],["Base with board","mech/base_with_board.png"],["Lid inside","mech/lid_inside.png"],["Closed, back","mech/closed_back.png"],["Base bottom","mech/base_bottom.png"]]);
 document.querySelectorAll(".stack").forEach(t=>{const h=[...t.querySelectorAll("thead th")].map(x=>x.textContent);t.querySelectorAll("tbody tr").forEach(tr=>[...tr.cells].forEach((c,i)=>c.dataset.l=h[i]||""))});
 }
 </script>
