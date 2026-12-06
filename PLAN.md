@@ -162,7 +162,7 @@ Phase 1 notes:
 - Download each datasheet to `datasheets/` and note key specs in
   `docs/parts.md` (JLC number, Basic/Extended, stock, price, footprint).
 
-### Phase 4 — EE block diagram `[R]`
+### Phase 4 — EE block diagram `[R]` — draft in `docs/block-diagram.md` + `.svg`, awaiting review
 
 - `docs/block-diagram.md` with a Mermaid or SVG diagram: power sources,
   OR-ing, rails, ESP32-C6, GEA3 and GEA2 interfaces, USB, LEDs/buttons, RJ45.
@@ -263,3 +263,6 @@ Phase 1 notes:
   board via U.FL jumper. Phase 3 parts drafted; recommend Molex 146153 FPC
   antenna (option a). Power path: Schottky OR → TPS2121 (USB priority) →
   TPS62933 3V3 buck + HT7550 5V LDO.
+- 2026-12-05 — Phase 4 drafted. GEA2 RX changed to SN74LVC1G14 (inverting;
+  GEA2 bus is idle-low). Bus TX kept off U0TXD (boot ROM output). Added
+  VIN_SENSE ADC and TPS2121 status to GPIOs.

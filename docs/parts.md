@@ -48,7 +48,7 @@ VSYS ─ HT7550 LDO ─ 5V_BUS (GEA3/GEA2 bus side, ~10 mA)
 | GEA3 TX/RX level shift | SN74LVC1T45DBVR ×2 | C7843 | E | 204k | 0.08 | SOT-23-6 | Dual-supply 3V3↔5V, Ioff power-off isolation (I-2) |
 | GEA2 TX driver | SN74LVC1G07DBVR | C7829 | E | 37k | 0.09 | SOT-23-5 | Open drain, 5.5 V tolerant output |
 | GEA2 TX high-side | DTA143XCA (PNP, pre-biased) | C2910198 | E | 3,059 | 0.02 | SOT-23 | Follows FirstBuild GEA2 stage |
-| GEA2 RX | 74LVC1G17GV (Schmitt) | C19829593 | E | 1,104 | 0.06 | SOT-23-5 | 5 V tolerant input at 3.3 V supply |
+| GEA2 RX | SN74LVC1G14DBVR (inverting Schmitt) | C7835 | E | 55k | 0.06 | SOT-23-5 | 5 V tolerant input at 3.3 V supply. Inverting: GEA2 bus is idle-low (changed from 1G17 in Phase 4) |
 | Bus clamps | BAV99 | C2500 | **B** | 1.47M | 0.01 | SOT-23 | Per bus line, to 5V_BUS/GND |
 | RJ45 ESD | SRV05-4-P-T7 | C85364 | E | 77k | 0.21 | SOT-23-6 | 4 lines: pins 4, 5, 7 (+1 spare) |
 | USB ESD | USBLC6-2SC6 | C2687116 | E | 158k | 0.05 | SOT-23-6 | D+/D-/VBUS |
