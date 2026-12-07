@@ -253,6 +253,25 @@ Phase 1 notes:
 - Bring-up checklist: rails, USB enumerate, flash ESPHome, GEA3 traffic.
 - Firmware: `firmware/geospring.yaml` from the PH65S10BPY config. **Drafted 2026-12-06**, compiles; see `firmware/README.md` for the bring-up checks.
 - Later: Zigbee firmware on the ESP32-C6.
+- **Exploratory (not decided): in-line proxy between heater and CTA module.**
+  The user is in a utility program that uses the CTA-2045 module, so the
+  module must stay connected and responsive. Idea: a rev B board sits between
+  the heater port and the module's control jack, subscribes to the heater
+  once, forwards traffic to the module, and publishes to Home Assistant.
+  Needs:
+  - Two GEA3 ports. Rev A has one (its second UART is the DNP GEA2 circuit).
+  - A fail-safe bypass (relay or analog switch, closed when unpowered or when
+    the ESP hangs), so a crash or OTA reboot never drops the module (F96).
+  - Custom forwarding firmware. esphome-gea is a single-hub client and cannot
+    forward. GE's `tiny-gea-api` has a `forward()` call that keeps the source
+    address. ACK behaviour, timing and addressing need sniff data first.
+  - A check of the utility program terms. A dropped or delayed message could
+    cost the program discount.
+  Benefit: control from Home Assistant without TX contention, and one
+  subscriber toward the heater. Cheaper first step: a read-only tap with TX
+  removed (R18 off on rev A), which needs no new hardware. Revisit only if
+  the sniff capture (`docs/accessory-port-test.md`) shows the tap is not
+  enough and control is required.
 
 ## 6. Risks
 
@@ -327,3 +346,6 @@ Phase 1 notes:
 - 2026-12-07 — User reports rev A is already ordered. The accessory port test now gates
   bring-up, not the order. Rev A has no TX disable: remove R18 for RX-only use
   until the port is proven. A TX-capable fix (I-8, I-9) would be a rev B.
+- 2026-12-07 — Added an exploratory idea (not a decision): a rev B in-line proxy between
+  the heater and the CTA module. Notes the two-port, bypass, firmware and utility-program
+  risks. See Phase 10 notes.
