@@ -1,0 +1,462 @@
+# ============================================================================
+# GE Profile GeoSpring PH40S10BPY (40 gal) on the GeoSpring HA adapter rev A
+#
+# ERD map from esphome-gea devices/water-heater/PH65S10BPY.yaml (same family,
+# GEA3 at 0xC0). Values are big-endian; temperatures are tenths of a degree F.
+# Items marked "verify" are not yet confirmed on a PH40S10BPY. Check them at
+# bring-up (requirements A-3, A-4) and update this file.
+#
+# Build:   esphome compile geospring.yaml
+# Flash:   esphome run geospring.yaml --device COMx   (USB-C, first time)
+#          esphome run geospring.yaml                 (OTA after that)
+# ============================================================================
+
+substitutions:
+  name: geospring
+  friendly_name: GeoSpring Water Heater
+  # Requirement F-5: HA may set 95-125 F. The heater itself allows 95-150 F
+  # (ERD 0x4047). Raise setpoint_max only on purpose (scald risk).
+  setpoint_min: "95"
+  setpoint_max: "125"
+
+packages:
+  board: !include packages/board.yaml
+
+globals:
+  # Last non-vacation mode (select index), so turning "away" off in HA can
+  # return to it. 0 = Hybrid.
+  - id: last_run_mode
+    type: size_t
+    restore_value: true
+    initial_value: "0"
+
+# ============================================================================
+# Home Assistant water heater entity (°F, matches the heater's own units)
+#
+# HA mode       GeoSpring mode (ERD 0x4020)
+#   eco           0 Hybrid
+#   electric      1 Standard Electric
+#   heat_pump     2 Heat Pump
+#   high_demand   3 High Demand
+#   off / away    4 Vacation   (the heater has no true off)
+# ============================================================================
+
+water_heater:
+  - platform: template
+    id: water_heater_entity
+    name: "Water Heater"
+    unit_of_measurement: "°F"
+    optimistic: true
+    supported_modes:
+      - "OFF"
+      - ECO
+      - ELECTRIC
+      - HEAT_PUMP
+      - HIGH_DEMAND
+    visual:
+      min_temperature: ${setpoint_min}°F
+      max_temperature: ${setpoint_max}°F
+      target_temperature_step: 1°F
+    current_temperature: !lambda "return id(upper_tank_temperature).state;"
+    target_temperature: !lambda "return id(water_heater_setpoint).state;"
+    away: !lambda |-
+      if (!id(operating_mode).has_state()) return {};
+      return id(operating_mode).current_option() == "Vacation";
+    mode: !lambda |-
+      if (!id(operating_mode).has_state()) return {};
+      auto m = id(operating_mode).current_option();
+      if (m == "Hybrid") return water_heater::WATER_HEATER_MODE_ECO;
+      if (m == "Standard Electric") return water_heater::WATER_HEATER_MODE_ELECTRIC;
+      if (m == "Heat Pump") return water_heater::WATER_HEATER_MODE_HEAT_PUMP;
+      if (m == "High Demand") return water_heater::WATER_HEATER_MODE_HIGH_DEMAND;
+      return water_heater::WATER_HEATER_MODE_OFF;
+    # control() has already stored the requested values (optimistic). Write
+    # only what differs from the heater's state, so one HA action makes at
+    # most one mode write and one setpoint write.
+    set_action:
+      - lambda: |-
+          auto *wh = id(water_heater_entity);
+          auto *sel = id(operating_mode);
+
+          if (sel->has_state()) {
+            const bool was_away = sel->current_option() == "Vacation";
+            const bool want_away = wh->is_away();
+            const char *want = nullptr;
+            if (want_away != was_away) {
+              if (want_away) {
+                want = "Vacation";
+              } else {
+                auto call = sel->make_call();
+                call.set_index(id(last_run_mode));
+                call.perform();
+              }
+            } else {
+              switch (wh->get_mode()) {
+                case water_heater::WATER_HEATER_MODE_ECO: want = "Hybrid"; break;
+                case water_heater::WATER_HEATER_MODE_ELECTRIC: want = "Standard Electric"; break;
+                case water_heater::WATER_HEATER_MODE_HEAT_PUMP: want = "Heat Pump"; break;
+                case water_heater::WATER_HEATER_MODE_HIGH_DEMAND: want = "High Demand"; break;
+                case water_heater::WATER_HEATER_MODE_OFF: want = "Vacation"; break;
+                default: break;
+              }
+            }
+            if (want != nullptr && sel->current_option() != want) {
+              auto call = sel->make_call();
+              call.set_option(want);
+              call.perform();
+            }
+          }
+
+          const float target = wh->get_target_temperature();
+          auto *sp = id(water_heater_setpoint);
+          if (!std::isnan(target) && (std::isnan(sp->state) || std::fabs(target - sp->state) >= 0.5f)) {
+            const float v = std::round(clamp(target, (float) ${setpoint_min}, (float) ${setpoint_max}));
+            auto call = sp->make_call();
+            call.set_value(v);
+            call.perform();
+          }
+
+# ============================================================================
+# Controls (F-5)
+# ============================================================================
+
+select:
+  - platform: gea
+    gea_id: gea_hub
+    id: operating_mode
+    name: "Operating Mode"
+    icon: mdi:water-boiler
+    erd: 0x4020
+    decode: uint8
+    options:
+      0: "Hybrid"
+      1: "Standard Electric"
+      2: "Heat Pump"
+      3: "High Demand"
+      4: "Vacation"
+    on_value:
+      - lambda: |-
+          if (x != "Vacation") id(last_run_mode) = i;
+
+  # verify: a 40 gal unit may not have the mixing valve (see 0x402B).
+  - platform: gea
+    gea_id: gea_hub
+    id: mixing_valve_capacity
+    name: "Mixing Valve Tank Capacity"
+    erd: 0x402A
+    decode: uint8
+    entity_category: config
+    disabled_by_default: true
+    options:
+      0: "Normal"
+      1: "High"
+      2: "X-High"
+
+number:
+  - platform: gea
+    gea_id: gea_hub
+    id: water_heater_setpoint
+    name: "Setpoint"
+    erd: 0x4024
+    decode: int16_be
+    multiplier: 0.1
+    min_value: ${setpoint_min}
+    max_value: ${setpoint_max}
+    step: 1
+    unit_of_measurement: "°F"
+    device_class: temperature
+    mode: box
+
+  - platform: gea
+    gea_id: gea_hub
+    id: timed_mode_hours
+    name: "Timed Mode Hours"
+    erd: 0x4028
+    decode: uint16_be
+    min_value: 0
+    max_value: 4776
+    step: 1
+    unit_of_measurement: "h"
+    entity_category: config
+    disabled_by_default: true
+
+# ============================================================================
+# Sensors (F-3, F-4)
+# ============================================================================
+
+sensor:
+  # --- Tank -------------------------------------------------------------------
+  - platform: gea
+    gea_id: gea_hub
+    id: upper_tank_temperature
+    name: "Tank Temperature"
+    erd: 0x4060
+    decode: int16_be
+    multiplier: 0.1
+    unit_of_measurement: "°F"
+    accuracy_decimals: 1
+    device_class: temperature
+    state_class: measurement
+
+  - platform: gea
+    gea_id: gea_hub
+    id: lower_tank_temperature
+    name: "Lower Tank Temperature"
+    erd: 0x405F
+    decode: int16_be
+    multiplier: 0.1
+    unit_of_measurement: "°F"
+    accuracy_decimals: 1
+    device_class: temperature
+    state_class: measurement
+
+  - platform: gea
+    gea_id: gea_hub
+    id: actual_setpoint
+    name: "Active Setpoint"
+    erd: 0x4026
+    decode: int16_be
+    multiplier: 0.1
+    unit_of_measurement: "°F"
+    accuracy_decimals: 0
+    device_class: temperature
+    state_class: measurement
+
+  - platform: gea
+    gea_id: gea_hub
+    id: usable_hot_water
+    name: "Usable Hot Water"
+    erd: 0x40D0
+    decode: uint8
+    unit_of_measurement: "gal"
+    icon: mdi:water
+    accuracy_decimals: 0
+    state_class: measurement
+
+  - platform: gea
+    gea_id: gea_hub
+    id: minutes_until_recharged
+    name: "Time Until Recharged"
+    erd: 0x40CE
+    decode: uint16_be
+    unit_of_measurement: "min"
+    device_class: duration
+    accuracy_decimals: 0
+    state_class: measurement
+
+  # --- Heat pump --------------------------------------------------------------
+  - platform: gea
+    gea_id: gea_hub
+    name: "Evaporator Inlet Temperature"
+    erd: 0x4061
+    decode: int16_be
+    multiplier: 0.1
+    unit_of_measurement: "°F"
+    accuracy_decimals: 1
+    device_class: temperature
+    state_class: measurement
+
+  - platform: gea
+    gea_id: gea_hub
+    name: "Evaporator Outlet Temperature"
+    erd: 0x4062
+    decode: int16_be
+    multiplier: 0.1
+    unit_of_measurement: "°F"
+    accuracy_decimals: 1
+    device_class: temperature
+    state_class: measurement
+
+  - platform: gea
+    gea_id: gea_hub
+    name: "Compressor Discharge Temperature"
+    erd: 0x4063
+    decode: int16_be
+    multiplier: 0.1
+    unit_of_measurement: "°F"
+    accuracy_decimals: 1
+    device_class: temperature
+    state_class: measurement
+
+  - platform: gea
+    gea_id: gea_hub
+    name: "Ambient Temperature"
+    erd: 0x4064
+    decode: int16_be
+    multiplier: 0.1
+    unit_of_measurement: "°F"
+    accuracy_decimals: 1
+    device_class: temperature
+    state_class: measurement
+
+  # --- Electrical (F-4) -------------------------------------------------------
+  # verify: units and scaling. The PH65 reference saw ~17 A in heat-pump mode,
+  # which looks high for a compressor alone.
+  - platform: gea
+    gea_id: gea_hub
+    name: "Measured Current"
+    erd: 0x4065
+    decode: uint16_be
+    unit_of_measurement: "A"
+    accuracy_decimals: 0
+    device_class: current
+    state_class: measurement
+
+  - platform: gea
+    gea_id: gea_hub
+    name: "Measured Voltage"
+    erd: 0x4066
+    decode: uint16_be
+    unit_of_measurement: "V"
+    accuracy_decimals: 0
+    device_class: voltage
+    state_class: measurement
+
+  # --- Identity and limits (diagnostic) --------------------------------------
+  # Acceptance: should read 40 on the PH40S10BPY (PLAN.md open question 1).
+  - platform: gea
+    gea_id: gea_hub
+    name: "Tank Size"
+    erd: 0x4041
+    decode: uint8
+    unit_of_measurement: "gal"
+    accuracy_decimals: 0
+    entity_category: diagnostic
+
+  - platform: gea
+    gea_id: gea_hub
+    name: "Heater Minimum Setpoint"
+    erd: 0x4047
+    decode: uint16_be
+    byte_offset: 0
+    multiplier: 0.1
+    unit_of_measurement: "°F"
+    accuracy_decimals: 0
+    device_class: temperature
+    entity_category: diagnostic
+
+  - platform: gea
+    gea_id: gea_hub
+    name: "Heater Maximum Setpoint"
+    erd: 0x4047
+    decode: uint16_be
+    byte_offset: 2
+    multiplier: 0.1
+    unit_of_measurement: "°F"
+    accuracy_decimals: 0
+    device_class: temperature
+    entity_category: diagnostic
+
+  - platform: gea
+    gea_id: gea_hub
+    name: "Anode Remaining"
+    erd: 0x40C2
+    decode: uint8
+    unit_of_measurement: "%"
+    icon: mdi:battery-heart-variant
+    accuracy_decimals: 0
+    state_class: measurement
+    entity_category: diagnostic
+
+  - platform: gea
+    gea_id: gea_hub
+    name: "Controller Board Temperature"
+    erd: 0x40BB
+    decode: int16_be
+    multiplier: 0.1
+    unit_of_measurement: "°F"
+    accuracy_decimals: 1
+    device_class: temperature
+    state_class: measurement
+    entity_category: diagnostic
+    disabled_by_default: true
+
+  - platform: gea
+    gea_id: gea_hub
+    name: "Heater Reset Count"
+    erd: 0x40C0
+    decode: uint16_be
+    accuracy_decimals: 0
+    state_class: total_increasing
+    entity_category: diagnostic
+    disabled_by_default: true
+
+# ============================================================================
+# Equipment status (F-3): ERD 0x4068 byte 1 bit flags
+# ============================================================================
+
+binary_sensor:
+  - platform: gea
+    gea_id: gea_hub
+    name: "Compressor"
+    icon: mdi:heat-pump
+    device_class: running
+    erd: 0x4068
+    byte_offset: 1
+    bitmask: 0x02
+
+  - platform: gea
+    gea_id: gea_hub
+    name: "Upper Heating Element"
+    icon: mdi:heating-coil
+    device_class: heat
+    erd: 0x4068
+    byte_offset: 1
+    bitmask: 0x04
+
+  - platform: gea
+    gea_id: gea_hub
+    name: "Lower Heating Element"
+    icon: mdi:heating-coil
+    device_class: heat
+    erd: 0x4068
+    byte_offset: 1
+    bitmask: 0x08
+
+  - platform: gea
+    gea_id: gea_hub
+    name: "Fan"
+    icon: mdi:fan
+    device_class: running
+    erd: 0x4068
+    byte_offset: 1
+    bitmask: 0x10
+
+  - platform: gea
+    gea_id: gea_hub
+    name: "Leak Detected"
+    device_class: moisture
+    erd: 0x4083
+    bitmask: 0x01
+
+  - platform: gea
+    gea_id: gea_hub
+    name: "Anode Alarm"
+    device_class: problem
+    entity_category: diagnostic
+    erd: 0x4081
+    bitmask: 0x01
+
+  - platform: gea
+    gea_id: gea_hub
+    name: "Service Requested"
+    device_class: problem
+    entity_category: diagnostic
+    erd: 0x40C6
+    bitmask: 0x01
+
+text_sensor:
+  - platform: gea
+    gea_id: gea_hub
+    name: "Model Number"
+    erd: 0x0001
+    decode: ascii
+    entity_category: diagnostic
+
+  - platform: gea
+    gea_id: gea_hub
+    name: "Serial Number"
+    erd: 0x0002
+    decode: ascii
+    entity_category: diagnostic
+    disabled_by_default: true

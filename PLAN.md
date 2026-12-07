@@ -234,7 +234,7 @@ Phase 1 notes:
 
 - User places the JLC order (Claude does not place orders).
 - Bring-up checklist: rails, USB enumerate, flash ESPHome, GEA3 traffic.
-- Firmware: `firmware/geospring.yaml` from the PH65S10BPY config.
+- Firmware: `firmware/geospring.yaml` from the PH65S10BPY config. **Drafted 2026-12-06**, compiles; see `firmware/README.md` for the bring-up checks.
 - Later: Zigbee firmware on the ESP32-C6.
 
 ## 6. Risks
@@ -291,3 +291,9 @@ Phase 1 notes:
   146153 (U.FL, ground-plane independent) with a W.FL / MHF III pigtail
   soldered on. Bay 11 mm, enclosure 48.8 × 51.2 × 22.6 mm, RESET/BOOT
   pinholes restored. Fit and print checks pass. Kyocera 9000352F0 dropped.
+- 2026-12-06 — Firmware drafted in `firmware/`: ESPHome 2026.11 +
+  esphome-gea (pinned commit), ESP-IDF, ESP32-C6. GEA3 on GPIO19/20 at
+  0xC0, HA `water_heater` entity in °F (Hybrid = eco, Vacation = off/away),
+  setpoint 95–125 °F, LEDs (red = status, green = bus), TPS2121 ST power
+  source, VIN_APP sense, BOOT 10 s hold = factory reset. esphome-gea allows
+  one hub, so GEA2 is a separate package that replaces the GEA3 hub.

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Hardware project: a small ESP32-C6 board that plugs into the RJ45 service port of a GE GeoSpring water heater (PH40S10BPY, GEA3 bus). It publishes data to Home Assistant. There is no firmware in the repo yet (planned: ESPHome + esphome-gea). Fab is JLCPCB Economic PCBA. The enclosure is 3D printed. Rev A is ready but not ordered. Claude never places orders.
+Hardware project: a small ESP32-C6 board that plugs into the RJ45 service port of a GE GeoSpring water heater (PH40S10BPY, GEA3 bus). It publishes data to Home Assistant. Firmware is ESPHome + esphome-gea in `firmware/` (compiles; not yet run on hardware). Fab is JLCPCB Economic PCBA. The enclosure is 3D printed. Rev A is ready but not ordered. Claude never places orders.
 
 `PLAN.md` holds decisions, phases and a change log. Its status text and layout section lag behind: the board is now 4-layer and KiCad 10 (the plan still says 2-layer in places). Trust `docs/ee-me-interface.md` and the generator scripts over `PLAN.md`. Append to the `PLAN.md` change log when a decision changes.
 
@@ -52,6 +52,14 @@ mech/.venv/Scripts/python.exe mech/enclosure.py --printcheck
 - `--check` loads `build/board.step`. Re-export it after each layout change with `kicad-cli pcb export step --subst-models`.
 - The hinge faces must print with no support. `mech/printcheck.py` forbids overhangs there and exits 1 on a violation.
 - The 2.4 GHz antenna (Molex 146153, with a soldered-on AMMC pigtail) mounts on the inside of the lid back wall, ≥ 10 mm behind the board. Keep metal away from it. `--check` also checks its cable route and bend radius.
+
+## Firmware
+
+- `firmware/geospring.yaml` (heater entities) includes `firmware/packages/board.yaml` (rev A pins, LEDs, GEA3 hub). `packages/gea2.yaml` is for the DNP GEA2 parts.
+- The board pin map in `board.yaml` must match `tools/sch_parts.py`. Change both together.
+- ESPHome lives in `firmware/.venv` (gitignored). Run from `firmware/`: `.venv/Scripts/esphome.exe compile geospring.yaml`. Run it from PowerShell, not Git Bash: ESP-IDF refuses to install under MSYS. A first build downloads ~450 MB of ESP-IDF tools to `%LOCALAPPDATA%\esphome\Cache` and takes 20+ minutes.
+- `firmware/secrets.yaml` is gitignored. `secrets.yaml.example` is the template.
+- esphome-gea is pinned to a commit. It allows one hub per device.
 
 ## Docs
 

@@ -1,0 +1,329 @@
+# ============================================================================
+# GeoSpring HA adapter, rev A board: hardware package
+#
+# Board-level config only. It knows nothing about the appliance. The device
+# file (e.g. geospring.yaml) adds the ERD entities.
+#
+# Pin map: tools/sch_parts.py (esp32_pins) and docs/block-diagram.md section 3.
+#
+#   GPIO0   VIN_SENSE   ADC1_CH0. VIN_APP via R1 100k / R2 22k (x 122/22)
+#   GPIO1   PWR_SRC     TPS2121 ST, open drain, R8 10k to 3V3.
+#                       High = USB (IN1) feeds VSYS. Low = appliance (IN2).
+#   GPIO2   LED_STATUS  Red LED D4, active high (R15 1k)
+#   GPIO3   LED_BUS     Green LED D5, active high (R16 1k)
+#   GPIO9   BOOT        SW2 to GND. Strapping pin. Internal pull-up
+#   GPIO12/13           Native USB Serial/JTAG (logs, flashing)
+#   GPIO16/17           U0TXD / U0RXD, test pads only (boot ROM output)
+#   GPIO19  GEA3_TX     -> U7 SN74LVC1T45 (A->B, 5V_BUS) -> 100R -> RJ45 pin 5
+#   GPIO20  GEA3_RX     <- U8 SN74LVC1T45 (B->A)  <- 100R <- RJ45 pin 4
+#   GPIO21  GEA2_TX     DNP in rev A, see packages/gea2.yaml
+#   GPIO22  GEA2_RX     DNP in rev A, see packages/gea2.yaml
+#
+# GEA3 is 5 V logic, not inverted, on both FirstBuild v1.0 and this board,
+# so the UART pins need no `inverted:` flag.
+# ============================================================================
+
+substitutions:
+  # Overridden by the device file.
+  name: geospring-adapter
+  friendly_name: GeoSpring Adapter
+  # GEA3 appliance address. 0xC0 is the water heater main control.
+  gea3_dest_address: "0xC0"
+  # VIN_SENSE divider: (R1 + R2) / R2 = (100k + 22k) / 22k
+  vin_divider: "5.5454"
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  min_version: 2026.11.0
+  name_add_mac_suffix: false
+  project:
+    name: geospring.ha-adapter
+    version: "0.1.0"
+
+esp32:
+  # ESP32-C6-MINI-1U-H4: 4 MB in-package flash.
+  board: esp32-c6-devkitc-1
+  variant: esp32c6
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+# The C6 native USB carries logs. UART0 (GPIO16/17) stays free for the boot
+# ROM, and both HP UARTs stay free for GEA3 and GEA2.
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+  level: DEBUG
+
+api:
+  encryption:
+    key: !secret api_key
+
+# OTA uses the API key (bare encryption block inherits it).
+ota:
+  - platform: esphome
+    encryption: {}
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "${name} setup"
+    password: !secret ap_password
+
+captive_portal:
+
+# WiFi setup over USB from the ESPHome web installer.
+improv_serial:
+
+external_components:
+  - source:
+      type: git
+      url: https://github.com/mguaylam/esphome-gea
+      # Pinned. Bump on purpose, after reading the upstream change log.
+      ref: 95cf5a6fa4b006b25533a4ce7a95cad749a740d4
+    components: [gea]
+
+# ----------------------------------------------------------------------------
+# GEA3 bus (RJ45 pins 4/5)
+# ----------------------------------------------------------------------------
+
+uart:
+  - id: uart_gea3
+    # R17 10k holds GPIO19 high through boot, so the line idles high.
+    tx_pin: GPIO19
+    rx_pin: GPIO20
+    baud_rate: 230400
+    # Subscribe-all at boot returns a burst of ERDs.
+    rx_buffer_size: 1024
+
+# esphome-gea allows one hub per device. packages/gea2.yaml overrides these
+# keys to move the hub to the GEA2 bus, so keep this a mapping, not a list.
+gea:
+  id: gea_hub
+  uart_id: uart_gea3
+  protocol: gea3
+  dest_address: ${gea3_dest_address}
+  # Names each ERD in the boot log (~75 KB flash). 4 MB leaves room for OTA.
+  erd_lookup: true
+
+# ----------------------------------------------------------------------------
+# Outputs: LEDs. The interval below drives them.
+# ----------------------------------------------------------------------------
+
+output:
+  - platform: gpio
+    id: led_status_out
+    pin: GPIO2
+  - platform: gpio
+    id: led_bus_out
+    pin: GPIO3
+
+globals:
+  - id: bus_rx_seen
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: bus_rx_last_ms
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+
+# LED behaviour (requirements U-1, U-2):
+#   Red   (status) off            = WiFi up and Home Assistant connected
+#                  slow blink 1 Hz = warning (no WiFi, or no HA client yet)
+#                  fast blink 4 Hz = error (a component failed setup)
+#   Green (bus)    on              = GEA3 bus connected (valid packet < 30 s)
+#                  flicker         = bytes arriving from the heater
+#                  short pulse/2 s = powered, no bus (heartbeat)
+# The "Status LEDs" switch turns both off, for example in a dark room.
+interval:
+  - interval: 50ms
+    then:
+      - lambda: |-
+          const uint32_t now = millis();
+          const bool enabled = id(leds_enabled).state;
+
+          const uint8_t app = App.get_app_state();
+          bool red = false;
+          if (app & STATUS_LED_ERROR) {
+            red = (now % 250) < 125;
+          } else if (app & STATUS_LED_WARNING) {
+            red = (now % 1000) < 500;
+          }
+          id(led_status_out).set_state(enabled && red);
+
+          const uint32_t rx = id(gea_hub).get_rx_bytes();
+          if (rx != id(bus_rx_seen)) {
+            id(bus_rx_seen) = rx;
+            id(bus_rx_last_ms) = now;
+          }
+          bool green;
+          if (id(gea_hub).is_bus_connected()) {
+            const bool active = (now - id(bus_rx_last_ms)) < 150;
+            green = !active || ((now / 75) % 2 == 0);
+          } else {
+            green = (now % 2000) < 100;
+          }
+          id(led_bus_out).set_state(enabled && green);
+
+switch:
+  - platform: template
+    id: leds_enabled
+    name: "Status LEDs"
+    icon: mdi:led-on
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+
+# ----------------------------------------------------------------------------
+# Buttons
+# ----------------------------------------------------------------------------
+
+button:
+  - platform: restart
+    name: "Restart"
+  - platform: safe_mode
+    name: "Restart (Safe Mode)"
+  - platform: factory_reset
+    id: factory_reset_btn
+    name: "Factory Reset"
+    disabled_by_default: true
+
+binary_sensor:
+  # BOOT (SW2, pinhole in the lid). Held at reset it selects download mode;
+  # the ROM handles that, not this firmware. At run time a 10 s hold does a
+  # factory reset (clears WiFi set by improv/captive portal and saved state).
+  - platform: gpio
+    id: boot_button
+    name: "BOOT Button"
+    entity_category: diagnostic
+    disabled_by_default: true
+    pin:
+      number: GPIO9
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+      ignore_strapping_warning: true
+    filters:
+      - delayed_on_off: 20ms
+    on_multi_click:
+      - timing:
+          - ON for at least 10s
+        then:
+          - logger.log:
+              level: WARN
+              format: "BOOT held 10 s: factory reset"
+          - button.press: factory_reset_btn
+
+  # TPS2121 ST: high = USB powers VSYS, low = appliance powers VSYS.
+  - platform: gpio
+    id: on_usb_power
+    name: "USB Power"
+    device_class: power
+    entity_category: diagnostic
+    pin:
+      number: GPIO1
+      mode:
+        input: true
+
+  - platform: template
+    id: gea_bus_connected
+    name: "GEA Bus Connected"
+    device_class: connectivity
+    entity_category: diagnostic
+    lambda: "return id(gea_hub).is_bus_connected();"
+
+  - platform: status
+    name: "Status"
+
+# ----------------------------------------------------------------------------
+# Board sensors and diagnostics
+# ----------------------------------------------------------------------------
+
+sensor:
+  # VIN_APP is the heater supply after the D1/D2 Schottky OR (about 0.3 V
+  # below RJ45 pin 1/3). Reads ~0 V on USB only. ADC range at 12 dB is
+  # ~0-3.1 V at the pin, so ~17 V at VIN_APP (the TPS2121 OV2 cut-off).
+  - platform: adc
+    id: vin_app
+    name: "Appliance Supply Voltage"
+    pin: GPIO0
+    attenuation: 12db
+    samples: 8
+    update_interval: 10s
+    accuracy_decimals: 1
+    device_class: voltage
+    state_class: measurement
+    entity_category: diagnostic
+    filters:
+      - multiply: ${vin_divider}
+      - sliding_window_moving_average:
+          window_size: 3
+          send_every: 1
+      - delta: 0.1
+
+  - platform: internal_temperature
+    name: "Chip Temperature"
+    entity_category: diagnostic
+    update_interval: 60s
+
+  - platform: wifi_signal
+    name: "WiFi Signal"
+    update_interval: 60s
+
+  - platform: uptime
+    name: "Uptime"
+    update_interval: 60s
+
+  - platform: template
+    name: "GEA RX Bytes"
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    state_class: total_increasing
+    update_interval: 60s
+    lambda: "return id(gea_hub).get_rx_bytes();"
+
+  - platform: template
+    name: "GEA CRC Errors"
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    state_class: total_increasing
+    update_interval: 60s
+    lambda: "return id(gea_hub).get_crc_errors();"
+
+  - platform: template
+    name: "GEA TX Retries"
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    state_class: total_increasing
+    update_interval: 60s
+    lambda: "return id(gea_hub).get_tx_retries();"
+
+  - platform: template
+    name: "GEA Dropped Requests"
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    state_class: total_increasing
+    update_interval: 60s
+    lambda: "return id(gea_hub).get_dropped_requests();"
+
+text_sensor:
+  - platform: template
+    name: "Power Source"
+    icon: mdi:power-plug
+    entity_category: diagnostic
+    update_interval: 5s
+    lambda: |-
+      return std::string(id(on_usb_power).state ? "USB" : "Appliance");
+
+  - platform: wifi_info
+    ip_address:
+      name: "IP Address"
+    ssid:
+      name: "WiFi SSID"
+
+  - platform: version
+    name: "ESPHome Version"
+    hide_timestamp: true

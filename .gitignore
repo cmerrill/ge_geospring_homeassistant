@@ -23,3 +23,7 @@ build/
 hw/kicad/drc.rpt
 mech/out/assembly.step
 mech/out/overhangs.npz
+
+# ESPHome firmware
+firmware/secrets.yaml
+firmware/.esphome/

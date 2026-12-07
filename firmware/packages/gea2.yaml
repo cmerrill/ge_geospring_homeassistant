@@ -1,0 +1,49 @@
+# ============================================================================
+# GEA2 bus variant (RJ45 pin 7). NOT FITTED on rev A.
+#
+# The GEA2 parts (R21-R24, C26, D8, Q1, U9, U10) are DNP at fab. Fit them
+# by hand first, then add this package AFTER packages/board.yaml:
+#
+#   packages:
+#     board: !include packages/board.yaml
+#     gea2: !include packages/gea2.yaml
+#
+# esphome-gea allows one hub per device, so this moves the hub from GEA3 to
+# GEA2. The GEA3 UART stays configured but unused.
+#
+# Polarity (docs/design-calcs.md section 7): the bus idles low.
+#   TX: GPIO21 -> U9 74LVC1G07 -> Q1 DTA143X PNP -> 120R -> pin 7.
+#       UART idle high = PNP off = bus low (R22 22k pull-down).
+#   RX: pin 7 -> 120R -> 47k -> U10 74LVC1G14 (inverting) -> GPIO22.
+#       Bus low = GPIO22 high = UART idle.
+# Both inversions cancel, as on the FirstBuild v1.0 board, so no
+# `inverted:` flag. RX sees the bus, not the TX pin, so every frame we send
+# comes back as an echo. esphome-gea needs that echo for collision detection.
+# ============================================================================
+
+substitutions:
+  # GEA2 has no spontaneous traffic. Pin the address once you know it (the
+  # hub probes 0x0001 at boot if it is left out; see esphome-gea docs/hub.md).
+  gea2_dest_address: "0xC0"
+
+uart:
+  - id: uart_gea2
+    tx_pin: GPIO21
+    rx_pin: GPIO22
+    baud_rate: 19200
+    rx_buffer_size: 512
+
+gea:
+  uart_id: uart_gea2
+  protocol: gea2
+  dest_address: ${gea2_dest_address}
+  poll_interval: 5s
+
+sensor:
+  - platform: template
+    name: "GEA TX Collisions"
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    state_class: total_increasing
+    update_interval: 60s
+    lambda: "return id(gea_hub).get_tx_collisions();"
