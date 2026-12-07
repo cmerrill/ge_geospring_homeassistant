@@ -237,6 +237,17 @@ Phase 1 notes:
 
 ### Phase 10 — Order and bring-up (after this plan)
 
+- **Gate:** do not order until `docs/accessory-port-test.md` (acceptance
+  A-7) has been run and its result recorded. Both heater ports are taken, so
+  the only candidate is the CTA module's accessory jack. Decision:
+
+  | Test result | Action |
+  |---|---|
+  | Frames from 0xC0 on the jack | Add TX disable and optional appliance power (I-8, I-9) to rev A, regenerate, order. Bring up RX-only first. |
+  | Frames only from 0x6F | Jack shows the module's traffic. Rev A cannot reach the heater there. Find another port plan before ordering. |
+  | Silence | Accessory jack unusable. Same as above. |
+  | Rev A already ordered | Remove R18 by hand for RX-only tests. No respin needed to test. |
+
 - User places the JLC order (Claude does not place orders).
 - Bring-up checklist: rails, USB enumerate, flash ESPHome, GEA3 traffic.
 - Firmware: `firmware/geospring.yaml` from the PH65S10BPY config. **Drafted 2026-12-06**, compiles; see `firmware/README.md` for the bring-up checks.

@@ -65,12 +65,17 @@ shut-off switch. Neither may be unplugged (CTA unplugged raises F96; the
 switch gives leak protection). The candidate is the CTA module's "Accessory"
 jack. It is undocumented and untested. Run `docs/accessory-port-test.md`
 first. If the jack shares the heater's GEA3 line, our TX could collide with
-the CTA module's TX. In that case:
+the CTA module's TX. The port test decides which of these apply:
 
-- I-4 (proposed): The adapter should allow TX to be disabled in hardware
+- I-8 (proposed): The adapter should allow TX to be disabled in hardware
   (R18 no-fit, or an output-enable buffer in place of U7 driven by a GPIO).
-- I-5 (proposed): Appliance power on pins 1/3 should be optional, so USB can
-  power the board without loading the module's supply.
+  It becomes a **shall** if the test shows the accessory jack shares the
+  heater's GEA3 line.
+- I-9 (proposed): Appliance power on pins 1/3 should be optional, so USB can
+  power the board without loading the module's supply. It becomes a
+  **shall** under the same condition.
+- If the jack carries only the CTA module's own traffic, or nothing, the
+  accessory jack is not usable and this section needs a new port plan.
 
 ### 4.2 USB-C
 
@@ -165,9 +170,11 @@ the CTA module's TX. In that case:
 
 - A-1: 3.3 V and 5 V rails in tolerance from USB only and from appliance only.
 - A-2: Device enumerates on USB and accepts an ESPHome flash.
-- A-3: ESPHome shows live GEA3 data (mode, setpoint, tank temperature) from
+- A-3: On the heater port chosen in PLAN.md open question 9, ESPHome shows
+  live GEA3 data (mode, setpoint, tank temperature) from
   the PH40S10BPY.
-- A-4: Setpoint change from Home Assistant shows on the heater display.
+- A-4: Setpoint change from Home Assistant shows on the heater display,
+  with the CTA module still connected and no F96 fault.
 - A-5: WiFi RSSI better than −75 dBm at the install location (with enclosure).
 - A-6: Draw from the appliance measured and recorded (E-7).
 - A-7: Accessory port test (`docs/accessory-port-test.md`) run and result
