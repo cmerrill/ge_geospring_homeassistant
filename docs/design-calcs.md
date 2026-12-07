@@ -54,8 +54,11 @@ ratings, so this is acceptable.
 
 VIN = VSYS (4.4–17 V), C12 1 µF 25 V. VOUT = 5V_BUS, C13 10 µF + C14 100 nF.
 Load ≈ 5–10 mA. Dissipation at 17 V × 10 mA ≈ 0.12 W (SOT-89: fine).
-On USB power, VSYS ≈ 4.9 V, so 5V_BUS ≈ 4.8 V (dropout). The LVC1T45
-B side accepts 1.65–5.5 V, so this is fine.
+On USB power, VSYS ≈ 4.9 V, so 5V_BUS ≤ 4.8 V (in dropout). The datasheet
+gives VDIF only at 1 mA (100 mV max) and none at 10 mA. Real dropout at
+10 mA is unspecified and may drop 5V_BUS to about 4 V. Measure it on the
+board. The LVC1T45 B side accepts 1.65–5.5 V, so this is fine across that
+range.
 
 ## 5. USB-C (sheet USB and UI)
 
