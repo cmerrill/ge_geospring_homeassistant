@@ -1,6 +1,6 @@
 # Fab outputs — rev A (Phase 9)
 
-Status: **ready for review, not ordered**. The user places the order.
+Status: **ordered by the user (reported 2026-12-07)**. Rev A as fabbed has no TX disable (see `docs/accessory-port-test.md`). The user places the order.
 Rebuild with `"C:/Program Files/KiCad/10.0/bin/python.exe" -I tools/fab.py`.
 
 ## 1. Files (`fab/rev-A/`)

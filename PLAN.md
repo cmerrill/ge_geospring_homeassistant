@@ -47,7 +47,7 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[R]` needs user revie
    (b) U.FL jumper to a small separate antenna board; or (c) U.FL jumper to
    a chip/trace antenna on the main board (own U.FL + matching network).
    Decide on size, cost and RF.
-9. **Which heater port the adapter uses** (before ordering). Both heater
+9. **Which heater port the adapter uses** (rev A is already ordered; settle before bring-up). Both heater
    RJ45 ports are taken: left = GE CTA-2045 module, upper right = automatic
    shut-off switch. Candidate: the CTA module's "Accessory" jack. It is
    unverified. Run `docs/accessory-port-test.md`. Do not unplug the CTA
@@ -221,7 +221,7 @@ Phase 1 notes:
 - Check fit against the board STEP (interference check in CadQuery).
 - Loop back to phase 6/7 if the board shape should change.
 
-### Phase 9 — Fab outputs and verification `[R]` (drafted, see docs/fab.md; not ordered)
+### Phase 9 — Fab outputs and verification `[R]` (drafted, see docs/fab.md; **ordered**, reported 2026-12-07)
 
 - Export with `kicad-cli`: Gerbers, drill, JLC BOM (Comment, Designator,
   Footprint, LCSC), CPL (position file, JLC column names).
@@ -237,8 +237,9 @@ Phase 1 notes:
 
 ### Phase 10 — Order and bring-up (after this plan)
 
-- **Gate:** do not order until `docs/accessory-port-test.md` (acceptance
-  A-7) has been run and its result recorded. Both heater ports are taken, so
+- **Gate (rev A is already ordered, so this now gates bring-up):** do not
+  connect rev A to any heater port until `docs/accessory-port-test.md`
+  (acceptance A-7) has been run and its result recorded. Both heater ports are taken, so
   the only candidate is the CTA module's accessory jack. Decision:
 
   | Test result | Action |
@@ -246,7 +247,7 @@ Phase 1 notes:
   | Frames from 0xC0 on the jack | Add TX disable and optional appliance power (I-8, I-9) to rev A, regenerate, order. Bring up RX-only first. |
   | Frames only from 0x6F | Jack shows the module's traffic. Rev A cannot reach the heater there. Find another port plan before ordering. |
   | Silence | Accessory jack unusable. Same as above. |
-  | Rev A already ordered | Remove R18 by hand for RX-only tests. No respin needed to test. |
+  | Rev A (already ordered) | Remove R18 by hand for RX-only tests. No respin needed to test. If a TX-capable design is needed, plan a rev B with I-8 and I-9. |
 
 - User places the JLC order (Claude does not place orders).
 - Bring-up checklist: rails, USB enumerate, flash ESPHome, GEA3 traffic.
@@ -257,7 +258,7 @@ Phase 1 notes:
 
 | Risk | Mitigation |
 |---|---|
-| No free heater RJ45 port: the left port holds the CTA-2045 module and the upper-right port holds the shut-off switch. The only candidate is the CTA module's accessory jack, which is undocumented and untested | Run `docs/accessory-port-test.md` (DMM + UART sniff, no board needed) before ordering. Keep TX off until it is a proven pass-through |
+| No free heater RJ45 port: the left port holds the CTA-2045 module and the upper-right port holds the shut-off switch. The only candidate is the CTA module's accessory jack, which is undocumented and untested | Run `docs/accessory-port-test.md` (DMM + UART sniff, no board needed) before connecting rev A. Keep TX off (remove R18 on rev A) until it is a proven pass-through |
 | Our TX could collide with the CTA module's TX on a shared line and raise F96 | Add a hardware TX-disable (R18 no-fit or an output-enable buffer in place of U7) if the test shows a shared line |
 | Wrong bus for this heater model | Support GEA2 + GEA3; confirm model in phase 3 |
 | Appliance power too weak for WiFi peaks | USB-C as primary; bulk capacitance; measure at bring-up |
@@ -323,3 +324,6 @@ Phase 1 notes:
   a shared line risks TX contention with the CTA module. Possible board
   change if the test passes: TX-disable (R18 no-fit or output-enable buffer
   for U7) and optional appliance power. No design change made yet.
+- 2026-12-07 — User reports rev A is already ordered. The accessory port test now gates
+  bring-up, not the order. Rev A has no TX disable: remove R18 for RX-only use
+  until the port is proven. A TX-capable fix (I-8, I-9) would be a rev B.
