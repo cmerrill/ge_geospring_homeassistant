@@ -47,6 +47,11 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[R]` needs user revie
    (b) U.FL jumper to a small separate antenna board; or (c) U.FL jumper to
    a chip/trace antenna on the main board (own U.FL + matching network).
    Decide on size, cost and RF.
+9. **Which heater port the adapter uses** (before ordering). Both heater
+   RJ45 ports are taken: left = GE CTA-2045 module, upper right = automatic
+   shut-off switch. Candidate: the CTA module's "Accessory" jack. It is
+   unverified. Run `docs/accessory-port-test.md`. Do not unplug the CTA
+   module (fault F96) or the shut-off switch (leak protection).
 
 ## 3. Reference design findings (FirstBuild Home Assistant Adapter v1.0)
 
@@ -241,6 +246,8 @@ Phase 1 notes:
 
 | Risk | Mitigation |
 |---|---|
+| No free heater RJ45 port: the left port holds the CTA-2045 module and the upper-right port holds the shut-off switch. The only candidate is the CTA module's accessory jack, which is undocumented and untested | Run `docs/accessory-port-test.md` (DMM + UART sniff, no board needed) before ordering. Keep TX off until it is a proven pass-through |
+| Our TX could collide with the CTA module's TX on a shared line and raise F96 | Add a hardware TX-disable (R18 no-fit or an output-enable buffer in place of U7) if the test shows a shared line |
 | Wrong bus for this heater model | Support GEA2 + GEA3; confirm model in phase 3 |
 | Appliance power too weak for WiFi peaks | USB-C as primary; bulk capacitance; measure at bring-up |
 | Part out of stock at order time | Check stock in phase 9; keep alternates in `docs/parts.md` |
@@ -297,3 +304,11 @@ Phase 1 notes:
   setpoint 95–125 °F, LEDs (red = status, green = bus), TPS2121 ST power
   source, VIN_APP sense, BOOT 10 s hold = factory reset. esphome-gea allows
   one hub, so GEA2 is a separate package that replaces the GEA3 hub.
+- 2026-12-07 — Port finding: both heater RJ45 ports are in use (left = CTA-2045
+  module, upper right = shut-off switch). The adapter would have to use the
+  CTA module's accessory jack, which GE does not document. Added
+  `docs/accessory-port-test.md` (DMM + UART sniff, no board needed) and open
+  question 9. esphome-gea always transmits (subscribe, keep-alive, ACKs), so
+  a shared line risks TX contention with the CTA module. Possible board
+  change if the test passes: TX-disable (R18 no-fit or output-enable buffer
+  for U7) and optional appliance power. No design change made yet.

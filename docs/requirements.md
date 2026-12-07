@@ -59,6 +59,19 @@ Connected to the heater with a standard straight Ethernet patch cable
 - I-3: The adapter shall not draw power from the appliance when USB power is
   present (USB has priority).
 
+**Which heater port (open, 2026-12-07).** Both heater RJ45 ports are in use:
+the left port holds the GE CTA-2045 module and the upper-right port holds the
+shut-off switch. Neither may be unplugged (CTA unplugged raises F96; the
+switch gives leak protection). The candidate is the CTA module's "Accessory"
+jack. It is undocumented and untested. Run `docs/accessory-port-test.md`
+first. If the jack shares the heater's GEA3 line, our TX could collide with
+the CTA module's TX. In that case:
+
+- I-4 (proposed): The adapter should allow TX to be disabled in hardware
+  (R18 no-fit, or an output-enable buffer in place of U7 driven by a GPIO).
+- I-5 (proposed): Appliance power on pins 1/3 should be optional, so USB can
+  power the board without loading the module's supply.
+
 ### 4.2 USB-C
 
 - I-4: USB-C receptacle, USB 2.0 full speed data (D+/D-) to the ESP32-C6.
@@ -157,3 +170,5 @@ Connected to the heater with a standard straight Ethernet patch cable
 - A-4: Setpoint change from Home Assistant shows on the heater display.
 - A-5: WiFi RSSI better than −75 dBm at the install location (with enclosure).
 - A-6: Draw from the appliance measured and recorded (E-7).
+- A-7: Accessory port test (`docs/accessory-port-test.md`) run and result
+  recorded before the adapter is connected to any heater port.
