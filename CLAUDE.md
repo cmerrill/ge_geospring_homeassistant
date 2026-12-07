@@ -29,7 +29,7 @@ The KiCad schematic and PCB are **generated**. Do not hand-edit them in KiCad an
 - Routing: `bash tools/route_pcb.sh` runs gen_pcb, then the KiCadRoutingTools router, `stitch_gnd.py`, `silk_refs.py` and DRC with schematic parity. It retries up to 8 times until DRC is clean, because router output varies per run. Use `TRIES=1` for one attempt. It overwrites `hw/kicad/geospring_adapter.kicad_pcb`.
 - Fab: `"C:/Program Files/KiCad/10.0/bin/python.exe" -I tools/fab.py` writes `fab/rev-A/` (Gerbers zip, JLC BOM and CPL) and `check.txt`.
 - Review renders: `bash tools/render_pcb.sh` (PCB views), `mech/.venv/Scripts/python.exe mech/render.py` (enclosure). Output goes to `docs/review/`.
-- Other checks: `tools/usb_report.py` (USB pair length and skew), `tools/audit_3d.py` (3D model heights and offsets).
+- Other checks: `tools/gea_sniff.py` (receive-only GEA3 decoder for a UART adapter; see `docs/accessory-port-test.md`), `tools/usb_report.py` (USB pair length and skew), `tools/audit_3d.py` (3D model heights and offsets).
 - Parts search: `python tools/jlc_search.py "query" --econ`. Parts must be Economic-PCBA eligible.
 
 Gate for any PCB change: KiCad DRC with `--schematic-parity` reports 0 violations, 0 unconnected, 0 parity issues. `route_pcb.sh` and `fab.py` check this.

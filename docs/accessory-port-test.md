@@ -71,14 +71,28 @@ the RJ45 plug pins first.
 
 1. Wire adapter GND to pin 8.
 2. Wire adapter RX to pin 4. Leave TX unconnected.
-3. Set the terminal to 230400 baud, 8N1, no flow control, hex display.
-   Examples: RealTerm, or `python -m serial.tools.miniterm --raw`.
-4. Capture a few minutes. Move RX to pin 5. Capture again.
+3. Run the decoder. It is receive-only and writes a log and a raw capture
+   to `build/`:
+
+   ```powershell
+   python tools/gea_sniff.py COM5 --label pin4
+   ```
+
+   Press Ctrl-C to stop. It prints a summary: addresses, flows, ERD values
+   and a verdict hint. Use `--changes-only` to hide repeated values. Use
+   `--from-file build/<name>.bin` to decode a capture again. Run
+   `python tools/gea_sniff.py --selftest` to check the decoder with no
+   hardware. It needs `pip install pyserial`.
+4. Capture a few minutes. Move RX to pin 5 and run again with
+   `--label pin5`.
 5. If possible, capture once with the heater idle and once during a hot
-   water draw.
+   water draw (`--label idle`, `--label draw`).
+6. Without the script, any terminal works at 230400 8N1 with hex display
+   (for example `python -m serial.tools.miniterm --raw`).
 
 ### Reading the capture
 
+- The script decodes all of this for you. The notes below explain it.
 - Frames start with `E2` and end with `E3`. A lone `E1` is an ACK. `E0`
   is an escape byte inside frames.
 - Layout: `E2, dest, length, src, command…, CRC, E3`.
@@ -118,6 +132,7 @@ the RJ45 plug pins first.
 
 Fill this in after the test.
 
+- Script log and raw capture files (from `build/`):
 - Date:
 - Voltages (pins 1, 3, 4, 5, 7 vs pin 8):
 - Capture on pin 4:
