@@ -1,0 +1,12 @@
+# Second rev A board. Same config as geospring.yaml, with its own name so
+# both boards can share one Home Assistant network.
+#
+# Flash:   esphome run geospring2.yaml --device COMx   (USB-C, first time)
+#          esphome run geospring2.yaml                 (OTA after that)
+
+substitutions:
+  name: geospring2
+  friendly_name: GeoSpring Water Heater 2
+
+packages:
+  device: !include geospring.yaml
