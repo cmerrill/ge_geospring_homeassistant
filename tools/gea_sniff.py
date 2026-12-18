@@ -3,6 +3,7 @@
     python tools/gea_sniff.py COM5                  # live capture, 230400 8N1
     python tools/gea_sniff.py COM5 --label pin4     # tag the log
     python tools/gea_sniff.py COM5 --changes-only   # hide ERD values that repeat
+    python tools/gea_sniff.py socket://IP:6638      # probe firmware over Wi-Fi
     python tools/gea_sniff.py --from-file raw.bin   # decode an earlier raw capture
     python tools/gea_sniff.py --selftest            # check the decoder, no hardware
 
@@ -371,7 +372,8 @@ def selftest():
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("port", nargs="?", help="serial port, e.g. COM5 or /dev/ttyUSB0")
+    ap.add_argument("port", nargs="?",
+                    help="serial port (COM5, /dev/ttyUSB0) or socket://IP:6638")
     ap.add_argument("--baud", type=int, default=230400, help="default 230400 (GEA3)")
     ap.add_argument("--label", default="", help="tag for the log, e.g. pin4 or idle")
     ap.add_argument("--changes-only", action="store_true",
@@ -407,6 +409,7 @@ def main():
         out.p("log: %s\nraw: %s\nCtrl-C to stop and print the summary.\n" % (log_path, raw_path))
 
     raw_f = open(raw_path, "wb") if raw_path else None
+    rc = 0
     if a.from_file:
         with open(a.from_file, "rb") as f:
             data = f.read()
@@ -419,21 +422,29 @@ def main():
             return 2
 
         def chunks():
-            with serial.Serial(a.port, a.baud, bytesize=8, parity="N", stopbits=1,
-                               timeout=0.2) as s:
+            # serial_for_url also takes socket://host:port (probe firmware).
+            s = serial.serial_for_url(a.port, baudrate=a.baud, bytesize=8, parity="N",
+                                      stopbits=1, timeout=0.2, do_not_open=True)
+            # DTR/RTS off before opening: on the ESP32-C6 USB port these
+            # lines reset the chip or select download mode.
+            s.dtr = False
+            s.rts = False
+            s.open()
+            with s:
                 while True:
                     yield s.read(256)
 
         try:
             run_stream(chunks, dec, out, raw_f)
         except serial.SerialException as e:
+            # Still print the summary: a dropped Wi-Fi link ends a capture.
             out.p("Serial error: %s" % e)
-            return 2
+            rc = 2
     out.p(dec.summary())
     out.close()
     if raw_f:
         raw_f.close()
-    return 0
+    return rc
 
 
 if __name__ == "__main__":

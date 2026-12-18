@@ -1,0 +1,78 @@
+# ============================================================================
+# GEA3 probe, Wi-Fi variant: raw pin 4 bytes on TCP port 6638.
+# Shared part and limits: packages/probe_common.yaml. Remove R18 first.
+#
+#   python tools/gea_sniff.py socket://<probe-ip>:6638 --label pin4
+#
+# Logs (USB or `esphome logs probe.yaml`) show each frame in hex, and every
+# 10 s the byte count, VIN_APP and the power source.
+#
+# Build:   esphome compile probe.yaml
+# Flash:   esphome run probe.yaml --device COMx   (USB-C), OTA after that
+# No antenna yet? Use probe-usb.yaml.
+# ============================================================================
+
+packages:
+  probe: !include packages/probe_common.yaml
+
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+  level: DEBUG
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    encryption: {}
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "${name} setup"
+    password: !secret ap_password
+
+captive_portal:
+
+improv_serial:
+
+rx_tap:
+  tcp_port: 6638
+
+# Extends the package's uart_probe. Logs what rx_tap
+# reads. dummy_receiver stays off: two readers would split the bytes.
+uart:
+  - id: !extend uart_probe
+    debug:
+      direction: RX
+      dummy_receiver: false
+      after:
+        delimiter: [0xE3]
+        timeout: 20ms
+        bytes: 300
+      sequence:
+        - lambda: "UARTDebug::log_hex(direction, bytes, ' ');"
+
+interval:
+  - interval: 10s
+    then:
+      - logger.log:
+          format: "probe: %u bytes, %u dropped, VIN_APP %.2f V, power %s, client %s"
+          args:
+            - id(tap).get_rx_bytes()
+            - id(tap).get_dropped()
+            - id(vin_app).state
+            - 'id(on_usb_power).state ? "USB" : "appliance"'
+            - 'id(tap).has_client() ? "yes" : "no"'
+
+binary_sensor:
+  - platform: template
+    name: "Client Connected"
+    lambda: "return id(tap).has_client();"
+
+text_sensor:
+  - platform: wifi_info
+    ip_address:
+      name: "IP Address"

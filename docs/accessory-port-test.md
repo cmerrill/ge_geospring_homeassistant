@@ -103,6 +103,74 @@ the RJ45 plug pins first.
 - Garbage bytes: check the baud rate and the divider. If the bytes look
   bit-inverted, record that. Our firmware assumes non-inverted logic.
 
+## Alternative: use the rev A board as the probe
+
+The rev A board can replace the USB-UART adapter in step 2. It is a
+receive-only tap on pin 4. There are two builds:
+
+| Build | Output | Needs |
+|---|---|---|
+| `firmware/probe-usb.yaml` | Raw bytes on the USB-C port | Nothing extra. Use this before the antenna arrives. |
+| `firmware/probe.yaml` | Raw bytes on TCP port 6638, plus hex frame logs | Antenna and Wi-Fi |
+
+Both share `firmware/packages/probe_common.yaml` and the `rx_tap` component.
+
+### Prepare the board
+
+1. Remove `R18` (100 Ω). With no `tx_pin` set, `R17` still holds GPIO19
+   high, and `U7` drives pin 5 high. That would fight the CTA module.
+2. Check with the DMM: there is no continuity from `U7` pin 4 to RJ45
+   pin 5.
+3. Power the board from USB-C. The TPS2121 prefers USB, and D1/D2 stop
+   back-feed into the heater. A laptop on battery is the safest host.
+
+### Flash and capture over USB
+
+Run the flash command from `firmware/`:
+
+```powershell
+.venv/Scripts/esphome.exe upload probe-usb.yaml --device COM5
+```
+
+```powershell
+python tools/gea_sniff.py COM5 --label pin4
+```
+
+- Use `upload`, not `run`. `run` opens a log monitor on the binary stream.
+- The COM port carries only bus bytes. The baud rate on the PC side does
+  not matter. After a reset, the boot ROM prints some text first. The
+  decoder skips it.
+- There are no logs. Watch the green LED: flicker = bytes arriving, short
+  pulse every 2 s = no bytes.
+- To reflash, use the same `upload` command. The USB port's download
+  mode does not depend on the firmware.
+
+### Flash and capture over Wi-Fi
+
+```powershell
+.venv/Scripts/esphome.exe run probe.yaml --device COM5
+```
+
+```powershell
+python tools/gea_sniff.py socket://<probe-ip>:6638 --label pin4
+```
+
+- Get the IP from the USB log. One TCP client at a time.
+- The log (`esphome logs probe.yaml`) prints each frame in hex. Every 10 s
+  it prints the byte count, dropped bytes, VIN_APP and the power source.
+
+### Limits
+
+- Only pin 4 reaches the MCU. To capture pin 5, swap the pin 4 and pin 5
+  wires between the jack and the board (needs a breakout cable).
+- The RX path adds a 10 kΩ pull-up to 5 V (`R20`) on pin 4. This is the
+  same load the finished adapter adds.
+- `U8` runs at 5 V on the bus side. A high needs about 3.5 V. If the heater
+  drives pin 4 with 3.3 V push-pull logic, reads may fail. Then use the
+  USB-UART adapter with no divider.
+- No bytes and no CRC errors does not prove silence if the level is the
+  problem. Check the pin 4 DC level first (step 1).
+
 ## Outcomes
 
 | Result | Decision |

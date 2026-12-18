@@ -1,0 +1,120 @@
+# ============================================================================
+# Rev A board as a receive-only GEA3 probe on RJ45 pin 4: shared part
+#
+# Included by probe.yaml (Wi-Fi, TCP) and probe-usb.yaml (raw over USB).
+#
+# It never transmits. It does not use the gea hub, and GPIO19 (GEA3_TX) is
+# not configured. U7 still drives pin 5 high through R18 because R17 pulls
+# GPIO19 high. Remove R18 (100 R) before you plug into a live bus.
+#
+#   - Reads pin 4 through the normal RX path (R19, R20 pull-up, U8, GPIO20)
+#     at 230400 8N1. rx_tap copies the bytes, raw, to TCP and/or USB.
+#   - Green LED flickers when bytes arrive. Short pulse every 2 s = no bytes.
+#   - Red LED: fast blink = error. In probe.yaml, slow blink = no Wi-Fi yet.
+#
+# Limits (docs/accessory-port-test.md, "Alternative: use the rev A board as
+# the probe"):
+#   - R20 pulls pin 4 up to 5V_BUS through 10 k. U8 needs about 3.5 V for a
+#     high. A 3.3 V push-pull driver on pin 4 may not read reliably. Use a
+#     USB-UART adapter in that case.
+#   - Only pin 4 reaches the MCU. Pins 5 and 7 need a rewired cable.
+#
+# Power: USB-C. The TPS2121 prefers USB over the heater supply.
+# ============================================================================
+
+substitutions:
+  name: geospring-probe
+  friendly_name: GeoSpring Probe
+  # VIN_SENSE divider: (R1 + R2) / R2 = (100k + 22k) / 22k
+  vin_divider: "5.5454"
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  min_version: 2026.11.0
+  name_add_mac_suffix: false
+  project:
+    name: geospring.probe
+    version: "0.2.0"
+
+esp32:
+  board: esp32-c6-devkitc-1
+  variant: esp32c6
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+# Local component: firmware/components/rx_tap (receive-only).
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [rx_tap]
+
+# GEA3 receive only. No tx_pin: GPIO19 stays an input.
+uart:
+  - id: uart_probe
+    rx_pin: GPIO20
+    baud_rate: 230400
+    rx_buffer_size: 4096
+
+# The device file adds tcp_port and/or usb.
+rx_tap:
+  id: tap
+  uart_id: uart_probe
+
+output:
+  - platform: gpio
+    id: led_status_out
+    pin: GPIO2
+  - platform: gpio
+    id: led_bus_out
+    pin: GPIO3
+
+interval:
+  - interval: 50ms
+    then:
+      - lambda: |-
+          const uint32_t now = millis();
+          const uint8_t app = App.get_app_state();
+          bool red = false;
+          if (app & STATUS_LED_ERROR) {
+            red = (now % 250) < 125;
+          } else if (app & STATUS_LED_WARNING) {
+            red = (now % 1000) < 500;
+          }
+          id(led_status_out).set_state(red);
+
+          const bool active = id(tap).get_rx_bytes() > 0 &&
+                              (now - id(tap).get_rx_last_ms()) < 150;
+          id(led_bus_out).set_state(active ? ((now / 75) % 2 == 0)
+                                           : ((now % 2000) < 100));
+
+binary_sensor:
+  # TPS2121 ST: high = USB powers VSYS, low = appliance powers VSYS.
+  - platform: gpio
+    id: on_usb_power
+    name: "USB Power"
+    pin:
+      number: GPIO1
+      mode:
+        input: true
+
+sensor:
+  # VIN_APP: heater pin 1/3 after the D1/D2 Schottky OR.
+  - platform: adc
+    id: vin_app
+    name: "Appliance Supply Voltage"
+    pin: GPIO0
+    attenuation: 12db
+    samples: 8
+    update_interval: 10s
+    accuracy_decimals: 2
+    filters:
+      - multiply: ${vin_divider}
+
+  - platform: template
+    name: "RX Bytes"
+    accuracy_decimals: 0
+    update_interval: 10s
+    lambda: "return id(tap).get_rx_bytes();"

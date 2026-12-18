@@ -1,0 +1,26 @@
+# ============================================================================
+# GEA3 probe, USB variant: raw pin 4 bytes on the USB-C port. No Wi-Fi, so
+# it needs no antenna. Shared part and limits: packages/probe_common.yaml.
+# Remove R18 first.
+#
+#   python tools/gea_sniff.py COMx --label pin4
+#
+# The USB port carries only the raw bus bytes. There are no logs, and the
+# baud rate setting on the PC side does not matter. After a reset, the boot
+# ROM and bootloader print some text first. The decoder skips it.
+#
+# Build:   esphome compile probe-usb.yaml
+# Flash:   esphome upload probe-usb.yaml --device COMx
+#          (`run` would open a log monitor on the binary stream)
+# ============================================================================
+
+packages:
+  probe: !include packages/probe_common.yaml
+
+# Logger off on USB, so log text does not mix into the byte stream.
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+  baud_rate: 0
+
+rx_tap:
+  usb: true

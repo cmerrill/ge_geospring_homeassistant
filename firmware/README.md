@@ -11,6 +11,10 @@ ESPHome firmware for the rev A board. It uses the
 | `geospring.yaml` | Device config for the GE PH40S10BPY: water heater entity, mode, setpoint, temperatures, relay status |
 | `packages/board.yaml` | Rev A hardware: ESP32-C6, GEA3 UART and hub, LEDs, BOOT, power-source and VIN sensing, diagnostics |
 | `packages/gea2.yaml` | GEA2 variant. The GEA2 parts are DNP on rev A, so this is unused for now |
+| `probe-usb.yaml` | Receive-only GEA3 probe on RJ45 pin 4. Raw bytes on USB-C for `tools/gea_sniff.py COMx`. No Wi-Fi needed. Remove R18 first |
+| `probe.yaml` | Same probe over Wi-Fi: raw bytes on TCP port 6638, hex frame logs |
+| `packages/probe_common.yaml` | Shared part of both probe builds |
+| `components/rx_tap/` | Local component: copies UART RX bytes to TCP and/or USB, never writes |
 | `secrets.yaml.example` | Template for `secrets.yaml` (gitignored) |
 
 The pin map lives in the header of `packages/board.yaml`. It follows
