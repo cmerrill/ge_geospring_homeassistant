@@ -14,6 +14,11 @@
 #          (`run` would open a log monitor on the binary stream)
 # ============================================================================
 
+# Own name, so the build folder differs from probe.yaml. A shared name
+# makes `upload` flash whichever build ran last.
+substitutions:
+  name: geospring-probe-usb
+
 packages:
   probe: !include packages/probe_common.yaml
 
