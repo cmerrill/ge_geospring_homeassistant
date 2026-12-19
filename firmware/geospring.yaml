@@ -57,8 +57,18 @@ water_heater:
       min_temperature: ${setpoint_min}°F
       max_temperature: ${setpoint_max}°F
       target_temperature_step: 1°F
-    current_temperature: !lambda "return id(upper_tank_temperature).state;"
-    target_temperature: !lambda "return id(water_heater_setpoint).state;"
+    # Every lambda returns {} (no value) until the heater has sent its mode.
+    # A NAN still counts as a value, and the first value publishes the
+    # default mode OFF: HA then showed "Off, 0 °F" with no bus data.
+    # The API now sends missing_state, but HA (as of 2026-12) still shows the
+    # ESPHome water heater as "off" until a state arrives. The temperature is
+    # no longer a fake 0 °F.
+    current_temperature: !lambda |-
+      if (!id(operating_mode).has_state() || !id(upper_tank_temperature).has_state()) return {};
+      return id(upper_tank_temperature).state;
+    target_temperature: !lambda |-
+      if (!id(operating_mode).has_state() || !id(water_heater_setpoint).has_state()) return {};
+      return id(water_heater_setpoint).state;
     away: !lambda |-
       if (!id(operating_mode).has_state()) return {};
       return id(operating_mode).current_option() == "Vacation";
