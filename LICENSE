@@ -1,0 +1,54 @@
+Copyright (c) 2026 Chris Merrill
+
+This repository uses two licenses. The full texts are in `LICENSES/`.
+
+## Hardware, enclosure and docs: CERN-OHL-S-2.0
+
+Text: `LICENSES/CERN-OHL-S-2.0.txt`
+
+This license covers the board design, the enclosure design and the
+documentation. It also covers every file not listed in the next two sections.
+In particular:
+
+- `hw/`, except the third-party libraries below.
+- `fab/`.
+- `docs/`, `PLAN.md`, `CLAUDE.md`.
+- `mech/enclosure.py` and `mech/out/`.
+- `tools/sch_parts.py`, `tools/gen_sch.py` and `tools/gen_pcb.py`. These
+  files define the board. The KiCad files are generated from them.
+- `hw/kicad/libraries/footprints/geospring.pretty/` and
+  `hw/kicad/libraries/symbols/GeoSpring.kicad_sym`. These two are original.
+
+Notice, as the license recommends:
+
+    Copyright Chris Merrill 2026.
+    This source describes Open Hardware and is licensed under the CERN-OHL-S v2.
+    You may redistribute and modify this source and make products using it
+    under the terms of the CERN-OHL-S v2 (https://ohwr.org/cern_ohl_s_v2.txt).
+    This source is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY,
+    INCLUDING OF MERCHANTABILITY, SATISFACTORY QUALITY AND FITNESS FOR A
+    PARTICULAR PURPOSE. Please see the CERN-OHL-S v2 for applicable conditions.
+    Source location: https://github.com/cmerrill/ge_geospring_homeassistant
+
+## Firmware and tools: MIT
+
+Text: `LICENSES/MIT.txt`
+
+- `firmware/`.
+- `tools/`, except the three design files named above.
+- `mech/printcheck.py` and `mech/render.py`.
+
+## Third-party files: not covered
+
+The files below are not part of this project's license grant.
+
+- `hw/kicad/libraries/symbols/JLC-MCP-*.kicad_sym`
+- `hw/kicad/libraries/footprints/JLC-MCP.pretty/`
+- `hw/kicad/libraries/3dmodels/JLC-MCP.3dshapes/`
+
+These files come from the JLC-MCP parts library and carry LCSC part numbers.
+Their original terms still apply. This repository does not grant or change
+those terms.
+
+Datasheet PDFs are not in the repository. `tools/fetch_datasheets.py` downloads
+them from their owners.

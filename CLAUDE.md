@@ -63,6 +63,7 @@ mech/.venv/Scripts/python.exe mech/enclosure.py --printcheck
 
 ## Docs
 
-- `docs/review/index.html` is the review page, published as a private artifact (URL and slug in `PLAN.md`). Update the source file, then republish to the same artifact.
+- `docs/review/index.html` is the review page: a static page that loads images from `docs/review/{pcb,mech,sch}/`. `PLAN.md` (Review format row) says how to regenerate the images.
 - Other docs: `requirements.md`, `parts.md`, `design-calcs.md`, `pcb-plan.md`, `enclosure.md`, `fab.md`, `me-bom.md`.
+- Licenses: `LICENSE` maps paths to CERN-OHL-S-2.0 (hardware, docs) or MIT (firmware, tools). A new file under `firmware/` or `tools/` is MIT, unless it defines the board.
 - `.claude/worktrees/` holds agent worktrees. Ignore it.

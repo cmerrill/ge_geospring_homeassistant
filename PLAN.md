@@ -17,7 +17,7 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[R]` needs user revie
 | Appliance link | RJ45 jack on PCB + short straight patch cable | No strain on the heater's jack |
 | Power | USB-C **and** appliance power (RJ45 pins 1/3, 4.3–15 V) | USB-C also gives programming and logs (C6 native USB) |
 | Bus support | GEA3 (full duplex, 230400 baud) fitted. GEA2 (single wire, 19200 baud) in schematic + PCB but **DNP** at fab | Mark GEA2-only parts with KiCad "DNP" attribute; exclude from JLC BOM/CPL in phase 9 |
-| Review format | Each `[R]` review is a section of one HTML artifact page (diagrams, tables, renders) | Source `docs/review/index.html`, published at https://claude.ai/artifact/YVfGCzCuV55P8ZZ89HfacT (slug ff0bb434-a410-48c4-9594-c00f32d5235c, private) |
+| Review format | Each `[R]` review is a section of one HTML artifact page (diagrams, tables, renders) | Source `docs/review/index.html`. It is a static page: open it in a browser. Regenerate its images with `bash tools/render_pcb.sh` (`pcb/`), `mech/.venv/Scripts/python.exe mech/render.py` (`mech/`) and `kicad-cli sch export svg` (`sch/`). To share it, publish the folder as a web page or artifact |
 | Antenna | Separate 2.4 GHz antenna inside the enclosure, on the ME BOM, via U.FL | Adhesive FPC antenna or pigtail to small antenna board; decide in phase 3/8 |
 | Fab | JLCPCB **Economic PCBA**, top-side only, prefer Basic parts | Every PCB part must be Economic-eligible |
 | ECAD | KiCad 10.0 at `C:\Program Files\KiCad\10.0` | Not on PATH; scripts call it by full path |
@@ -363,3 +363,10 @@ Phase 1 notes:
   jack. Rev A (TX on) got all 141 ERDs there with the module in place and
   no heater faults. The 12-18 silence was because the module only answers
   requests. Keep the CTA module. No board change. Enclosure work resumes.
+- 2026-12-19 — Review page: removed the private artifact link before going
+  public. `docs/review/index.html` is a static page. The Review format row
+  lists the commands that regenerate its images.
+- 2026-12-19 — License: CERN-OHL-S-2.0 for the board, enclosure and docs.
+  MIT for `firmware/` and most of `tools/`. The files that define the board
+  stay CERN-OHL-S. The `JLC-MCP` library files are third-party and not
+  covered. `LICENSE` has the path map.
