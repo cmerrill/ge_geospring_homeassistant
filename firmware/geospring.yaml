@@ -156,7 +156,6 @@ select:
     erd: 0x402A
     decode: uint8
     entity_category: config
-    disabled_by_default: true
     options:
       0: "Normal"
       1: "High"
@@ -457,6 +456,40 @@ binary_sensor:
     entity_category: diagnostic
     erd: 0x40C6
     bitmask: 0x01
+
+  # Mixing valve tank capacities this heater offers (ERD 0x402B, one byte).
+  # Read 0x07 on 2026-12-19. Bit order assumed Normal, High, X-High (bits
+  # 0-2), as the GE Home integration listed them. Unverified.
+  - platform: gea
+    gea_id: gea_hub
+    name: "Mixing Valve Normal Available"
+    entity_category: diagnostic
+    erd: 0x402B
+    bitmask: 0x01
+
+  - platform: gea
+    gea_id: gea_hub
+    name: "Mixing Valve High Available"
+    entity_category: diagnostic
+    erd: 0x402B
+    bitmask: 0x02
+
+  - platform: gea
+    gea_id: gea_hub
+    name: "Mixing Valve X-High Available"
+    entity_category: diagnostic
+    erd: 0x402B
+    bitmask: 0x04
+
+# Boost: state from ERD 0x4220 (actual), writes to 0x4221 (requested).
+# Read 0x00 / 0x00 on 2026-12-19. Writes not yet tested on this heater.
+switch:
+  - platform: gea
+    gea_id: gea_hub
+    name: "Boost"
+    icon: "mdi:rocket-launch"
+    erd: 0x4220
+    write_erd: 0x4221
 
 text_sensor:
   - platform: gea
