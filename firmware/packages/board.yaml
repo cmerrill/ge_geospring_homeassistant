@@ -76,6 +76,19 @@ captive_portal:
 # WiFi setup over USB from the ESPHome web installer.
 improv_serial:
 
+# Bluetooth proxy for Home Assistant. Active mode lets HA open GATT
+# connections through this board. BLE and WiFi share the one 2.4 GHz radio.
+esp32_ble_tracker:
+  scan_parameters:
+    # This sets only the boot default. Home Assistant overrides it: after the
+    # first connection, the scan mode saved in HA (Auto, Active or Passive, in
+    # the device's Configure menu) controls the running proxy.
+    # Keep the default interval (320 ms) and window (30 ms) on a WiFi proxy.
+    active: true
+
+bluetooth_proxy:
+  active: true
+
 external_components:
   - source:
       type: git
