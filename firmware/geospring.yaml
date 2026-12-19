@@ -300,15 +300,18 @@ sensor:
     state_class: measurement
 
   # --- Electrical (F-4) -------------------------------------------------------
-  # verify: units and scaling. The PH65 reference saw ~17 A in heat-pump mode,
-  # which looks high for a compressor alone.
+  # Current is in 0.1 A. On 2026-12-19 the PH40 read raw 22-30 with only the
+  # compressor and fan on: 2.2-3.0 A. Raw 30 A at 248 V would be 7.4 kW.
+  # (The PH65 reference's ~17 A in heat-pump mode was the same unscaled raw.)
+  # Not yet checked with a clamp meter. Voltage is in whole volts.
   - platform: gea
     gea_id: gea_hub
     name: "Measured Current"
     erd: 0x4065
     decode: uint16_be
+    multiplier: 0.1
     unit_of_measurement: "A"
-    accuracy_decimals: 0
+    accuracy_decimals: 1
     device_class: current
     state_class: measurement
 
