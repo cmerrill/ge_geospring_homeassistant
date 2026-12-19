@@ -16,6 +16,7 @@ Hardware project: a small ESP32-C6 board that plugs into the RJ45 service port o
 - Rebuild the toolchain with `tools/setup.ps1`.
 - `.sh` scripts run in Git Bash from the repo root.
 - Datasheet PDFs are gitignored. Re-fetch them with `tools/fetch_datasheets.py` (list in `datasheets/parts.txt`).
+- The JLC/EasyEDA parts library (`JLC-MCP*` symbols, footprints, 3D models) is gitignored. Fetch it with `python tools/fetch_libs.py` before `gen_sch.py` or `gen_pcb.py`. It re-applies `hw/kicad/libraries/jlc-edits/local-edits.patch`. Never commit these files. See `docs/libraries.md`.
 - `build/` is gitignored scratch space. `build/board.step` is the exception in practice: `mech/enclosure.py --check` needs it (see below).
 
 ## Source of truth and generated files
@@ -64,6 +65,6 @@ mech/.venv/Scripts/python.exe mech/enclosure.py --printcheck
 ## Docs
 
 - `docs/review/index.html` is the review page: a static page that loads images from `docs/review/{pcb,mech,sch}/`. `PLAN.md` (Review format row) says how to regenerate the images.
-- Other docs: `requirements.md`, `parts.md`, `design-calcs.md`, `pcb-plan.md`, `enclosure.md`, `fab.md`, `me-bom.md`.
+- Other docs: `requirements.md`, `parts.md`, `design-calcs.md`, `pcb-plan.md`, `enclosure.md`, `fab.md`, `me-bom.md`, `libraries.md`.
 - Licenses: `LICENSE` maps paths to CERN-OHL-S-2.0 (hardware, docs) or MIT (firmware, tools). A new file under `firmware/` or `tools/` is MIT, unless it defines the board.
 - `.claude/worktrees/` holds agent worktrees. Ignore it.

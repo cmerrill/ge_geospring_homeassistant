@@ -10,7 +10,8 @@ This license covers the board design, the enclosure design and the
 documentation. It also covers every file not listed in the next two sections.
 In particular:
 
-- `hw/`, except the third-party libraries below.
+- `hw/`, including `hw/kicad/libraries/jlc-edits/`. That folder holds this
+  project's edits to the third-party footprints, as a patch.
 - `fab/`.
 - `docs/`, `PLAN.md`, `CLAUDE.md`.
 - `mech/enclosure.py` and `mech/out/`.
@@ -38,17 +39,21 @@ Text: `LICENSES/MIT.txt`
 - `tools/`, except the three design files named above.
 - `mech/printcheck.py` and `mech/render.py`.
 
-## Third-party files: not covered
+## Third-party files: not included
 
-The files below are not part of this project's license grant.
+The JLC/EasyEDA parts library is not in this repository. It holds the symbols,
+footprints and 3D models for 17 LCSC parts. Run `tools/fetch_libs.py` to
+download it. See `docs/libraries.md`.
+
+The fetched files go to these gitignored paths:
 
 - `hw/kicad/libraries/symbols/JLC-MCP-*.kicad_sym`
 - `hw/kicad/libraries/footprints/JLC-MCP.pretty/`
 - `hw/kicad/libraries/3dmodels/JLC-MCP.3dshapes/`
 
-These files come from the JLC-MCP parts library and carry LCSC part numbers.
-Their original terms still apply. This repository does not grant or change
-those terms.
+Their original terms apply. The KiCad schematic and PCB files embed copies of
+the symbols and footprints they use. This repository does not grant or change
+any rights in that third-party data.
 
 Datasheet PDFs are not in the repository. `tools/fetch_datasheets.py` downloads
 them from their owners.

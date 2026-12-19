@@ -27,3 +27,8 @@ mech/out/overhangs.npz
 # ESPHome firmware
 firmware/secrets.yaml
 firmware/.esphome/
+
+# Third-party JLC/EasyEDA parts library: fetch with tools/fetch_libs.py (docs/libraries.md)
+hw/kicad/libraries/symbols/JLC-MCP-*.kicad_sym
+hw/kicad/libraries/footprints/JLC-MCP.pretty/
+hw/kicad/libraries/3dmodels/JLC-MCP.3dshapes/

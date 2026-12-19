@@ -1,0 +1,124 @@
+diff --git a/hw/kicad/libraries/footprints/JLC-MCP.pretty/IND-SMD_L2.5-W2.0_MHCHL2520.kicad_mod b/hw/kicad/libraries/footprints/JLC-MCP.pretty/IND-SMD_L2.5-W2.0_MHCHL2520.kicad_mod
+index 34f329d..3d3b1a6 100644
+--- a/hw/kicad/libraries/footprints/JLC-MCP.pretty/IND-SMD_L2.5-W2.0_MHCHL2520.kicad_mod
++++ b/hw/kicad/libraries/footprints/JLC-MCP.pretty/IND-SMD_L2.5-W2.0_MHCHL2520.kicad_mod
+@@ -203,3 +203,3 @@
+ 		(offset
+-			(xyz 0 0 0)
++			(xyz 0 0 1.16)
+ 		)
+diff --git a/hw/kicad/libraries/footprints/JLC-MCP.pretty/RJ45-TH_R-RJ45R08P-A004.kicad_mod b/hw/kicad/libraries/footprints/JLC-MCP.pretty/RJ45-TH_R-RJ45R08P-A004.kicad_mod
+index de7f29e..867ee81 100644
+--- a/hw/kicad/libraries/footprints/JLC-MCP.pretty/RJ45-TH_R-RJ45R08P-A004.kicad_mod
++++ b/hw/kicad/libraries/footprints/JLC-MCP.pretty/RJ45-TH_R-RJ45R08P-A004.kicad_mod
+@@ -265,12 +265,3 @@
+ 		(start 8 4.3553)
+-		(end 8 8.6)
+-		(stroke
+-			(width 0.254)
+-			(type solid)
+-		)
+-		(layer "F.SilkS")
+-	)
+-	(fp_line
+-		(start 8 8.6)
+-		(end -8 8.6)
++		(end 8 6.5)
+ 		(stroke
+@@ -309,3 +300,3 @@
+ 	(fp_line
+-		(start -8 8.6)
++		(start -8 6.5)
+ 		(end -8 4.3553)
+@@ -402,3 +393,3 @@
+ 		(offset
+-			(xyz 0 -1.08 3.2)
++			(xyz 0.05 -0.75 6.35)
+ 		)
+diff --git a/hw/kicad/libraries/footprints/JLC-MCP.pretty/SOD-123F_L2.8-W1.8-LS3.7-RD.kicad_mod b/hw/kicad/libraries/footprints/JLC-MCP.pretty/SOD-123F_L2.8-W1.8-LS3.7-RD.kicad_mod
+index 191186d..26989e0 100644
+--- a/hw/kicad/libraries/footprints/JLC-MCP.pretty/SOD-123F_L2.8-W1.8-LS3.7-RD.kicad_mod
++++ b/hw/kicad/libraries/footprints/JLC-MCP.pretty/SOD-123F_L2.8-W1.8-LS3.7-RD.kicad_mod
+@@ -310,3 +310,3 @@
+ 		(offset
+-			(xyz 0 0.007 0)
++			(xyz 0 0.007 0.21)
+ 		)
+diff --git a/hw/kicad/libraries/footprints/JLC-MCP.pretty/SOD-123_L2.7-W1.6-LS3.7-RD-1.kicad_mod b/hw/kicad/libraries/footprints/JLC-MCP.pretty/SOD-123_L2.7-W1.6-LS3.7-RD-1.kicad_mod
+index 4d7d327..ff5cff3 100644
+--- a/hw/kicad/libraries/footprints/JLC-MCP.pretty/SOD-123_L2.7-W1.6-LS3.7-RD-1.kicad_mod
++++ b/hw/kicad/libraries/footprints/JLC-MCP.pretty/SOD-123_L2.7-W1.6-LS3.7-RD-1.kicad_mod
+@@ -364,3 +364,3 @@
+ 		(offset
+-			(xyz 0 0 0)
++			(xyz 0 0 0.6)
+ 		)
+diff --git a/hw/kicad/libraries/footprints/JLC-MCP.pretty/SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR.kicad_mod b/hw/kicad/libraries/footprints/JLC-MCP.pretty/SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR.kicad_mod
+index 096bc1b..aea8754 100644
+--- a/hw/kicad/libraries/footprints/JLC-MCP.pretty/SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR.kicad_mod
++++ b/hw/kicad/libraries/footprints/JLC-MCP.pretty/SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR.kicad_mod
+@@ -310,3 +310,3 @@
+ 		(offset
+-			(xyz -861.568 843.28 0)
++			(xyz 0 0 0)
+ 		)
+diff --git a/hw/kicad/libraries/footprints/JLC-MCP.pretty/SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL.kicad_mod b/hw/kicad/libraries/footprints/JLC-MCP.pretty/SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL.kicad_mod
+index 82dc1fb..59d2730 100644
+--- a/hw/kicad/libraries/footprints/JLC-MCP.pretty/SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL.kicad_mod
++++ b/hw/kicad/libraries/footprints/JLC-MCP.pretty/SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL.kicad_mod
+@@ -296,3 +296,3 @@
+ 		(offset
+-			(xyz 0.838 -0.965 0)
++			(xyz 0 0 0)
+ 		)
+diff --git a/hw/kicad/libraries/footprints/JLC-MCP.pretty/SOT-583-8_L2.1-W1.2-P0.50-LS1.6-BR.kicad_mod b/hw/kicad/libraries/footprints/JLC-MCP.pretty/SOT-583-8_L2.1-W1.2-P0.50-LS1.6-BR.kicad_mod
+index 4a5b66d..c66e018 100644
+--- a/hw/kicad/libraries/footprints/JLC-MCP.pretty/SOT-583-8_L2.1-W1.2-P0.50-LS1.6-BR.kicad_mod
++++ b/hw/kicad/libraries/footprints/JLC-MCP.pretty/SOT-583-8_L2.1-W1.2-P0.50-LS1.6-BR.kicad_mod
+@@ -328,3 +328,3 @@
+ 		(offset
+-			(xyz 0 0 0)
++			(xyz 0 0 0.14)
+ 		)
+diff --git a/hw/kicad/libraries/footprints/JLC-MCP.pretty/USB-C_SMD-TYPE-C-31-M-12_1.kicad_mod b/hw/kicad/libraries/footprints/JLC-MCP.pretty/USB-C_SMD-TYPE-C-31-M-12_1.kicad_mod
+index 6d76f34..4a1749e 100644
+--- a/hw/kicad/libraries/footprints/JLC-MCP.pretty/USB-C_SMD-TYPE-C-31-M-12_1.kicad_mod
++++ b/hw/kicad/libraries/footprints/JLC-MCP.pretty/USB-C_SMD-TYPE-C-31-M-12_1.kicad_mod
+@@ -387,20 +387,2 @@
+ 	)
+-	(fp_line
+-		(start 4.471 4.9691)
+-		(end -4.469 4.9691)
+-		(stroke
+-			(width 0.254)
+-			(type solid)
+-		)
+-		(layer "F.SilkS")
+-	)
+-	(fp_line
+-		(start -4.469 4.9691)
+-		(end -4.469 3.4878)
+-		(stroke
+-			(width 0.254)
+-			(type solid)
+-		)
+-		(layer "F.SilkS")
+-	)
+ 	(fp_line
+@@ -414,11 +396,2 @@
+ 	)
+-	(fp_line
+-		(start 4.471 4.9691)
+-		(end 4.471 3.4875)
+-		(stroke
+-			(width 0.254)
+-			(type solid)
+-		)
+-		(layer "F.SilkS")
+-	)
+ 	(fp_circle
+@@ -586,3 +559,3 @@
+ 		(offset
+-			(xyz 0 -0.975 0.85)
++			(xyz 0 -0.975 0)
+ 		)

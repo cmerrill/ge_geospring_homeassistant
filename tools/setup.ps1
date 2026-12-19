@@ -20,3 +20,8 @@ Pop-Location
 uv venv -q --allow-existing --python 3.12 mech\.venv
 uv pip install -q --python mech\.venv\Scripts\python.exe cadquery
 & mech\.venv\Scripts\python.exe -c "import cadquery as cq; print('cadquery', cq.__version__)"
+
+# JLC/EasyEDA parts library (not in the repo; see docs/libraries.md)
+if (-not (Test-Path hw\kicad\libraries\footprints\JLC-MCP.pretty)) {
+    python tools\fetch_libs.py
+}

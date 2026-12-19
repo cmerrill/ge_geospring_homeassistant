@@ -1,0 +1,2 @@
+# The patch and manifest must keep LF line endings, or the re-applied footprints change.
+hw/kicad/libraries/jlc-edits/* text eol=lf

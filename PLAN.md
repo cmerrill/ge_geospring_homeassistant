@@ -370,3 +370,8 @@ Phase 1 notes:
   MIT for `firmware/` and most of `tools/`. The files that define the board
   stay CERN-OHL-S. The `JLC-MCP` library files are third-party and not
   covered. `LICENSE` has the path map.
+- 2026-12-19 — Removed the third-party `JLC-MCP` symbols, footprints and 3D
+  models from the repo. EasyEDA's terms bar republishing its content and do
+  not grant library redistribution. `tools/fetch_libs.py` re-downloads the 17
+  parts with `@jlcpcb/cli`, re-applies our footprint edits and checks hashes.
+  See `docs/libraries.md`.
