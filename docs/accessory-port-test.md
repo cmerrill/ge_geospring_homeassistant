@@ -25,8 +25,9 @@ adapter board, and it cannot disturb the CTA link.
   two clients can share one GEA3 link.
 - Forum claims, unverified: 0x6F is the CTA-2045 module, 0xC0 is the
   heater main control. Water heaters needed `dest_address: 0xC0`.
-- The heater raises fault F96 if the CTA module is disconnected. Never
-  unplug it.
+- Forum claim: the heater raises fault F96 if the CTA module is
+  disconnected. On 2026-12-18 it was unplugged for a test with no fault
+  (see Results). Keep unplugged time short until a longer test confirms.
 
 ## Rules
 
@@ -198,11 +199,97 @@ python tools/gea_sniff.py socket://<probe-ip>:6638 --label pin4
 
 ## Results
 
-Fill this in after the test.
+### 2026-12-18: rev A board as probe (`probe-usb.yaml`)
 
-- Script log and raw capture files (from `build/`):
-- Date:
-- Voltages (pins 1, 3, 4, 5, 7 vs pin 8):
-- Capture on pin 4:
-- Capture on pin 5:
-- Conclusion:
+Setup: rev A board, R18 removed (TX path open), powered from the PC over
+USB-C (COM4). Firmware: `firmware/probe-usb.yaml`, raw pin 4 bytes on USB.
+
+Voltages, measured earlier with a DC DMM at the CTA module's accessory
+jack, brown (pin 8) as ground. Colours mapped with T568B:
+
+| Pin | Wire | Measured | Note |
+|---|---|---|---|
+| 1 | white/orange | 0 V | Expected 4.3–15 V. Only one power pin is live. |
+| 3 | white/green | 5 V | Live. D1/D2 OR it onto VIN_APP. |
+| 4 | blue | 3.3 V | Steady level: the capture there was silent. |
+| 5 | white/blue | 5 V | Idle high. |
+| 7 | white/brown | not measured | |
+
+Captures on pin 4 (30 s each):
+
+| Port | Bytes | Frames | Result |
+|---|---|---|---|
+| CTA module accessory jack (module in the heater) | 0 | 0 | Silence |
+| Heater main port, CTA module unplugged, board in its place | 2294 | 13 | Live traffic, all CRCs good |
+
+Files: `docs/captures/2026-12-18-pin4-main-port.bin` (raw) and `.txt`
+(decoded). Replay with
+`python tools/gea_sniff.py --from-file docs/captures/2026-12-18-pin4-main-port.bin`.
+
+The CTA module was unplugged for the main-port capture. The Rules section
+warns that this can raise fault F96 (a forum claim). No fault appeared
+during this test. A longer run may still raise it.
+
+What the heater main port carries:
+
+- Every frame is `0xC0` (heater) → `0x6F` (CTA module). Pin 4 is
+  heater → accessory, so replies from `0x6F` would be on pin 5. The module
+  was unplugged, so nothing replied.
+- Every frame uses command `0xB8`. It is not one of the ERD commands
+  (`0xA0`–`0xA8`) that esphome-gea uses. No ACKs (`0xE1`) on this pin.
+- With no module to ACK, the repeats below may be retries, not the normal
+  rate. A capture with the module present (in-line tap) would tell.
+- `0xB8` payload layout (checked against LEN and CRC on all 13 frames):
+  `B8, count, then count × (ID hi, ID lo, len, data[len])`.
+- The heater repeats a cycle of 4 frames about every 9 s, about one frame
+  per 2.2 s:
+
+| Frame | Entries | IDs |
+|---|---|---|
+| 1 | 3 | F115 (116 B), F117 (116 B), F11A (1 B) |
+| 2 | 20 | F010, F011, F100–F110, F11C |
+| 3 | 2 | F11D (4 B), F11B (1 B) |
+| 4 | 3 | F111 (116 B), F113 (116 B), F119 (1 B) |
+
+- The 116-byte entries are all zeros. In 30 s, only F105 changed
+  (0x00F9 → 0x00F8).
+- None of the IDs are in the esphome-gea ERD table. Values from frame 2,
+  as candidates only. Check them against the heater display:
+
+| ID | Raw | As decimal | Candidate (unverified) |
+|---|---|---|---|
+| F010 | 00 | 0 | |
+| F011 | 0F | 15 | |
+| F101 | 28 | 40 | |
+| F102 | 04B0 | 1200 | 120.0 (setpoint in 0.1 °F?) |
+| F103 | 05AA | 1450 | 145.0 (temperature in 0.1 °F?) |
+| F104 | 0597 | 1431 | 143.1 (temperature in 0.1 °F?) |
+| F105 | 00F9 → 00F8 | 249 → 248 | Slowly changing value |
+| F107 | 00000001 0039CC37 | | 8 bytes |
+| F10A | 000DEA36 | 911926 | Counter? |
+| F10B | 08020127 | | Version? |
+| F10C | 0597 | 1431 | Same as F104 |
+| F10E | 05AA | 1450 | Same as F103 |
+| F10F | 6B25BDC3FE200564 | | 8 bytes |
+
+Conclusion so far:
+
+- **CTA module accessory jack: not a GEA pass-through, as far as pin 4
+  shows.** No bytes in 30 s, pin 1 dead, pin 4 a steady 3.3 V. The module's
+  own circuit probably drives this jack. Pin 5 was not captured there.
+- **Heater main port: live GEA3 at 230400 baud.** The board's RX path
+  (R20 pull-up, U8 at 5 V) reads it with no errors. The main port is
+  compatible with rev A's GEA3 interface.
+- The heater pushes `0xB8` data to `0x6F` unasked. It is not the `0x4xxx`
+  ERDs that `geospring.yaml` uses. Reading those needs a subscribe on
+  pin 5 (TX).
+- Two ways forward:
+  - **Replace the CTA module.** Rev A goes in the main port, alone on the
+    bus, so TX has no contention. No F96 so far. Open question: does the
+    heater answer ERD requests with the module gone? Next step: refit R18
+    and test TX on the main port.
+  - **In-line proxy** (rev B idea in `PLAN.md`): keep the module and sit
+    between it and the heater.
+- Not yet done: capture on pin 5, measure pin 7, idle vs hot
+  water draw captures, map the `0xF1xx` IDs to heater values, a TX test
+  (refit R18, flash `geospring.yaml`) on the main port.
