@@ -52,6 +52,9 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[R]` needs user revie
    shut-off switch. Candidate: the CTA module's "Accessory" jack. It is
    unverified. Run `docs/accessory-port-test.md`. Do not unplug the CTA
    module (fault F96) or the shut-off switch (leak protection).
+   **2026-12-19: the heater main port works** with the CTA module unplugged
+   (RX, TX, subscribe, 141 ERDs). No F96 in two short sessions. The
+   accessory jack is still unproven (pin 4 silent, pin 5 not captured).
 
 ## 3. Reference design findings (FirstBuild Home Assistant Adapter v1.0)
 
@@ -349,3 +352,9 @@ Phase 1 notes:
 - 2026-12-07 — Added an exploratory idea (not a decision): a rev B in-line proxy between
   the heater and the CTA module. Notes the two-port, bypass, firmware and utility-program
   risks. See Phase 10 notes.
+- 2026-12-19 — Port test: rev A works on the heater main port with the CTA
+  module unplugged. `geospring.yaml` subscribed and got 141 ERDs, including
+  all 26 it uses. No board change needed for this port. The heater's `0xB8`
+  frames to the CTA module carry the same values (F100 = 0x4068 and so on).
+  No F96 fault seen yet. Still open: writes, Home Assistant, a long run for
+  F96, and the CTA accessory jack. Details in `docs/accessory-port-test.md`.

@@ -1,6 +1,13 @@
 # Accessory port test (CTA-2045 module jack)
 
-Status: **not yet run**. Written 2026-12-07.
+Status: **main port proven, accessory jack open**. Written 2026-12-07.
+Run 2026-12-18 and 2026-12-19.
+
+- **Heater main port: works.** With the CTA module unplugged, rev A
+  running `geospring.yaml` reads and subscribes to all its ERDs
+  (2026-12-19, see Results).
+- **CTA module accessory jack: unproven.** Pin 4 was silent. Pin 5 was
+  not captured.
 
 ## Why
 
@@ -328,3 +335,89 @@ Findings:
   fixed value. Unverified.
 
 Next: flash `geospring.yaml` and check if the heater answers ERD requests.
+
+### 2026-12-19: TX test on the main port (`geospring.yaml`) — PASS
+
+This is the main result. Rev A works as a GEA3 client on the heater main
+port.
+
+Setup: rev A board in the heater main port, CTA module unplugged, R18
+refitted. `geospring.yaml` flashed over USB-C. WiFi had placeholder
+secrets, so only the USB log was checked, not Home Assistant.
+
+What happened:
+
+1. The board sent subscribe-all (`0xA4`) to `0xC0` as `0xBB`.
+2. The heater replied with `0xA5` three times.
+3. The heater then sent 336 publications (`0xA6`) to `0xBB` in 45 s. The
+   hub ACKs each one (`0xA7`).
+4. The hub found **141 ERDs**. All 26 ERDs in `geospring.yaml` were among
+   them.
+5. No GEA warnings or errors. The heater kept sending its `0xB8` frames to
+   `0x6F` too. The hub ignores them.
+
+Files: `docs/captures/2026-12-19-main-port-erds.txt` (all 141 ERDs with
+values and esphome-gea names).
+
+Entity values at boot (scaling from `geospring.yaml`):
+
+| Entity | ERD | Raw | Value |
+|---|---|---|---|
+| Operating mode | 0x4020 | 00 | Hybrid |
+| Setpoint | 0x4024 | 04B0 | 120.0 °F |
+| Active setpoint | 0x4026 | 05AA | 145.0 °F |
+| Mixing valve tank capacity | 0x402A | 01 | High |
+| Tank temperature | 0x4060 | 053E | 134.2 °F |
+| Lower tank temperature | 0x405F | 0514 | 130.0 °F |
+| Evaporator in / out | 0x4061 / 0x4062 | 01CE / 0222 | 46.2 / 54.6 °F |
+| Compressor discharge | 0x4063 | 0542 | 134.6 °F |
+| Ambient | 0x4064 | 0239 | 56.9 °F |
+| Current / voltage | 0x4065 / 0x4066 | 0016 / 00F9 | 22 (raw) / 249 V |
+| Relay status | 0x4068 | 0012 | Compressor and fan on |
+| Tank size | 0x4041 | 28 | 40 gal |
+| Min / max setpoint | 0x4047 | 03B6 05DC | 95.0 / 150.0 °F |
+| Anode remaining | 0x40C2 | 5B | 91 % |
+| Usable hot water | 0x40D0 | 2E | 46 gal |
+| Time until recharged | 0x40CE | 007A | 122 min |
+| Controller board temperature | 0x40BB | 036A | 87.4 °F |
+| Heater reset count | 0x40C0 | 0010 | 16 |
+| Model, serial number | 0x0001, 0x0002 | all zeros | Blank |
+
+Notes:
+
+- The values are plausible: a 40 gal tank, a 120 °F setpoint and the heat
+  pump running. Check setpoint and mode against the heater display.
+- Active setpoint 145 °F with setpoint 120 °F fits the mixing valve at
+  "High". Unverified.
+- Current is 22 raw. 2.2 A (0.1 A units) fits a heat pump. `geospring.yaml`
+  shows it unscaled. Check against a clamp meter, then add a multiplier.
+- Model and serial ERDs are blank on this heater. Hide or drop those
+  entities.
+- Writes (mode, setpoint) were not tested.
+
+The `0xB8` IDs from 12-18 match ERDs by value:
+
+| `0xB8` ID | ERD | Name |
+|---|---|---|
+| F100 | 0x4068 | Relay status |
+| F101 | 0x4041 | Tank size |
+| F102 | 0x4024 | User setpoint |
+| F103 | 0x4026 | Actual setpoint |
+| F104 | 0x4060 | T2 (tank) temperature |
+| F105 | 0x4066 | Voltage |
+| F106 | 0x4065 | Current |
+| F10B | 0x003A | Version |
+| F10D | 0x402A | Mixing valve capacity |
+
+So the heater pushes a fixed status set to the CTA module with `0xB8`. A
+receive-only tap could decode these without TX.
+
+Conclusion:
+
+- **The heater main port works for rev A, with no board change.** RX, TX,
+  subscribe and publications all work.
+- The cost: the CTA module must be unplugged. No F96 fault so far (two
+  sessions). A longer run is still needed.
+- Open: test writes, WiFi and Home Assistant. Run for a day and watch for
+  F96. Then look at the CTA accessory jack again, now that we know what
+  real traffic looks like.

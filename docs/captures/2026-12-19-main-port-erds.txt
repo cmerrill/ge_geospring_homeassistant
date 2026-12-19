@@ -1,0 +1,147 @@
+# GE GeoSpring PH40S10BPY: ERDs published after subscribe-all
+# 2026-12-19, rev A board on the heater main port, CTA module unplugged.
+# Source: geospring.yaml boot log (esphome-gea 'New ERD' lines). Names from
+# esphome-gea erd_table.h. They are hints, not verified for this model.
+# ERD    bytes  value  name
+
+0x0001   32  0x0000000000000000000000000000000000000000000000000000000000000000  Model Number
+0x0002   32  0x0000000000000000000000000000000000000000000000000000000000000000  Serial Number
+0x0005    3  0x0D2911  Clock Time
+0x0007    1  0x00  Temperature Display Units
+0x0008    1  0x00  Appliance Type
+0x000A    1  0x03  Sound Level
+0x0032    1  0x00  Reset Board
+0x0033   22  0x00000000000000000000000000000000000000000000  
+0x0035    4  0x00000014  Personality (32-bit)
+0x0036    1  0x00  Service Mode State Request
+0x0037    1  0x00  Service Mode State
+0x0038    1  0x07  Supported Image Types
+0x0039    4  0x0100010A  Boot Loader Version
+0x003A    4  0x08020127  Application Version
+0x003B    4  0xFFFFFFFF  Parametric Version
+0x003C    4  0x00000000  Auxiliary Version
+0x003D    4  0x0000270F  
+0x003E    2  0x270F  
+0x003F    4  0x000F423F  
+0x0041    1  0x00  
+0x004E    1  0x01  
+0x004F    1  0x00  Enhanced Sabbath Mode Status
+0x0052    1  0x00  
+0x0053    1  0x00  
+0x007F   20  0x5A5910C630B4DE2D1A24EACDB5A82FD9E4DDF97D  
+0x008F    2  0x0300  
+0x0090    4  0xE0000100  
+0x0092    8  0x0000000100000357  
+0x0093    8  0x000000010039CC37  
+0x0094    8  0x0302000100001FC0  
+0x4000    2  0x00D8  
+0x4001    4  0x00000255  
+0x4007    1  0x02  
+0x4008    1  0x00  Mixing valve home state request
+0x4009    1  0x00  Mixing valve home state
+0x400A    2  0x0000  Mixing valve step offset
+0x400B    2  0x0855  Mixing valve absolute position
+0x400C    2  0x0855  Mixing valve park position
+0x4020    1  0x00  Water Heater User Mode
+0x4021    1  0x00  
+0x4022    1  0x00  
+0x4023    1  0x00  Vacation Fallback Mode
+0x4024    2  0x04B0  User Setpoint Temperature
+0x4025    2  0x01F4  Vacation Setpoint Temperature
+0x4026    2  0x05AA  Actual Setpoint Temperature
+0x4028    2  0x00A7  Timed Mode Hours Remaining
+0x402A    1  0x01  Water Heater Mixing Valve Tank Capacity
+0x402B    1  0x07  Water Heater Mixing Valve Available Tank Capacities
+0x402F    2  0x05AA  
+0x4040    1  0x1F  Available Modes
+0x4041    1  0x28  Tank size
+0x4047    4  0x03B605DC  Min/max allowed setpoint
+0x4048    4  0x01F40578  Min/max allowed vacation setpoint
+0x4049    2  0x12A8  Max allowed vacation hours
+0x404A    2  0x0870  Max allowed standard electric hours
+0x404B    4  0x00000000  
+0x404C    8  0x0000000019ACFA67  Anode depleted mass
+0x404D    4  0x00002812  Anode hours of service
+0x404E    1  0x01  
+0x4056   32  0x0000000000000000000000000000000000000000000000000000000000000000  Diagnostic Failure counts
+0x4058    8  0x0000000000000000  Heating Issues
+0x405F    2  0x0514  T1 Temperature
+0x4060    2  0x053E  T2 Temperature
+0x4061    2  0x01CE  T3a Temperature
+0x4062    2  0x0222  T3b Temperature
+0x4063    2  0x0542  T4 Temperature
+0x4064    2  0x0239  T5 Temperature
+0x4065    2  0x0016  Measured current
+0x4066    2  0x00F9  Measured voltage
+0x4067    2  0x0076  
+0x4068    2  0x0012  Relay status
+0x4069    1  0x00  Flow state
+0x406E    2  0x0416  T6 Temperature
+0x406F    2  0x001B  
+0x4072    4  0x00000114  
+0x4074    4  0x000443A6  
+0x4080    1  0x00  
+0x4081    1  0x00  Anode alarm active
+0x4082    1  0x00  Accessory low battery alarm active
+0x4083    1  0x00  Accessory leak detected alarm active
+0x4085    2  0x03FE  
+0x40B6    2  0x0000  
+0x40B7    2  0x0000  
+0x40B8    2  0x0233  Groundwater Temperature
+0x40B9    2  0x0338  T7 Temperature
+0x40BA    2  0x02B3  MC CPU Temperature
+0x40BB    2  0x036A  MC Circuit Board Temperature
+0x40BC    2  0xFA3A  MC Power Connector Temperature
+0x40BD    2  0x005E  
+0x40C0    2  0x0010  Number of resets
+0x40C2    1  0x5B  Percentage of anode remaining
+0x40C3    1  0x00  Missed flow off state
+0x40C6    1  0x00  Service requested
+0x40CB    1  0x01  Depletion state
+0x40CD    3  0x010000  
+0x40CE    2  0x007A  Minutes until recharged
+0x40CF    2  0x0108  
+0x40D0    1  0x2E  Usable hot water in gallons
+0x4100  216  0x8181818181818181818181818181818181818181818181818181818182828686868686868686868686868686868686868686868686868686868686862E2E2E2E2E2E2E2E2E2E2E2E2E2E2E2E2E2E2E2E2E2E2E2E2E2E2E2E2E2E363636363636363636363636363636363636363636363636363636363636868686868686868686868686868686868686868686868686868686868686686868686868686868686868686868686868686868686868686868686868161616161616161616161616161616F8F8F8F8F8F8F8F8F8F8F8F8F9F9F9000000003838  
+0x4101    2  0x0000  Missed flow off counter
+0x4102    1  0x22  Heating cycle satisfied
+0x4103    1  0x23  Heating cycle started
+0x4104    1  0x57  
+0x4105    2  0x0000  Missed flow off fault counter
+0x4106    8  0x85000000FF9F8FA0  
+0x4107    4  0x18101010  Water Heater Reset Information
+0x411C    1  0x64  
+0x411D    1  0x00  Water Heater Dad Mode Delay In Minutes
+0x411E    1  0x1E  
+0x411F    4  0x0000157C  
+0x4120    4  0x0000157C  
+0x4121    1  0x00  
+0x4124    1  0x01  
+0x4125    1  0x02  Water Heater Current Cost Of Power
+0x4126    6  0x000000000000  
+0x4127    4  0x00000000  
+0x4220    1  0x00  Water Heater Boost Mode State - Status/Actual
+0x4221    1  0x00  Water Heater Boost Mode State - Requested/Desired
+0x4222    1  0x01  Shutoff Water Valve Position/State
+0x4223    1  0x00  Requested Water Valve Position
+0xD001    1  0x00  DSM Override Status
+0xD002    1  0x01  DSM Override Allowed
+0xD009    4  0x00000000  
+0xD00E    1  0x80  Cost of power cost/comfort slider request
+0xD00F    1  0x80  Cost of power cost/comfort slider status
+0xD012    4  0x0002534E  
+0xD013    4  0x00002272  
+0xD014    1  0x0F  Appliance Energy Usage Update Period in Minutes
+0xD015    1  0x01  Appliance Energy Usage Estimated or Measured Flag
+0xD022    6  0x000003000000  Electrical Pricing Structure Selection Status
+0xD023    4  0x00000000  Electrical Pricing Structure Selection Request
+0xD024  116  0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000  Electrical Time of Use Pricing Schedule Request - Season 1
+0xD025   32  0x5279515BC1C4E9CB343FBC4724D8F934096DE7095A9058EA54FBE7EF9A2D9115  Electrical Pricing Time of Use Schedule Hash Status - Season 1
+0xD026  116  0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000  Electrical Time of Use Pricing Schedule Request - Season 2
+0xD027   32  0x5279515BC1C4E9CB343FBC4724D8F934096DE7095A9058EA54FBE7EF9A2D9115  Electrical Pricing Time of Use Schedule Hash Status - Season 2
+0xD028  116  0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000  Electrical Time of Use Pricing Schedule Request - Season 3
+0xD029   32  0x5279515BC1C4E9CB343FBC4724D8F934096DE7095A9058EA54FBE7EF9A2D9115  Electrical Pricing Time of Use Schedule Hash Status - Season 3
+0xD02A  116  0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000  Electrical Time of Use Pricing Schedule Request - Season 4
+0xD02B   32  0x5279515BC1C4E9CB343FBC4724D8F934096DE7095A9058EA54FBE7EF9A2D9115  Electrical Pricing Time of Use Schedule Hash Status - Season 4
+0xD02C    1  0x0F  Requested Appliance Energy Usage Update Period in Minutes
+0xD030    4  0x000DEDA0  Appliance Cumulative Energy
