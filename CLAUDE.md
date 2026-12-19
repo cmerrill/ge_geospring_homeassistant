@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Hardware project: a small ESP32-C6 board that plugs into the RJ45 service port of a GE GeoSpring water heater (PH40S10BPY, GEA3 bus). It publishes data to Home Assistant. Firmware is ESPHome + esphome-gea in `firmware/` (compiles; `geospring.yaml` runs on rev A, read path verified). Fab is JLCPCB Economic PCBA. The enclosure is 3D printed. Rev A boards are built. On 2026-12-19 rev A worked on the heater main port with the CTA module unplugged (see `docs/accessory-port-test.md`). The CTA module accessory jack is unproven. Claude never places orders.
+Hardware project: a small ESP32-C6 board that plugs into the RJ45 service port of a GE GeoSpring water heater (PH40S10BPY, GEA3 bus). It publishes data to Home Assistant. Firmware is ESPHome + esphome-gea in `firmware/` (compiles; `geospring.yaml` runs on rev A, read path verified). Fab is JLCPCB Economic PCBA. The enclosure is 3D printed. Rev A boards are built. On 2026-12-19 rev A worked on the CTA module's Accessory jack with the module in place. That is the chosen port (see `docs/accessory-port-test.md`). Claude never places orders.
 
 `PLAN.md` holds decisions, phases and a change log. Its status text and layout section lag behind: the board is now 4-layer and KiCad 10 (the plan still says 2-layer in places). Trust `docs/ee-me-interface.md` and the generator scripts over `PLAN.md`. Append to the `PLAN.md` change log when a decision changes.
 

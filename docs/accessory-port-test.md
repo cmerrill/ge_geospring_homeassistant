@@ -1,13 +1,12 @@
 # Accessory port test (CTA-2045 module jack)
 
-Status: **main port proven, accessory jack open**. Written 2026-12-07.
-Run 2026-12-18 and 2026-12-19.
+Status: **both ports proven**. Written 2026-12-07. Run 2026-12-18 and
+2026-12-19.
 
-- **Heater main port: works.** With the CTA module unplugged, rev A
-  running `geospring.yaml` reads and subscribes to all its ERDs
-  (2026-12-19, see Results).
-- **CTA module accessory jack: unproven.** Pin 4 was silent. Pin 5 was
-  not captured.
+- **CTA module accessory jack: works, with the module in place.** Rev A
+  running `geospring.yaml` gets the same 141 ERDs as on the main port. No
+  heater faults. This is the chosen port (2026-12-19, see Results).
+- **Heater main port: works** with the CTA module unplugged.
 
 ## Why
 
@@ -421,3 +420,39 @@ Conclusion:
 - Open: test writes, WiFi and Home Assistant. Run for a day and watch for
   F96. Then look at the CTA accessory jack again, now that we know what
   real traffic looks like.
+
+### 2026-12-19: TX test on the CTA accessory jack — PASS
+
+Setup: CTA module back in the heater main port. Rev A (R18 fitted,
+`geospring.yaml`, USB-C power) in the module's Accessory jack. Logged
+4 min over USB, with a board reset at 2 min.
+
+Result:
+
+- Before the RJ45 went in: 0 bytes, subscribe retries ran out. Expected.
+- After plug-in, the first packet was `0xA5` from `0xC0`. Then
+  publications and discovery of **141 ERDs**.
+- The ERD set is the same as on the main port: none missing, none new.
+  Only live values differ (temperatures, counters, clock).
+- The second boot (after the reset) found all 141 again, with no retries
+  and no errors.
+- No `0xB8` frames to `0x6F` on this jack. The board sees only its own
+  exchange, not the heater–module link.
+- No faults on the heater display. The CTA module stayed in place the
+  whole time.
+
+Files: `docs/captures/2026-12-19-accessory-jack-erds.txt`.
+
+Why 12-18 saw silence: the probe never transmits, and the module only
+answers requests. It does not push data on this jack. The 3.3 V idle on
+pin 4 did not stop U8 from reading the replies.
+
+Unknown: whether the module forwards our requests to the heater or
+answers from its own copy. Replies carry source `0xC0` either way.
+
+Conclusion:
+
+- **Use the CTA accessory jack.** Keep the CTA module. No board change.
+- Open: writes (mode, setpoint), Home Assistant over WiFi, a long run.
+  Check that the CTA module still does its job (demand response) with
+  the adapter attached.

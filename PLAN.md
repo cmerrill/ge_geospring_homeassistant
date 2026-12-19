@@ -53,8 +53,9 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[R]` needs user revie
    unverified. Run `docs/accessory-port-test.md`. Do not unplug the CTA
    module (fault F96) or the shut-off switch (leak protection).
    **2026-12-19: the heater main port works** with the CTA module unplugged
-   (RX, TX, subscribe, 141 ERDs). No F96 in two short sessions. The
-   accessory jack is still unproven (pin 4 silent, pin 5 not captured).
+   (RX, TX, subscribe, 141 ERDs). No F96 in two short sessions.
+   **2026-12-19: decided — use the CTA module's accessory jack.** With the
+   module in place, rev A gets the same 141 ERDs there. No faults.
 
 ## 3. Reference design findings (FirstBuild Home Assistant Adapter v1.0)
 
@@ -358,3 +359,7 @@ Phase 1 notes:
   frames to the CTA module carry the same values (F100 = 0x4068 and so on).
   No F96 fault seen yet. Still open: writes, Home Assistant, a long run for
   F96, and the CTA accessory jack. Details in `docs/accessory-port-test.md`.
+- 2026-12-19 — Port decision: the adapter uses the CTA module's Accessory
+  jack. Rev A (TX on) got all 141 ERDs there with the module in place and
+  no heater faults. The 12-18 silence was because the module only answers
+  requests. Keep the CTA module. No board change. Enclosure work resumes.
