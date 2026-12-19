@@ -56,6 +56,15 @@ PARTS = [
 # standard symbol for them. The manifest check catches a missing footprint.
 SYMBOL_OPTIONAL = {"C85364"}
 
+# Parts you can skip with --skip, and the files the CLI writes for each.
+# Use this when the JLC API fails for the part. See docs/libraries.md.
+SKIPPABLE = {
+    "C165948": [
+        "footprints/JLC-MCP.pretty/USB-C_SMD-TYPE-C-31-M-12_1.kicad_mod",
+        "3dmodels/JLC-MCP.3dshapes/TYPE-C-31-M-12.step",
+    ],
+}
+
 
 def die(msg):
     print(f"error: {msg}", file=sys.stderr)
@@ -69,29 +78,38 @@ def install_part(npx, code, tmp):
                           encoding="utf-8", errors="replace", timeout=300)
 
 
-def copy_libs(tmp):
-    """Replace the JLC-MCP files in hw/kicad/libraries/ with the fresh ones."""
+def copy_libs(tmp, partial):
+    """Copy the fresh JLC-MCP files into hw/kicad/libraries/.
+
+    A full fetch replaces the old files. A partial fetch (--skip) keeps them,
+    so files you added by hand for the skipped part survive.
+    """
     src = os.path.join(tmp, "libraries")
     sym_src = os.path.join(src, "symbols")
     sym_dst = os.path.join(LIBS, "symbols")
     os.makedirs(sym_dst, exist_ok=True)
-    for name in os.listdir(sym_dst):
-        if name.startswith("JLC-MCP") and name.endswith(".kicad_sym"):
-            os.remove(os.path.join(sym_dst, name))
+    if not partial:
+        for name in os.listdir(sym_dst):
+            if name.startswith("JLC-MCP") and name.endswith(".kicad_sym"):
+                os.remove(os.path.join(sym_dst, name))
     for name in sorted(os.listdir(sym_src)):
         if name.startswith("JLC-MCP") and name.endswith(".kicad_sym"):
             shutil.copy2(os.path.join(sym_src, name), os.path.join(sym_dst, name))
     for rel in (FP_DIR, M3D_DIR):
         dst = os.path.join(LIBS, rel)
-        if os.path.isdir(dst):
+        if os.path.isdir(dst) and not partial:
             shutil.rmtree(dst)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
-        shutil.copytree(os.path.join(src, rel), dst)
+        shutil.copytree(os.path.join(src, rel), dst, dirs_exist_ok=True)
 
 
-def apply_edits():
+def apply_edits(skip_files):
     """Apply the project's footprint edits. Line endings stay as downloaded."""
-    cmd = ["git", "-c", "core.autocrlf=false", "apply", "--ignore-whitespace", PATCH]
+    cmd = ["git", "-c", "core.autocrlf=false", "apply", "--ignore-whitespace"]
+    for rel in skip_files:
+        if rel.endswith(".kicad_mod"):
+            cmd.append("--exclude=hw/kicad/libraries/" + rel)
+    cmd.append(PATCH)
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     if r.returncode != 0:
         die(f"could not apply {PATCH}:\n{r.stderr.strip()}")
@@ -104,7 +122,7 @@ def file_hash(path):
     return hashlib.sha256(data).hexdigest()
 
 
-def verify():
+def verify(skip_files):
     """Return the list of manifest entries that are missing or different."""
     bad = []
     for line in open(MANIFEST, encoding="utf-8"):
@@ -112,6 +130,8 @@ def verify():
         if not line or line.startswith("#"):
             continue
         digest, rel = line.split(None, 1)
+        if rel in skip_files:
+            continue
         path = os.path.join(LIBS, *rel.split("/"))
         if not os.path.isfile(path):
             bad.append(f"missing    {rel}")
@@ -124,7 +144,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--skip-verify", action="store_true",
                     help="do not check the result against the manifest")
+    ap.add_argument("--skip", nargs="+", default=[], metavar="CODE",
+                    help="do not download these LCSC parts (allowed: "
+                         + ", ".join(SKIPPABLE) + "). Add their files by hand.")
     args = ap.parse_args()
+    for code in args.skip:
+        if code not in SKIPPABLE:
+            die(f"cannot skip {code}. You can skip: {', '.join(SKIPPABLE)}")
+    skip_files = {f for code in args.skip for f in SKIPPABLE[code]}
 
     npx = shutil.which("npx")
     if not npx:
@@ -135,6 +162,9 @@ def main():
     tmp = tempfile.mkdtemp(prefix="jlc_libs_")
     try:
         for i, (code, name) in enumerate(PARTS, 1):
+            if code in args.skip:
+                print(f"[{i:2}/{len(PARTS)}] {code:<10} {name}  (skipped)")
+                continue
             r = install_part(npx, code, tmp)
             note = ""
             # The JLC API sometimes returns an HTML page. Wait and retry twice.
@@ -147,19 +177,23 @@ def main():
                 if code not in SYMBOL_OPTIONAL:
                     print(r.stdout[-600:], r.stderr[-600:], sep="\n", file=sys.stderr)
                     die(f"install of {code} ({name}) failed. Nothing was copied. "
-                        "Wait a few minutes and run the script again.")
+                        "Run the script again later. If one part keeps failing, "
+                        "see 'Known issue' in docs/libraries.md and use --skip.")
                 note = "  (symbol not converted; the project uses a KiCad symbol)"
             print(f"[{i:2}/{len(PARTS)}] {code:<10} {name}{note}")
-        copy_libs(tmp)
+        copy_libs(tmp, partial=bool(args.skip))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
-    apply_edits()
+    apply_edits(skip_files)
     print("Applied jlc-edits/local-edits.patch")
+    if skip_files:
+        print("Skipped parts: " + ", ".join(args.skip) + ". Add their symbol, "
+              "footprint and 3D model by hand. See docs/libraries.md.")
 
     if args.skip_verify:
         return
-    bad = verify()
+    bad = verify(skip_files)
     if bad:
         print("\nThe fetched files differ from the manifest:", file=sys.stderr)
         print("\n".join("  " + b for b in bad), file=sys.stderr)

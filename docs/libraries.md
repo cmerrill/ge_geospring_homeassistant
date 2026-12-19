@@ -33,7 +33,50 @@ If JLC changes a part, the check reports the file. The schematic and PCB files
 keep their own embedded copies, so the design itself does not change.
 
 `tools/setup.ps1` runs the script when the libraries are missing. The fetched
-files are gitignored.
+files are gitignored. If the USB-C part fails, see "Known issue" below.
+
+## Known issue: the USB-C part (C165948)
+
+In testing on 2026-12-19, the JLC CLI failed for the USB-C connector
+TYPE-C-31-M-12 (LCSC C165948). The JLC API returned a web page instead of
+data. Three tries in a row failed, while the other 16 parts downloaded. The
+cause is unknown. The failure may be temporary.
+
+If the script stops at this part:
+
+1. Run the script again later.
+2. Or fetch the other 16 parts and add this one by hand:
+
+   ```powershell
+   python tools/fetch_libs.py --skip C165948
+   ```
+
+3. Get the part's data from its LCSC page:
+   [TYPE-C-31-M-12 on LCSC](https://lcsc.com/product-detail/USB-Type-C_Korean-Hroparts-Elec-TYPE-C-31-M-12_C165948.html).
+   The page lists an EasyEDA library entry with pinout and footprint images. I
+   found no KiCad download link on it. Convert the EasyEDA data to KiCad with a
+   tool you trust.
+4. Save the result under these names. The design depends on them:
+   - Symbol `TYPE-C-31-M-12`, added to
+     `hw/kicad/libraries/symbols/JLC-MCP-Connectors.kicad_sym`.
+   - Footprint
+     `hw/kicad/libraries/footprints/JLC-MCP.pretty/USB-C_SMD-TYPE-C-31-M-12_1.kicad_mod`.
+     The pad names must be `1`, `2`, `3`, `4`, `A1B12`, `A4B9`, `A5`, `A6`,
+     `A7`, `A8`, `B1A12`, `B4A9`, `B5`, `B6`, `B7` and `B8`.
+   - 3D model
+     `hw/kicad/libraries/3dmodels/JLC-MCP.3dshapes/TYPE-C-31-M-12.step`. The
+     footprint must point to it with
+     `${KIPRJMOD}/libraries/3dmodels/JLC-MCP.3dshapes/TYPE-C-31-M-12.step`.
+5. Make the project's two footprint edits by hand. The patch only fits the
+   CLI's own output.
+   - Set the 3D model offset to `(xyz 0 -0.975 0)`.
+   - Delete the three `F.SilkS` lines that close the outline at y = 4.969.
+6. Regenerate the board. DRC with schematic parity must report 0 violations
+   (see `CLAUDE.md`).
+
+The `--skip` run leaves out the manifest check for the two USB-C files. The
+existing schematic and PCB files embed this footprint, so the board does not
+change until you regenerate it.
 
 ## Fetch one part by hand
 

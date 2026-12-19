@@ -16,7 +16,7 @@ Hardware project: a small ESP32-C6 board that plugs into the RJ45 service port o
 - Rebuild the toolchain with `tools/setup.ps1`.
 - `.sh` scripts run in Git Bash from the repo root.
 - Datasheet PDFs are gitignored. Re-fetch them with `tools/fetch_datasheets.py` (list in `datasheets/parts.txt`).
-- The JLC/EasyEDA parts library (`JLC-MCP*` symbols, footprints, 3D models) is gitignored. Fetch it with `python tools/fetch_libs.py` before `gen_sch.py` or `gen_pcb.py`. It re-applies `hw/kicad/libraries/jlc-edits/local-edits.patch`. Never commit these files. See `docs/libraries.md`.
+- The JLC/EasyEDA parts library (`JLC-MCP*` symbols, footprints, 3D models) is gitignored. Fetch it with `python tools/fetch_libs.py` before `gen_sch.py` or `gen_pcb.py`. It re-applies `hw/kicad/libraries/jlc-edits/local-edits.patch`. Never commit these files. If the USB-C part (C165948) fails, use `--skip C165948`. See `docs/libraries.md`.
 - `build/` is gitignored scratch space. `build/board.step` is the exception in practice: `mech/enclosure.py --check` needs it (see below).
 
 ## Source of truth and generated files
