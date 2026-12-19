@@ -293,3 +293,38 @@ Conclusion so far:
 - Not yet done: capture on pin 5, measure pin 7, idle vs hot
   water draw captures, map the `0xF1xx` IDs to heater values, a TX test
   (refit R18, flash `geospring.yaml`) on the main port.
+
+### 2026-12-19: main port, R18 refitted, probe still flashed
+
+Setup: rev A board in the heater main port, CTA module unplugged. R18
+refitted, so U7 now drives pin 5 at its idle level. The board still ran
+`probe-usb.yaml`, which never writes to the UART. This is a receive-only
+capture, not a TX test.
+
+Capture on pin 4 (47 s):
+
+| Bytes | Frames | ACKs | Bad CRC / LEN | Senders |
+|---|---|---|---|---|
+| 7751 | 43 | 0 | 0 / 0 | `0xC0` only, all `0xC0` → `0x6F`, command `0xB8` |
+
+Files: `docs/captures/2026-12-19-pin4-main-port-r18.bin` (raw) and `.txt`
+(decoded).
+
+Findings:
+
+- U7 driving pin 5 idle did not disturb the bus. No errors.
+- Frames 1, 3 and 4 (see the 12-18 table) still repeat about every 10 s.
+- Frame 2 (20 entries, F010…F11C) came 19 times in 47 s, at uneven
+  gaps of 0.2–4 s. On 12-18 it came about every 9 s. Its bursts line up
+  with value changes, so the heater probably sends it on change.
+- Values that changed during the capture:
+  - F105: 0x00F6 to 0x00F8, back and forth.
+  - F106: 0x0015 / 0x0016, toggling.
+  - F10C: 0x0508 → 0x050A (128.8 → 129.0 if 0.1 °F).
+- Values that differ from 12-18: F100 0x0012 (was 0x0000), F104 0x053F
+  (was 0x0597), F10C about 0x0509 (was 0x0597), F10D 0x01 (was 0x00).
+  F103 and F10E stayed at 0x05AA. F104 and F10C fell about 9–14 units
+  while F103 held. That fits a tank that cooled after a draw, with F103 a
+  fixed value. Unverified.
+
+Next: flash `geospring.yaml` and check if the heater answers ERD requests.
